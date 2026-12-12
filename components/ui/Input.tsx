@@ -127,10 +127,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               onBlur={() => setIsFocused(false)}
               className={`
                 w-full text-white placeholder-white/45 font-body
-                transition duration-200 outline-none
+                transition duration-200
                 disabled:opacity-50 disabled:cursor-not-allowed
                 ${variantStyle.base}
                 ${variantStyle.focus}
+                focus-visible:ring-2 focus-visible:ring-[#854D27]/40 focus-visible:outline-none
                 ${sizeStyle.input}
                 ${leftIcon ? 'pl-10' : ''}
                 ${rightIcon || showClearButton ? 'pr-11' : ''}

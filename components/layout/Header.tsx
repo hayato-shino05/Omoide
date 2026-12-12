@@ -17,7 +17,7 @@ export default function Header({ title, showLanguageSelector = true, onMenuClick
 
   return (
     <header className="fixed top-3 left-3 right-3 sm:top-4 sm:left-4 sm:right-4 z-50">
-      <div className="bg-[#FFF9F3]/90 backdrop-blur-md rounded-2xl border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C] px-3.5 sm:px-5 py-2.5 sm:py-3">
+      <div className="bg-[#FFF9F3]/90 rounded-2xl border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C] px-3.5 sm:px-5 py-2.5 sm:py-3">
         <div className="flex items-center justify-between max-w-7xl mx-auto">
           {/* ロゴ / タイトル */}
           <div className="flex items-center gap-2.5 sm:gap-3">

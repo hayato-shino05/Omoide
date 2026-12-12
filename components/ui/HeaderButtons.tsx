@@ -17,7 +17,7 @@ export const HeaderButtons = React.memo(function HeaderButtons({ position }: Hea
     return (
       <button
         type="button"
-        className="btn-vintage flex items-center gap-2 px-6 py-3 text-[0.95em] min-h-[44px] cursor-pointer"
+        className="btn-vintage flex items-center gap-2 px-6 py-3 text-[0.95em] min-h-[44px] whitespace-nowrap cursor-pointer"
         onClick={() => openModal('album')}
         aria-label={t('viewAlbum')}
       >

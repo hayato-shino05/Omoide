@@ -51,7 +51,7 @@ describe('ToastProvider', () => {
     act(() => {
       screen.getByLabelText('closeNotification').click()
     })
-    // 退場アニメーション（200ms）後に削除される
+    // 退場アニメーション（150ms）後に削除される
     await waitFor(() => {
       expect(screen.queryByText('再生に失敗しました')).toBeNull()
     }, { timeout: 1000 })

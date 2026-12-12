@@ -95,7 +95,7 @@ export function ConfirmModal({
         return {
           iconBg: 'bg-amber-500/10 border-amber-500/30 text-amber-600',
           confirmBtn:
-            'bg-[#D95D39] hover:bg-[#C24E2B] text-white border-2 border-[#854D27] shadow-[3px_3px_0_#854D27] focus-visible:ring-[#854D27]/40',
+            'bg-[#D95D39] hover:bg-[#9A3818] text-white border-2 border-[#854D27] shadow-[3px_3px_0_#854D27] focus-visible:ring-[#854D27]/40',
         }
       default:
         return {

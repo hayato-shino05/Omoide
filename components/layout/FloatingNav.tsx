@@ -23,7 +23,7 @@ export default function FloatingNav({ items, position = 'bottom' }: FloatingNavP
 
   return (
     <nav aria-label="Floating Navigation" className={`${positionClasses} z-40`}>
-      <div className={`bg-[#FFF9F3]/90  backdrop-blur-md rounded-full border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C] p-1.5 sm:p-2 flex ${position === 'right' ? 'flex-col' : ''} gap-1`}>
+      <div className={`bg-[#FFF9F3]/95 rounded-full border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C] p-1.5 sm:p-2 flex ${position === 'right' ? 'flex-col' : ''} gap-1`}>
         {items.map((item) => (
           <button
             key={item.id}

@@ -12,7 +12,7 @@ export default function Footer({ showSocial = true }: FooterProps) {
 
   return (
     <footer className="relative z-10 mt-auto">
-      <div className="bg-[#FFF9F3]/90 backdrop-blur-md border-t-2 border-[#D4B08C]">
+      <div className="bg-[#FFF9F3]/90 border-t-2 border-[#D4B08C]">
         <div className="max-w-7xl mx-auto px-4 py-5 sm:py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             {/* 著作権表記 & オーナーリンク */}

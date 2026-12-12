@@ -1,16 +1,14 @@
 'use client'
 
-import { forwardRef, HTMLAttributes, useState } from 'react'
-import { Icon } from './Icon'
+import { forwardRef, HTMLAttributes } from 'react'
 
-type CardVariant = 'default' | 'glass' | 'solid' | 'gradient' | 'outline' | 'vintage'
+type CardVariant = 'default' | 'vintage' | 'outline'
 type CardSize = 'sm' | 'md' | 'lg'
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   variant?: CardVariant
   size?: CardSize
   hover?: boolean
-  glow?: boolean
   animated?: boolean
   as?: 'div' | 'article' | 'section'
 }
@@ -18,9 +16,6 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 const variantClasses: Record<CardVariant, string> = {
   default: 'bg-[#FFF9F3]/95  text-[#854D27]  border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C]',
   vintage: 'bg-[#FFF9F3]  text-[#854D27]  border-2 border-[#D4B08C] shadow-[6px_6px_0_#D4B08C]',
-  glass: 'bg-white/10  backdrop-blur-md border border-white/20  text-white shadow-lg',
-  solid: 'bg-stone-900/95 border border-stone-800 text-stone-100 shadow-xl',
-  gradient: 'bg-gradient-to-br from-[#FFF9F3] to-[#F7EDE2]   border-2 border-[#D4B08C] text-[#854D27]  shadow-[4px_4px_0_#D4B08C]',
   outline: 'bg-transparent border-2 border-[#D4B08C] text-[#854D27] ',
 }
 
@@ -36,7 +31,6 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
       variant = 'default',
       size = 'md',
       hover = false,
-      glow = false,
       animated = false,
       as: Component = 'div',
       className = '',
@@ -49,18 +43,6 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
     },
     ref
   ) => {
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
-    const [isHovered, setIsHovered] = useState(false)
-
-    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-      if (!glow) return
-      const rect = e.currentTarget.getBoundingClientRect()
-      setMousePosition({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      })
-    }
-
     const isInteractive = Boolean(onClick || hover)
     const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
       if (isInteractive && onClick && (e.key === 'Enter' || e.key === ' ')) {
@@ -77,9 +59,6 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
         onKeyDown={handleKeyDown}
         tabIndex={isInteractive && tabIndex === undefined ? 0 : tabIndex}
         role={isInteractive && role === undefined ? 'button' : role}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
         className={`
           relative overflow-hidden
           ${variantClasses[variant]}
@@ -94,28 +73,8 @@ const Card = forwardRef<HTMLDivElement, CardProps>(
         `}
         {...props}
       >
-        {/* グローエフェクト */}
-        {glow && isHovered && (
-          <div
-            className="absolute pointer-events-none transition-opacity duration-300"
-            style={{
-              background: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(212, 176, 140, 0.25), transparent 50%)`,
-              inset: 0,
-            }}
-          />
-        )}
-
         {/* コンテンツ */}
         <div className="relative z-10">{children}</div>
-
-        {/* ホバー時の光沢エフェクト */}
-        {hover && (
-          <div
-            className={`absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full transition-transform duration-700 pointer-events-none ${
-              isHovered ? 'translate-x-full' : ''
-            }`}
-          />
-        )}
       </Component>
     )
   }
@@ -220,47 +179,3 @@ export function CardImage({ src, alt, aspectRatio = 'video', overlay = false }: 
   )
 }
 
-// 統計情報カード
-interface StatsCardProps {
-  title: string
-  value: string | number
-  change?: { value: number; label?: string }
-  icon?: React.ReactNode
-  trend?: 'up' | 'down' | 'neutral'
-}
-
-export function StatsCard({ title, value, change, icon, trend }: StatsCardProps) {
-  const trendColors = {
-    up: 'text-emerald-700 ',
-    down: 'text-rose-700 ',
-    neutral: 'text-stone-600 ',
-  }
-
-  return (
-    <Card variant="default" hover glow>
-      <div className="flex items-start justify-between">
-        <div>
-          <p className="text-xs sm:text-sm text-stone-600 mb-1 font-medium">{title}</p>
-          <p className="text-2xl sm:text-3xl font-bold font-heading">{value}</p>
-          {change && (
-            <p className={`text-xs sm:text-sm mt-2 flex items-center gap-1 font-medium ${trendColors[trend || 'neutral']}`}>
-              {trend === 'up' && (
-                <Icon name="ArrowUp" size={16} className="text-emerald-600" aria-hidden="true" />
-              )}
-              {trend === 'down' && (
-                <Icon name="ArrowDown" size={16} className="text-rose-600" aria-hidden="true" />
-              )}
-              {change.value > 0 ? '+' : ''}{change.value}%
-              {change.label && <span className="opacity-70 ml-1">{change.label}</span>}
-            </p>
-          )}
-        </div>
-        {icon && (
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#D4B08C]/20 border border-[#D4B08C] flex items-center justify-center text-[#854D27] flex-shrink-0">
-            {icon}
-          </div>
-        )}
-      </div>
-    </Card>
-  )
-}

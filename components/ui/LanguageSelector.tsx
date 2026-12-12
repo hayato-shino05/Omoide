@@ -18,7 +18,7 @@ export function LanguageSelector() {
         name="language"
         value={language}
         onChange={(e) => setLanguage(e.target.value as Language)}
-        className="lang-select"
+        className="lang-select focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0B7285] focus-visible:outline-offset-2"
         title={t('language')}
         style={{
           padding: '6px 14px',
@@ -32,7 +32,6 @@ export function LanguageSelector() {
           fontWeight: 600,
           boxShadow: '0 3px 10px rgba(133, 77, 39, 0.35)',
           transition: 'transform 0.3s, box-shadow 0.3s',
-          outline: 'none',
           height: '38px',
         }}
         onMouseEnter={(e) => {

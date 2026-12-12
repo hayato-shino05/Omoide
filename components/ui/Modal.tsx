@@ -31,6 +31,10 @@ const sizeClasses = {
   widescreen: 'max-w-6xl',
 }
 
+// 開いているモーダルのスタック。Escape は一番上（最後に開いた）だけを閉じる。
+// これによりピッカー等の子モーダル表示中に Escape を押しても親フォームの下書きが失われない。
+const modalStack: symbol[] = []
+
 export default function Modal({
   isOpen,
   onClose,
@@ -51,6 +55,7 @@ export default function Modal({
   const [isAnimating, setIsAnimating] = useState(false)
   const [shouldRender, setShouldRender] = useState(isOpen)
   const modalRef = useRef<HTMLDivElement>(null)
+  const instanceRef = useRef<symbol>(Symbol('modal'))
   const previousActiveElement = useRef<HTMLElement | null>(null)
   const wasOpenRef = useRef(false)
   const closeTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -61,10 +66,11 @@ export default function Modal({
     () => false
   )
 
-  // Escape キー押下時のクローズ処理
+  // Escape キー押下時のクローズ処理（スタック最上位のモーダルのみ閉じる）
   const handleEscape = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && closeOnEscape) {
+      if (e.key === 'Escape' && closeOnEscape && modalStack[modalStack.length - 1] === instanceRef.current) {
+        e.stopPropagation()
         onClose()
       }
     },
@@ -92,6 +98,8 @@ export default function Modal({
 
   // アニメーションとライフサイクル管理
   useEffect(() => {
+    // cleanup 内で instanceRef.current が変わる問題を避けるため値を退避する
+    const instance = instanceRef.current
     if (isOpen) {
       if (closeTimeoutRef.current) {
         clearTimeout(closeTimeoutRef.current)
@@ -100,6 +108,7 @@ export default function Modal({
       if (!wasOpenRef.current) {
         previousActiveElement.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
         wasOpenRef.current = true
+        modalStack.push(instance)
       }
       requestAnimationFrame(() => {
         setShouldRender(true)
@@ -129,13 +138,15 @@ export default function Modal({
         setIsAnimating(false)
       })
       wasOpenRef.current = false
+      const stackIndex = modalStack.indexOf(instance)
+      if (stackIndex !== -1) modalStack.splice(stackIndex, 1)
       closeTimeoutRef.current = setTimeout(() => {
         setShouldRender(false)
         document.body.style.overflow = ''
         document.body.style.paddingRight = ''
         if (previousActiveElement.current?.isConnected) previousActiveElement.current.focus()
         previousActiveElement.current = null
-      }, 200)
+      }, 150)
     }
 
     return () => {
@@ -147,6 +158,8 @@ export default function Modal({
         clearTimeout(focusTimeoutRef.current)
         focusTimeoutRef.current = null
       }
+      const stackIndex = modalStack.indexOf(instance)
+      if (stackIndex !== -1) modalStack.splice(stackIndex, 1)
       document.removeEventListener('keydown', handleEscape)
       document.removeEventListener('keydown', handleTab)
       document.body.style.overflow = ''
@@ -181,7 +194,7 @@ export default function Modal({
       <div
         className={`${scrollBehavior === 'outside' ? 'min-h-full py-4 md:py-8' : ''} ${
           centered ? '' : 'pt-8 md:pt-16'
-        } px-2 md:px-4 w-full flex items-start md:items-center justify-center pointer-events-none pt-4 md:pt-0 overflow-y-auto`}
+        } px-2 md:px-4 w-full flex items-start md:items-center justify-center pointer-events-none pt-4 md:pt-0 overflow-y-auto overscroll-contain`}
         style={{ maxHeight: '100vh' }}
       >
         {/* ビンテージスタイルのモーダルコンテンツ */}
@@ -192,7 +205,7 @@ export default function Modal({
             border: variant === 'music' ? '2px solid #D4B08C' : '3px solid #D4B08C',
             borderRadius: '16px',
             boxShadow: variant === 'music' ? '0 12px 30px rgba(133, 77, 39, 0.18)' : '8px 8px 0 #D4B08C',
-            maxHeight: '92vh',
+            maxHeight: '92dvh',
             overflow: 'hidden',
             display: size === 'widescreen' ? 'flex' : undefined,
             flexDirection: size === 'widescreen' ? 'column' : undefined,
@@ -202,9 +215,9 @@ export default function Modal({
           className={`
             relative w-full ${sizeClasses[size]} ${variant === 'music' ? 'rounded-xl' : ''}
             ${size === 'widescreen' ? 'md:min-h-[580px]' : ''}
-            transition duration-200 ease-out
             pointer-events-auto
-            ${isAnimating ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4'}
+            motion-safe:transition motion-safe:duration-300 motion-safe:ease-out motion-reduce:transition-opacity motion-reduce:duration-150
+            ${isAnimating ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-[0.98] translate-y-3'}
           `}
           onClick={(e) => e.stopPropagation()}
         >
@@ -213,17 +226,11 @@ export default function Modal({
             <div 
               className="p-3.5 sm:p-5 flex justify-between items-center border-b-2 border-[#D4B08C]"
             >
-              <div>
+              <div className="min-w-0">
                 {title && (
                   <h2
                     id="modal-title"
-                    style={{
-                      color: '#854D27',
-                      fontFamily: 'var(--font-heading)',
-                      fontSize: '1.35rem',
-                      fontWeight: 'bold',
-                      margin: 0,
-                    }}
+                    className="m-0 text-[1.35rem] font-bold text-[#854D27] font-heading text-wrap-balance"
                   >
                     {title}
                   </h2>
@@ -231,12 +238,7 @@ export default function Modal({
                 {description && (
                   <p
                     id="modal-description"
-                    style={{
-                      color: '#854D27',
-                      opacity: 0.7,
-                      marginTop: '4px',
-                      fontSize: '0.85rem',
-                    }}
+                    className="mt-1 text-[0.85rem] text-[#854D27]/70"
                   >
                     {description}
                   </p>
@@ -245,10 +247,10 @@ export default function Modal({
               {showCloseButton && (
                 <button
                   onClick={onClose}
-                  className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer text-[#854D27] hover:opacity-80 active:scale-95 transition rounded-lg focus-visible:ring-2 focus-visible:ring-[#854D27]"
+                  className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer text-[#854D27] hover:bg-[#F3E5D8] active:scale-[0.96] transition rounded-lg focus-visible:ring-2 focus-visible:ring-[#854D27] motion-reduce:active:scale-100"
                   aria-label={t('close')}
                 >
-                  <Icon name="X" size={22} useSvg className="text-[#854D27]" aria-hidden="true" />
+                  <Icon name="X" size={22} className="text-[#854D27]" aria-hidden="true" />
                 </button>
               )}
             </div>
@@ -260,7 +262,7 @@ export default function Modal({
               flex: (size === 'widescreen' || size === 'full') ? 1 : undefined,
               minHeight: (size === 'widescreen' || size === 'full') ? 0 : undefined,
             }}
-            className={`p-3 sm:p-5 ${scrollBehavior === 'inside' && size !== 'widescreen' && size !== 'full' ? 'max-h-[60vh] overflow-y-auto' : 'max-h-[82vh] overflow-y-auto'}`}
+            className={`p-3 sm:p-5 ${scrollBehavior === 'inside' && size !== 'widescreen' && size !== 'full' ? 'max-h-[60vh] overflow-y-auto overscroll-contain' : 'max-h-[82vh] overflow-y-auto overscroll-contain'}`}
           >
             {children}
           </div>
@@ -316,21 +318,22 @@ export function ConfirmModal({
   const { t } = useLanguage()
   const resolvedConfirmText = confirmText ?? t('confirm')
   const resolvedCancelText = cancelText ?? t('cancel')
+  // 和風パレットに統一（コントラストは別途測定済み）
   const variantStyles = {
     danger: {
-      icon: <Icon name="AlertTriangle" size={24} className="text-rose-300" />,
-      iconBg: 'bg-red-500/20',
-      confirmClass: 'bg-red-500 hover:bg-red-600',
+      icon: <Icon name="AlertTriangle" size={24} className="text-[#B42318]" aria-hidden="true" />,
+      iconBg: 'bg-[#FDECEA] border-2 border-[#B42318]',
+      confirmClass: 'bg-[#B42318] hover:bg-[#9A1D14] focus-visible:ring-[#B42318]',
     },
     warning: {
-      icon: <Icon name="AlertTriangle" size={24} className="text-amber-300" />,
-      iconBg: 'bg-yellow-500/20',
-      confirmClass: 'bg-yellow-500 hover:bg-yellow-600',
+      icon: <Icon name="AlertTriangle" size={24} className="text-[#B54708]" aria-hidden="true" />,
+      iconBg: 'bg-[#FFF4E5] border-2 border-[#B54708]',
+      confirmClass: 'bg-[#B54708] hover:bg-[#9A3C06] focus-visible:ring-[#B54708]',
     },
     info: {
-      icon: <Icon name="Info" size={24} className="text-sky-300" />,
-      iconBg: 'bg-blue-500/20',
-      confirmClass: 'bg-blue-500 hover:bg-blue-600',
+      icon: <Icon name="Info" size={24} className="text-[#854D27]" aria-hidden="true" />,
+      iconBg: 'bg-[#F3E5D8] border-2 border-[#854D27]',
+      confirmClass: 'bg-[#854D27] hover:bg-[#6D3D1E] focus-visible:ring-[#854D27]',
     },
   }
 
@@ -342,20 +345,20 @@ export function ConfirmModal({
         <div className={`w-14 h-14 rounded-full ${style.iconBg} flex items-center justify-center mx-auto mb-4`}>
           {style.icon}
         </div>
-        <h3 className="text-lg font-bold text-[#854D27] mb-2 font-heading">{title}</h3>
-        <p className="text-stone-600 text-sm mb-6 leading-relaxed font-body">{message}</p>
+        <h3 className="text-lg font-bold text-[#854D27] mb-2 font-heading text-wrap-balance">{title}</h3>
+        <p className="text-[#5C4633] text-sm mb-6 leading-relaxed font-body">{message}</p>
         <div className="flex gap-3">
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 px-4 py-2.5 min-h-[44px] bg-[#FFF9F3] hover:bg-[#FAF0E6] text-[#854D27] border-2 border-[#D4B08C] rounded-xl font-semibold transition active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+            className="flex-1 px-4 py-2.5 min-h-[44px] bg-[#FFF9F3] hover:bg-[#FAF0E6] text-[#854D27] border-2 border-[#D4B08C] rounded-xl font-semibold transition active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] motion-reduce:active:scale-100"
           >
             {resolvedCancelText}
           </button>
           <button
             onClick={onConfirm}
             disabled={isLoading}
-            className={`flex-1 px-4 py-2.5 min-h-[44px] ${style.confirmClass} text-white rounded-xl font-semibold transition active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`}
+            className={`flex-1 px-4 py-2.5 min-h-[44px] ${style.confirmClass} text-[#FFF9F3] rounded-xl font-semibold transition active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 motion-reduce:active:scale-100`}
           >
             {isLoading && (
               <Icon name="LoaderCircle" size={16} className="animate-spin" aria-hidden="true" />
