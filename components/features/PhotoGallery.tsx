@@ -73,6 +73,19 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
 
   return (
     <div>
+      {/* アルバム読み込み済みでも upload 失敗などのエラーは常に表示する */}
+      {error && files.length > 0 && (
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border-2 border-[#B42318]/40 bg-[#FFF4F2] px-4 py-2.5" role="alert">
+          <p className="text-xs sm:text-sm font-bold text-[#8A1C13]">{error}</p>
+          <button
+            onClick={() => refetch()}
+            className="min-h-11 shrink-0 px-4 py-1.5 bg-[#854D27] text-[#FFF9F3] text-xs font-bold rounded-lg border border-[#D4B08C] cursor-pointer active:scale-[0.96] transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
+          >
+            {t('retry')}
+          </button>
+        </div>
+      )}
+
       {/* ツールバー：フィルタ ＋ アップロード ＋ スライドショー */}
       <div className="flex gap-2.5 mb-5 flex-wrap items-center justify-between">
         <div className="flex gap-2 flex-wrap">

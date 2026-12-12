@@ -13,7 +13,7 @@ export function BirthdayMessage({ message }: BirthdayMessageProps) {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ delay: 0.6, duration: 0.8 }}
-      className="bg-white/95 backdrop-blur-md rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto border-2 border-white/50"
+      className="bg-white/95 rounded-2xl p-8 shadow-2xl max-w-2xl mx-auto border-2 border-white/50"
       style={{
         boxShadow: '0 20px 60px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1)'
       }}

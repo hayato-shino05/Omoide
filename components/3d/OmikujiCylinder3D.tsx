@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { usePrefersReducedMotion } from '@/lib/hooks/useMediaQuery'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
@@ -30,6 +31,12 @@ export function OmikujiCylinder3D({
   const isRevealedRef = useRef(isRevealed)
   const onDrawRef = useRef(onDraw)
   const fortuneNumberRef = useRef(fortuneNumber)
+  // 動きの軽減時は常時アニメーションを止め、静止画のみ描画する
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const reducedMotionRef = useRef(prefersReducedMotion)
+  useEffect(() => {
+    reducedMotionRef.current = prefersReducedMotion
+  }, [prefersReducedMotion])
 
   useEffect(() => {
     isShakingRef.current = isShaking
@@ -536,6 +543,20 @@ export function OmikujiCylinder3D({
       const time = (nowTime - startTime) / 1000
 
       controls.update()
+
+      if (reducedMotionRef.current) {
+        // 動きの軽減: パーティクル・浮遊・シェイクを動かさず静止フレームのみ更新
+        // 結果開示済みならみくじ棒だけは開示位置で静止表示する
+        mainStickGroup.visible = isRevealedRef.current
+        if (isRevealedRef.current) {
+          mainStickGroup.position.y = 1.88
+          cylinderGroup.rotation.x = 0.08
+        } else {
+          mainStickGroup.position.y = 0.2
+        }
+        renderer.render(scene, camera)
+        return
+      }
 
       // 金粉パーティクルの上昇運動
       const gPos = goldGeo.attributes.position.array as Float32Array

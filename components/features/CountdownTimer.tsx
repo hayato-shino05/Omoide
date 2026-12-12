@@ -151,7 +151,7 @@ const PolaroidUnit = React.memo(function PolaroidUnit({ value, label, tapeStyle,
 
       {/* ポラロイド写真風カード */}
       <div
-        className="w-full bg-white/95 backdrop-blur-md p-1.5 pb-2 sm:p-2.5 sm:pb-3.5 md:p-3 md:pb-4 rounded-xs flex flex-col items-center transition-colors duration-300"
+        className="w-full bg-white/95 p-1.5 pb-2 sm:p-2.5 sm:pb-3.5 md:p-3 md:pb-4 rounded-xs flex flex-col items-center transition-colors duration-300"
         style={{
           boxShadow: '0 6px 18px -3px rgba(44, 24, 16, 0.2), 0 2px 4px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.9)',
         }}

@@ -61,7 +61,7 @@ export function TagInput({ tags, onChange, placeholder }: TagInputProps) {
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={tags.length === 0 ? effectivePlaceholder : ''}
-        className="flex-1 min-w-[120px] min-h-[36px] px-2 border-none outline-hidden bg-transparent font-[var(--font-body)] text-sm text-[#2C1810]"
+        className="flex-1 min-w-[120px] min-h-[44px] px-2 border-none bg-transparent font-[var(--font-body)] text-base sm:text-sm text-[#2C1810] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]/40 rounded"
       />
     </div>
   )

@@ -37,11 +37,16 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
       const currentDay = now.getDate()
       const currentYear = now.getFullYear()
 
-      // メディアと掲示板投稿を取得
+      // メディアと掲示板投稿を取得（同日照合はクライアント側で行うため広めに取得）
       const [mediaRes, postsRes] = await Promise.all([
-        supabase.from('media_submissions').select('*').order('created_at', { ascending: false }).limit(100),
-        supabase.from('bulletin_posts').select('*').order('created_at', { ascending: false }).limit(100),
+        supabase.from('media_submissions').select('*').order('created_at', { ascending: false }).limit(1000),
+        supabase.from('bulletin_posts').select('*').order('created_at', { ascending: false }).limit(1000),
       ])
+
+      // クエリ自体の失敗は空状態と区別してエラー表示する
+      if (mediaRes.error || postsRes.error) {
+        throw mediaRes.error ?? postsRes.error
+      }
 
       const matchedMemories: FlashbackMemory[] = []
 
@@ -63,7 +68,8 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
               type: 'media',
               sender: item.sender,
               content: item.description || undefined,
-              mediaUrl: data?.publicUrl,
+              // R2 の公開URLに空白が含まれる場合があるためブラウザ再生用にエンコードする
+              mediaUrl: data?.publicUrl ? encodeURI(data.publicUrl) : undefined,
               mediaKind: item.media_kind as 'image' | 'video' | 'audio',
               createdAt: item.created_at,
               yearsAgo: currentYear - date.getFullYear(),
@@ -121,7 +127,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
           <p className="text-sm text-red-600 font-bold mb-4">{error}</p>
           <button
             onClick={() => fetchFlashbackMemories()}
-            className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition shadow-md cursor-pointer inline-flex items-center gap-2"
+            className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-[0.96] transition shadow-md cursor-pointer inline-flex items-center gap-2 focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
           >
             <RotateCcw size={16} />
             {t('retry')}
@@ -188,7 +194,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
             <div className="flex items-center justify-between mt-4 px-2">
               <button
                 onClick={() => setCurrentIndex((prev) => (prev > 0 ? prev - 1 : memories.length - 1))}
-                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition cursor-pointer flex items-center justify-center shadow-xs"
+                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-[0.96] transition cursor-pointer flex items-center justify-center shadow-xs focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
                 aria-label={t('previousMedia')}
               >
                 {t('previousMedia')}
@@ -198,7 +204,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
               </span>
               <button
                 onClick={() => setCurrentIndex((prev) => (prev < memories.length - 1 ? prev + 1 : 0))}
-                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition cursor-pointer flex items-center justify-center shadow-xs"
+                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-[0.96] transition cursor-pointer flex items-center justify-center shadow-xs focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
                 aria-label={t('nextMedia')}
               >
                 {t('nextMedia')}
@@ -223,7 +229,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
                 onClose?.()
                 openModal('message')
               }}
-              className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition shadow-md cursor-pointer flex items-center justify-center"
+              className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-[0.96] transition shadow-md cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
             >
               {t('sendMessage')}
             </button>
@@ -232,7 +238,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
                 onClose?.()
                 openModal('album')
               }}
-              className="min-h-11 px-5 py-2.5 rounded-xl bg-transparent border border-[#854D27] text-[#854D27] text-xs font-bold hover:bg-[#854D27]/10 active:scale-95 transition cursor-pointer flex items-center justify-center"
+              className="min-h-11 px-5 py-2.5 rounded-xl bg-transparent border border-[#854D27] text-[#854D27] text-xs font-bold hover:bg-[#854D27]/10 active:scale-[0.96] transition cursor-pointer flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
             >
               {t('viewAlbum')}
             </button>

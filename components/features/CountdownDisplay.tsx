@@ -32,7 +32,7 @@ export function CountdownDisplay({ selectedBirthday }: { selectedBirthday?: Birt
   if (!nextBirthday) {
     return (
       <div className="flex items-center justify-center min-h-[40vh]">
-        <div className="p-6 sm:p-8 rounded-2xl bg-white/80 backdrop-blur-xl border border-white/60 text-center shadow-xl">
+        <div className="p-6 sm:p-8 rounded-2xl bg-white/80 border border-white/60 text-center shadow-xl">
           <p className="text-base sm:text-lg font-bold text-[#4A2400]">
             {t('noBirthdayData')}
           </p>
@@ -60,7 +60,7 @@ export function CountdownDisplay({ selectedBirthday }: { selectedBirthday?: Birt
             exit={{ opacity: 0, scale: 0.85, y: 15 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             onClick={() => setIsHidden(false)}
-            className="group px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/90 backdrop-blur-xl border border-white/90 text-[#4A2400] font-black text-xs sm:text-sm shadow-xl hover:bg-white hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer"
+            className="group px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/90 border border-white/90 text-[#4A2400] font-black text-xs sm:text-sm shadow-xl hover:bg-white hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer"
             style={{
               boxShadow: '0 12px 30px -4px rgba(44, 24, 16, 0.25)',
             }}
@@ -117,7 +117,7 @@ export function CountdownDisplay({ selectedBirthday }: { selectedBirthday?: Birt
             <div className="flex flex-col items-center gap-1 sm:gap-1.5 mb-3 sm:mb-5 text-center">
               <div className="flex items-center gap-1.5 sm:gap-2">
                 <span
-                  className="text-[10px] sm:text-xs font-black tracking-widest text-[#522500] uppercase"
+                  className="text-[11px] sm:text-xs font-black tracking-widest text-[#522500] uppercase"
                   style={{
                     fontFamily: 'var(--font-heading)',
                   }}
@@ -126,7 +126,7 @@ export function CountdownDisplay({ selectedBirthday }: { selectedBirthday?: Birt
                 </span>
                 {targetDateStr && (
                   <span
-                    className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold text-[#4A2400] shadow-xs"
+                    className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full text-[11px] sm:text-[11px] font-bold text-[#4A2400] shadow-xs"
                     style={{
                       background: 'rgba(255, 255, 255, 0.85)',
                       border: '1px solid rgba(215, 195, 181, 0.7)',

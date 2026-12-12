@@ -109,6 +109,13 @@ export function MediaViewer({
         goToNext()
       }
       if (e.key === ' ') {
+        // フォーカスがボタン等の操作可能要素にある場合はネイティブの Space 挙動を邪魔しない
+        const target = e.target as HTMLElement | null
+        const onControl =
+          target &&
+          target !== document.body &&
+          target.closest('button, a, input, select, textarea, video[controls], [tabindex]') !== null
+        if (onControl) return
         e.preventDefault()
         setIsPlaying(!isPlaying)
         onToggleSlideshow?.()
@@ -242,10 +249,9 @@ export function MediaViewer({
         onClick={onClose}
         style={{
           position: 'fixed',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: '100vh',
+          inset: 0,
+          width: '100%',
+          height: '100dvh',
           background: '#000',
           zIndex: 999999,
           display: 'flex',
@@ -421,8 +427,8 @@ export function MediaViewer({
           transition={{ duration: 0.3 }}
           onClick={(e) => e.stopPropagation()}
           style={{
-            width: '100vw',
-            height: '100vh',
+            width: '100%',
+            height: '100dvh',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
