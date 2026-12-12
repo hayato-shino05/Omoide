@@ -2,13 +2,17 @@
 
 このプロジェクトの変更履歴は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) の形式に沿い、バージョンは [Semantic Versioning](https://semver.org/lang/ja/) に従います。
 
-## [Unreleased] - 2026-12-12
+## [1.1.0] - 2026-12-12
 
 ### Security
 
-- 匿名ロールによる `music_tracks` への INSERT と `cleanup_stale_study_rooms()` の実行権限、未使用バケットへの匿名 INSERT ポリシーを廃止
-- `study_rooms.passcode` を平文から bcrypt ハッシュへ移行し、検証を service_role 専用 RPC `verify_study_room_passcode` に集約
-- 本番環境で Supabase の環境変数（URL / service role key）が欠けている場合、fail-closed で例外を投げるよう変更。study 系 API のモックフォールバックは本番では 503 で拒否
+- 匿名ロールによる `music_tracks` への INSERT と `cleanup_stale_study_rooms()` の実行権限、未使用バケットへの匿名 INSERT ポリシーを廃止（`20260922000000`）
+- `study_rooms.passcode` を平文から bcrypt ハッシュへ移行し、検証を service_role 専用 RPC `verify_study_room_passcode` に集約（`20260922000001`）
+- `study_rooms` / `study_room_members` のテーブルレベル SELECT を `anon` / `authenticated` から剥奪し、列単位（Column-Level Security）でのみハッシュ列を除外して再付与（`20261213000000`）
+- `create_study_room` / `join_study_room` の RPC 応答から `passcode_hash` ・ `host_token_hash` ・ `member_token_hash` を除外（`20261213000002`）
+- `20261212000003` が作成した存在しないカラムを参照する壊れた RPC オーバーロードを削除し、正規シグネチャも含め `public` / `anon` / `authenticated` から EXECUTE を剥奪（`20261213000000`）
+- `jamendo:` 参照を持つ既存行がある環境でも安全に適用できるよう、`NOT VALID` で拘束を追加してから `VALIDATE` する方式へ変更（`20261213000001`）
+- 本番環境で Supabase の環境変数（URL / service role key）が欠けている場合、anon キーへの暗黙フォールバックをやめ fail-closed で例外を投げるよう変更。study 系 API のモックフォールバックは本番では 503 で拒否
 - `next.config.ts` に HSTS・`X-Frame-Options`・`X-Content-Type-Options` などのセキュリティヘッダーを追加
 - API の catch で握りつぶしていたエラーを `lib/api-logger.ts` の構造化ログへ記録し、クライアントには内部メッセージを返さないよう変更
 - `study/playback` の署名鍵としてハードコードされていた定数を廃止し、ホストトークンなしでは署名しないよう変更
@@ -21,6 +25,7 @@
 - モーダルの Escape をスタック最上位のみに限定し、フォーカスリングを統一
 - 勉強部屋のダイアログを portal 化し、BGM 同期のハートビートと自動再生ブロック検知を修正
 - ゲーム・クイズに読み込み状態と正しい ARIA ロールを追加し、クイズのシャッフル偏りを解消
+- マイグレーション検証テスト 15 件を追加し、全 120 テストがパス
 
 ### Changed
 
@@ -31,25 +36,7 @@
 - 背景動画 6 本を約 170MB から約 6MB へ圧縮し、読み込みをアイドル時まで遅延
 - タブ非表示時に Sparkles / Fireflies / TimeCapsule / ルーム BGM 同期のタイマーを停止
 - `app/api/music/curated` に `revalidate = 3600` を設定し CDN キャッシュを有効化
-
-## [1.1.0] - 2026-09-21
-
-### Added
-
-- 想い出カード・おみくじ結果の高解像度 PNG エクスポートにおける計算済みスタイル再帰注入（`applyComputedStylesRecursively`）およびドキュメントスタイルシート収集（`collectDocumentStyles`）エンジン
-- PWA Service Worker v2 における言語別ルートシェル（`/`, `/?locale=ja`, `/?locale=en`）の独立事前キャッシュおよび和モダンオフライン HTML フォールバック
-- Supabase によるクイズ（`birthday_quizzes`）、神経衰弱デッキ（`memory_card_decks`）、13 祝祭日パック（`festival_packs`）の動的 DB 移行とオフライン自動フォールバック
-
-### Security
-
-- 勉強部屋（`study_rooms`, `study_room_members`）における Column-Level Security（CLS）の導入。`anon` および `authenticated` ロールからの認証トークンハッシュ（`host_token_hash`, `member_token_hash`）公開 SELECT を完全遮断
-- 掲示板（`bulletin_posts`）および返信（`post_replies`）の RLS `WITH CHECK` 制約強化によるシステム生成スレッドの偽造・いいね数改ざん防止
-
-### Fixed
-
-- Keepsake Exporter における Tailwind CSS スタイル欠落の解消
-- Service Worker における多言語 HTML キャッシュの混在解消
-- 全 19 テストスイート（110 テストケース）による画像読み込みライフサイクル・エクスポート・SQL 制約の網羅的検証
+- README にスクリーンショット節を追加（デスクトップ2枚の2カラム表＋モバイル1枚、`assets/screenshots/`）し、目次を廃止。STRUCTURE.md / DATABASE.md も実装と同期
 
 ## [1.0.0] - 2026-09-20
 
@@ -123,5 +110,7 @@
 - リアルタイムチャット、メッセージボード、ボイス・ビデオメッセージ、バーチャルギフト、共有導線
 - 季節・イベントテーマ、動画背景、多言語対応
 
-[Unreleased]: https://github.com/hayato-shino05/Omoide/compare/0.5...HEAD
+[Unreleased]: https://github.com/hayato-shino05/Omoide/compare/1.1.0...HEAD
+[1.1.0]: https://github.com/hayato-shino05/Omoide/releases/tag/1.1.0
+[1.0.0]: https://github.com/hayato-shino05/Omoide/releases/tag/1.0
 [0.5.0]: https://github.com/hayato-shino05/Omoide/releases/tag/0.5

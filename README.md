@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="README.en.md"><img src="https://img.shields.io/badge/lang-English-blue" alt="英語版README"></a>
-  <img src="https://img.shields.io/badge/%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3-0.1.0-4f46e5" alt="バージョン 0.1.0">
+  <img src="https://img.shields.io/badge/%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3-1.1.0-4f46e5" alt="バージョン 1.1.0">
   <a href="LICENSE"><img src="https://img.shields.io/badge/%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9-MIT-yellow" alt="MIT ライセンス"></a>
   <img src="https://img.shields.io/badge/Next.js-16.0.7-black?logo=nextdotjs" alt="Next.js 16.0.7">
   <img src="https://img.shields.io/badge/React-19.2.1-61DAFB?logo=react&logoColor=111111" alt="React 19.2.1">
