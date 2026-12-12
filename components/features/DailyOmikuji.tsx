@@ -1,14 +1,13 @@
 'use client'
 
 import { useState, useMemo, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import dynamic from 'next/dynamic'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useToast } from '@/components/ui/Toast'
 import { Icon } from '@/components/ui/Icon'
 import { OMIKUJI_DATA, OMIKUJI_FORTUNES, type OmikujiFortune } from '@/data/omikujiData'
 import { useDailyFortunes } from '@/lib/hooks/useDailyFortunes'
-import { generateOmikujiCardImage } from '@/lib/export/keepsakeExporter'
 import { LANGUAGE_COOKIE_NAME } from '@/lib/i18n/cookie'
 import { DEFAULT_LOCALE, translate } from '@/lib/i18n/resolveLocale'
 import type { Locale } from '@/lib/i18n/types'
@@ -55,6 +54,7 @@ export interface DailyOmikujiProps {
 export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {}) {
   const { t, language } = useLanguage()
   const toast = useToast()
+  const shouldReduceMotion = useReducedMotion()
   const { fortunes: hookFortunes } = useDailyFortunes()
   const fortunes = propFortunes ?? hookFortunes ?? OMIKUJI_FORTUNES
   const [isShaking, setIsShaking] = useState(false)
@@ -131,6 +131,8 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
     if (!result || isExporting) return
     setIsExporting(true)
     try {
+      // 画像書き出しは重いので、保存操作時にだけ読み込む
+      const { generateOmikujiCardImage } = await import('@/lib/export/keepsakeExporter')
       const dataUrl = await generateOmikujiCardImage(result, {
         language: language === 'ja' ? 'ja' : 'en',
       })
@@ -205,7 +207,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
             <button
               onClick={handleDraw}
               disabled={isShaking}
-              className="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-sm shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full min-h-[44px] py-3 px-6 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none active:scale-[0.96] motion-reduce:active:scale-100"
             >
               <Icon name="Sparkles" size={20} />
               <span>{isShaking ? t('omikujiDrawing') : t('omikujiDraw')}</span>
@@ -220,7 +222,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
           <button
             type="button"
             onClick={() => setMigrationAttempt((attempt) => attempt + 1)}
-            className="mt-2 min-h-11 rounded-lg border border-[#8A1C13]/40 px-3 font-bold underline underline-offset-2"
+            className="mt-2 min-h-11 rounded-lg border border-[#8A1C13]/40 px-3 font-bold underline underline-offset-2 focus-visible:ring-2 focus-visible:ring-[#8A1C13] focus-visible:outline-none"
           >
             {t('omikujiMigrationRetry')}
           </button>
@@ -255,9 +257,11 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
       <AnimatePresence>
         {result && (
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
+            role="status"
+            aria-live="polite"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={shouldReduceMotion ? { duration: 0.15 } : { duration: 0.5, ease: 'easeOut' }}
             className="w-full bg-[#FFFDF9] border-2 border-[#D4B08C] rounded-2xl p-5 shadow-xl relative text-left"
             style={{
               backgroundImage: 'radial-gradient(#D4B08C 0.6px, transparent 0.6px)',
@@ -288,7 +292,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
 
             {/* 祝詠・和歌 / 俳句 */}
             <div className="bg-[#854D27]/5 border border-[#D4B08C]/60 rounded-xl p-3.5 mb-4">
-              <span className="text-[10px] font-bold text-[#854D27]/80 uppercase block mb-1">
+              <span className="text-[11px] font-bold text-[#854D27]/80 uppercase block mb-1">
                 📜 {t('omikujiPoemLabel')}
               </span>
               <p className="text-sm font-serif text-[#854D27] italic font-semibold leading-relaxed">
@@ -304,7 +308,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
             {/* 4大運勢カテゴリ（縁・健・志・祝） */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-5">
               {/* 1. 縁（絆・人間関係） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Heart" size={14} />
                   <span>{t('omikujiBondLabel')}</span>
@@ -315,7 +319,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
               </div>
 
               {/* 2. 健（健康・心身） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Sparkles" size={14} />
                   <span>{t('omikujiHealthLabel')}</span>
@@ -326,7 +330,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
               </div>
 
               {/* 3. 志（願い事・目標） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Star" size={14} />
                   <span>{t('omikujiWishLabel')}</span>
@@ -337,7 +341,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
               </div>
 
               {/* 4. 祝（誕生日の祝福） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Cake" size={14} />
                   <span>{t('omikujiBlessingLabel')}</span>
@@ -351,7 +355,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
             {/* ラッキー情報バー（色・品・数字） */}
             <div className="grid grid-cols-3 gap-2 p-3 bg-[#854D27]/10 border border-[#D4B08C] rounded-xl text-center items-start">
               <div>
-                <span className="text-[10px] font-bold text-[#854D27]/70 uppercase block mb-0.5">
+                <span className="text-[11px] font-bold text-[#854D27]/70 uppercase block mb-0.5">
                   {t('omikujiLuckyColor')}
                 </span>
                 <span className="text-xs font-bold text-[#854D27] leading-snug break-words block">
@@ -359,7 +363,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-[#854D27]/70 uppercase block mb-0.5">
+                <span className="text-[11px] font-bold text-[#854D27]/70 uppercase block mb-0.5">
                   {t('omikujiLuckyItem')}
                 </span>
                 <span className="text-xs font-bold text-[#854D27] leading-snug break-words block">
@@ -367,7 +371,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
                 </span>
               </div>
               <div>
-                <span className="text-[10px] font-bold text-[#854D27]/70 uppercase block mb-0.5">
+                <span className="text-[11px] font-bold text-[#854D27]/70 uppercase block mb-0.5">
                   {t('omikujiLuckyNumber')}
                 </span>
                 <span className="text-xs font-black text-[#854D27] leading-snug block">
@@ -382,7 +386,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
                 type="button"
                 onClick={handleSaveCard}
                 disabled={isExporting}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full min-h-[44px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2 focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none active:scale-[0.96] motion-reduce:active:scale-100"
               >
                 <Icon name="Download" size={16} />
                 <span>{isExporting ? t('exportingImage') : t('omikujiSaveCard')}</span>

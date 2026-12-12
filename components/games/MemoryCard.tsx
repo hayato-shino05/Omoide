@@ -33,7 +33,7 @@ export const MemoryCard = React.memo(function MemoryCard({
           : `カード ${index + 1}: 裏面`
       }
       aria-pressed={isFlipped}
-      className={`relative w-full aspect-square min-h-[44px] min-w-[44px] p-0 rounded-lg cursor-pointer select-none transition-all duration-200
+      className={`relative w-full aspect-square min-h-[44px] min-w-[44px] p-0 rounded-lg cursor-pointer select-none transition duration-200
         focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:ring-offset-2 focus-visible:outline-none
         ${isFlipped || isMatched ? 'cursor-default' : 'hover:shadow-md active:shadow-none'}
       `}
@@ -71,7 +71,7 @@ export const MemoryCard = React.memo(function MemoryCard({
 
         {/* カードの表面（絵柄表示・和紙アイボリー背景） */}
         <div
-          className={`absolute inset-0 rounded-lg flex items-center justify-center border-2 transition-all duration-200
+          className={`absolute inset-0 rounded-lg flex items-center justify-center border-2 transition duration-200
             ${
               isMatched
                 ? 'bg-[#E8F5E9] border-[#2E7D32] shadow-[0_0_12px_rgba(46,125,50,0.35)]'

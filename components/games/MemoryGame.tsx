@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useMemoryGame } from '@/lib/hooks/useMemoryGame'
 import { useMemoryDecks, type MemoryDeck } from '@/lib/hooks/useMemoryDecks'
@@ -119,12 +119,12 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
                       key={deck.id}
                       type="button"
                       onClick={() => setSelectedDeck(deck)}
-                      className={`min-h-[44px] p-3 rounded-lg border-2 text-left transition-all duration-200 cursor-pointer flex flex-col justify-between
+                      className={`min-h-[44px] p-3 rounded-lg border-2 text-left transition duration-200 cursor-pointer flex flex-col justify-between
                         focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none
                         ${
                           isSelected
                             ? 'bg-[#854D27] text-[#FFF9F3] border-[#854D27] shadow-[2px_2px_0_#D4B08C]'
-                            : 'bg-white/80 text-[#854D27] border-[#D4B08C] hover:bg-white'
+                            : 'bg-white/80 text-[#854D27] border-[#D4B08C] hover:bg-[#FFFDF9]'
                         }
                       `}
                     >
@@ -148,7 +148,7 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
             <button
               type="button"
               onClick={() => handleStartWithDeck(selectedDeck)}
-              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-base cursor-pointer shadow-[4px_4px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-base cursor-pointer shadow-[4px_4px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               {t('gameStart')}
             </button>
@@ -193,14 +193,14 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
             <button
               type="button"
               onClick={handleRestart}
-              className="min-h-[44px] px-6 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-6 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               {t('gameRestart')}
             </button>
             <button
               type="button"
               onClick={resetGame}
-              className="min-h-[44px] px-6 py-3 bg-white text-[#854D27] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:bg-[#FFF9F3] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-6 py-3 bg-[#FFFDF9] text-[#854D27] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:bg-[#FFF9F3] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               テーマ変更
             </button>
@@ -216,7 +216,7 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
             </span>
             <button
               type="button"
-              onClick={resetGame}
+              onClick={onClose}
               className="text-xs text-[#854D27]/80 hover:text-[#854D27] underline cursor-pointer p-1 focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none rounded"
             >
               ゲームを中断して戻る
@@ -225,11 +225,11 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
 
           <div
             className="grid grid-cols-4 gap-2 sm:gap-3 p-3 bg-[#F3E5D8]/40 border-2 border-[#D4B08C] rounded-xl shadow-[3px_3px_0_#D4B08C]"
-            role="grid"
+            role="group"
             aria-label="記憶ゲームのカードグリッド"
           >
             {cards.map((card, index) => (
-              <div key={card.id} role="gridcell" className="w-full flex items-center justify-center">
+              <div key={card.id} className="w-full flex items-center justify-center">
                 <MemoryCard
                   index={index}
                   emoji={card.emoji}

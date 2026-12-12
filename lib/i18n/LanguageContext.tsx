@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { locales } from '@/data/generated/locales'
 import { DEFAULT_LOCALE, normalizeLocale, resolveLocale, translate } from './resolveLocale'
 import type { Language, Locale, TranslationKey } from './types'
@@ -46,8 +46,14 @@ export function LanguageProvider({
     [locale],
   )
 
+  // 参照を固定し、言語が変わらない限り 73 の consumer が再描画されないようにする
+  const value = useMemo(
+    () => ({ language, locale, setLanguage, t }),
+    [language, locale, setLanguage, t],
+  )
+
   return (
-    <LanguageContext.Provider value={{ language, locale, setLanguage, t }}>
+    <LanguageContext.Provider value={value}>
       {children}
     </LanguageContext.Provider>
   )

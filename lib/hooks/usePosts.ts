@@ -10,6 +10,7 @@ export interface Post {
   message: string
   media_object_path: string | null
   media_url?: string
+  music_track_id?: string | null
   birthday_person: string | null
   celebration_date: string | null
   timezone: string | null
@@ -70,13 +71,13 @@ export function usePosts() {
     try {
       let queryResult: PostsQueryResult = await getSupabase()
         .from('bulletin_posts')
-        .select('id, sender, message, media_object_path, birthday_person, celebration_date, timezone, is_system_generated, created_at, likes, post_replies(count)')
+        .select('id, sender, message, media_object_path, birthday_person, celebration_date, timezone, is_system_generated, created_at, likes, music_track_id, post_replies(count)')
         .order('created_at', { ascending: false })
 
       if (queryResult.error && (queryResult.error.message?.includes('likes') || queryResult.error.code === '42703')) {
         queryResult = await getSupabase()
           .from('bulletin_posts')
-          .select('id, sender, message, media_object_path, birthday_person, celebration_date, timezone, is_system_generated, created_at, post_replies(count)')
+          .select('id, sender, message, media_object_path, birthday_person, celebration_date, timezone, is_system_generated, created_at, music_track_id, post_replies(count)')
           .order('created_at', { ascending: false })
       }
 

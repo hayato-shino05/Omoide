@@ -67,19 +67,19 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
           type="button"
           onClick={onOpenPicker}
           aria-label={t('selectPostToReplyCta')}
-          className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#D4B08C] bg-orange-50/50 hover:bg-orange-50 px-4 py-3 font-body font-bold text-[#D95D39] transition-all hover:border-[#D95D39] hover:shadow-xs active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+          className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#D4B08C] bg-orange-50/50 hover:bg-orange-50 px-4 py-3 font-body font-bold text-[#B8431F] transition hover:border-[#B8431F] hover:shadow-xs active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8431F]"
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
             <span
-              className="w-8 h-8 rounded-lg bg-orange-500/15 text-[#D95D39] flex items-center justify-center shrink-0 border border-orange-600/20"
+              className="w-8 h-8 rounded-lg bg-orange-500/15 text-[#B8431F] flex items-center justify-center shrink-0 border border-orange-600/20"
               aria-hidden="true"
             >
               <Icon name="ClipboardList" size={18} useSvg />
             </span>
             <span className="text-sm truncate">{t('selectPostToReplyCta')}</span>
           </span>
-          <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-[#D95D39] text-white shrink-0 shadow-2xs font-semibold">
-            <span>{t('chooseSong').replace(/曲|Song/g, '選択')}</span>
+          <span className="inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-lg bg-[#B8431F] text-white shrink-0 shadow-2xs font-semibold">
+            <span>{t('choosePostCta')}</span>
             <Icon name="ChevronRight" size={14} useSvg />
           </span>
         </button>
@@ -94,7 +94,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
 
   return (
     <section
-      className="mb-4 rounded-2xl border-2 border-[#D95D39]/40 bg-[#FFF9F3] p-3.5 shadow-xs transition-all relative overflow-hidden"
+      className="mb-4 rounded-2xl border-2 border-[#D95D39]/40 bg-[#FFF9F3] p-3.5 shadow-xs transition relative overflow-hidden"
       aria-labelledby="selected-post-label"
     >
       {/* 左端アクセントカラーバー */}
@@ -105,11 +105,11 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
 
       <div className="flex items-center justify-between gap-2 mb-2 pl-1.5">
         <p id="selected-post-label" className="text-xs font-bold text-[#854D27] flex items-center gap-1.5">
-          <Icon name="CheckCircle2" size={14} className="text-[#D95D39]" useSvg />
+          <Icon name="CheckCircle2" size={14} className="text-[#B8431F]" useSvg />
           <span>{t('selectPostTitle')}</span>
         </p>
         <span
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${
             isThread
               ? 'bg-pink-50 border-pink-200 text-pink-700'
               : 'bg-blue-50 border-blue-200 text-blue-700'
@@ -178,7 +178,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
           type="button"
           onClick={onOpenPicker}
           aria-label={t('changePost')}
-          className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D95D39] bg-[#D95D39] font-body text-xs font-bold text-white hover:brightness-105 active:scale-95 cursor-pointer transition-all shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+          className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#B8431F] bg-[#B8431F] font-body text-xs font-bold text-white hover:brightness-105 active:scale-95 cursor-pointer transition shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8431F]"
         >
           {t('changePost')}
         </button>
@@ -187,7 +187,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
             type="button"
             onClick={onClear}
             aria-label={t('clearSelection')}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D4B08C] bg-transparent font-body text-xs font-semibold text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+            className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D4B08C] bg-transparent font-body text-xs font-semibold text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8431F]"
           >
             {t('clearSelection')}
           </button>

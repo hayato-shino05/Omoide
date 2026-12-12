@@ -106,7 +106,7 @@ export default function ShareButton({ url, title, text }: ShareButtonProps) {
         onClick={handleNativeShare}
         aria-expanded={showMenu}
         aria-haspopup="menu"
-        className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#FFF9F3] dark:bg-stone-900 border-2 border-[#D4B08C] shadow-[2px_2px_0_#D4B08C] hover:shadow-[3px_3px_0_#D4B08C] hover:bg-[#FAF0E6] flex items-center justify-center text-[#854D27] dark:text-[#D4B08C] transition-all active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+        className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#FFF9F3] border-2 border-[#D4B08C] shadow-[2px_2px_0_#D4B08C] hover:shadow-[3px_3px_0_#D4B08C] hover:bg-[#FAF0E6] flex items-center justify-center text-[#854D27] transition active:scale-[0.96] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
         aria-label={t('share')}
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -118,7 +118,7 @@ export default function ShareButton({ url, title, text }: ShareButtonProps) {
         <div
           role="menu"
           aria-label={t('share')}
-          className="absolute right-0 mt-2 w-52 bg-[#FFF9F3] dark:bg-stone-900 rounded-xl border-2 border-[#D4B08C] shadow-[6px_6px_0_#D4B08C] p-1.5 z-50 flex flex-col gap-1"
+          className="absolute right-0 mt-2 w-52 bg-[#FFF9F3] rounded-xl border-2 border-[#D4B08C] shadow-[6px_6px_0_#D4B08C] p-1.5 z-50 flex flex-col gap-1"
         >
           {shareLinks.map((link) => (
             <a
@@ -128,7 +128,7 @@ export default function ShareButton({ url, title, text }: ShareButtonProps) {
               aria-label={link.name === 'LINE' ? t('shareOnLine') : undefined}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#854D27] dark:text-stone-200 hover:bg-[#FAF0E6] dark:hover:bg-stone-800 rounded-lg transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+              className="flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#854D27] hover:bg-[#FAF0E6] rounded-lg transition-colors min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
               onClick={() => setShowMenu(false)}
             >
               {link.icon}
@@ -138,9 +138,9 @@ export default function ShareButton({ url, title, text }: ShareButtonProps) {
           <button
             onClick={handleCopyLink}
             role="menuitem"
-            className="w-full flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#854D27] dark:text-stone-200 hover:bg-[#FAF0E6] dark:hover:bg-stone-800 rounded-lg transition-colors cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+            className="w-full flex items-center gap-3 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#854D27] hover:bg-[#FAF0E6] rounded-lg transition-colors cursor-pointer min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
           >
-            <svg className="w-5 h-5 text-[#854D27] dark:text-[#D4B08C]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="w-5 h-5 text-[#854D27]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
             </svg>
             <span>{copied ? t('copied') : t('copyLink')}</span>

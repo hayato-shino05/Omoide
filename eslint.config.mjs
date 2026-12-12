@@ -10,6 +10,7 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    "coverage/**",
     "next-env.d.ts",
     // ツールリング生成物・ローカル作業領域はリント対象外
     ".gitnexus/**",

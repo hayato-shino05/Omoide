@@ -159,7 +159,9 @@ export async function updateStudyRoomPlayback(
     return { success: false }
   }
 
-  const hostToken = getStoredHostToken(roomId)
+  // ホスト移行時は host_token_hash が旧メンバーの member_token_hash になるため、
+  // host token が無い場合は自分の member token でフォールバックする
+  const hostToken = getStoredHostToken(roomId) ?? getStoredMemberToken(roomId)
 
   // サーバーサイドAPI経由でホスト権限を厳格に検証して更新（クライアント直接更新バイパスを排除）
   try {
@@ -315,7 +317,7 @@ export async function respondStudyRoomSongRequest(
   requestId: string,
   action: 'approve' | 'reject'
 ): Promise<{ success: boolean; error?: string }> {
-  const hostToken = getStoredHostToken(roomId)
+  const hostToken = getStoredHostToken(roomId) ?? getStoredMemberToken(roomId)
   try {
     const res = await fetch('/api/study/respond-song-request', {
       method: 'POST',

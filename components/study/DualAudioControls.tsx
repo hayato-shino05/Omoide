@@ -59,11 +59,11 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-[#D4B08C] text-[#3D2314] shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4B08C] text-[#3D2314] shadow-2xs">
         {/* チャンネル1: 部屋BGM */}
         <div className="flex items-center gap-3 min-w-[220px] flex-1">
           {/* レコード盤アイコン */}
-          <div className="relative p-2.5 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#D95D39] shadow-2xs flex-shrink-0">
+          <div className="relative p-2.5 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#B8431F] shadow-2xs flex-shrink-0">
             <Disc3
               size={22}
               className={currentTrack && !isSoloMode ? 'animate-spin' : ''}
@@ -77,7 +77,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
                 {currentTrack?.name || t('studyWaitingDj')}
               </span>
               {isHost && (
-                <span className="px-2 py-0.5 rounded text-[10px] bg-[#FAF0E6] text-[#D95D39] border border-[#D4B08C] font-semibold flex-shrink-0 font-body">
+                <span className="px-2 py-0.5 rounded text-[11px] bg-[#FAF0E6] text-[#B8431F] border border-[#D4B08C] font-semibold flex-shrink-0 font-body">
                   {t('studyDjBadge')}
                 </span>
               )}
@@ -94,9 +94,9 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
               onClick={() => setIsSoloMode(!isSoloMode)}
               title={isSoloMode ? t('studyRoomBgm') : t('studySoloMuteRoom')}
               aria-label={isSoloMode ? t('studyRoomBgm') : t('studySoloMuteRoom')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
                 isSoloMode
-                  ? 'bg-[#FAF0E6] text-[#D95D39] border border-[#D95D39]'
+                  ? 'bg-[#FAF0E6] text-[#B8431F] border border-[#D95D39]'
                   : 'bg-[#FFF9F3] text-[#3D2314] hover:bg-[#FAF0E6] border border-[#D4B08C]'
               }`}
             >
@@ -126,7 +126,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
               <button
                 type="button"
                 onClick={() => setIsSongPickerOpen(true)}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D95D39] hover:bg-[#C24E2B] text-white active:scale-95 transition-all shadow-2xs cursor-pointer font-body min-h-[44px]"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#B8431F] hover:bg-[#9A3818] text-white active:scale-95 transition shadow-2xs cursor-pointer font-body min-h-[44px]"
               >
                 {t('studyChangeSong')}
               </button>
@@ -140,7 +140,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
             type="button"
             onClick={() => setIsMixerOpen(true)}
             aria-label={t('studyAmbientSounds')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
               activeAmbientCount > 0 && isAmbientPlaying
                 ? 'bg-[#EBF7F2] text-[#2E7D6F] border-[#2E7D6F]'
                 : 'bg-[#FFF9F3] text-[#3D2314] hover:bg-[#FAF0E6] border border-[#D4B08C]'
@@ -148,7 +148,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
           >
             <Sliders size={14} className={activeAmbientCount > 0 && isAmbientPlaying ? 'text-[#2E7D6F]' : ''} />
             <span>{t('studyAmbientSounds')}</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-[#D4B08C]/25 text-[#3D2314] font-mono font-bold">
+            <span className="px-1.5 py-0.5 rounded-full text-[11px] bg-[#D4B08C]/25 text-[#3D2314] font-mono font-bold">
               {activeAmbientCount}
             </span>
           </button>

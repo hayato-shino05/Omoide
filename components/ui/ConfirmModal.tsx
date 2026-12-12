@@ -95,7 +95,7 @@ export function ConfirmModal({
         return {
           iconBg: 'bg-amber-500/10 border-amber-500/30 text-amber-600',
           confirmBtn:
-            'bg-[#D95D39] hover:bg-[#C24E2B] text-white border-2 border-[#854D27] shadow-[3px_3px_0_#854D27] focus-visible:ring-[#854D27]/40',
+            'bg-[#D95D39] hover:bg-[#9A3818] text-white border-2 border-[#854D27] shadow-[3px_3px_0_#854D27] focus-visible:ring-[#854D27]/40',
         }
       default:
         return {
@@ -122,12 +122,12 @@ export function ConfirmModal({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 10 }}
           transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}
-          className="relative w-full max-w-md rounded-2xl border-2 border-[#D4B08C] bg-[#FFF9F3] dark:bg-stone-900 p-6 text-stone-900 dark:text-stone-100 shadow-[8px_8px_0_#D4B08C]"
+          className="relative w-full max-w-md rounded-2xl border-2 border-[#D4B08C] bg-[#FFF9F3] p-6 text-stone-900 shadow-[8px_8px_0_#D4B08C]"
         >
           {/* 閉じるボタン */}
           <button
             onClick={onCancel}
-            className="absolute top-3.5 right-3.5 flex h-11 w-11 items-center justify-center rounded-xl text-stone-500 hover:text-[#854D27] hover:bg-[#D4B08C]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] active:scale-[0.96] transition-all cursor-pointer"
+            className="absolute top-3.5 right-3.5 flex h-11 w-11 items-center justify-center rounded-xl text-stone-500 hover:text-[#854D27] hover:bg-[#D4B08C]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] active:scale-[0.96] transition cursor-pointer"
             aria-label="閉じる"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -143,11 +143,11 @@ export function ConfirmModal({
             )}
 
             <div className="flex-1 min-w-0 pr-6">
-              <h2 id="confirm-modal-title" className="text-base sm:text-lg font-serif font-bold text-[#854D27] dark:text-stone-100 font-heading">
+              <h2 id="confirm-modal-title" className="text-base sm:text-lg font-serif font-bold text-[#854D27] font-heading">
                 {title}
               </h2>
               {description && (
-                <p className="mt-1.5 text-xs sm:text-sm text-stone-600 dark:text-stone-400 leading-relaxed font-body">
+                <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed font-body">
                   {description}
                 </p>
               )}
@@ -159,14 +159,14 @@ export function ConfirmModal({
             <button
               type="button"
               onClick={onCancel}
-              className="px-5 py-2.5 rounded-xl bg-[#FFF9F3] hover:bg-[#FAF0E6] text-[#854D27] border-2 border-[#D4B08C] active:scale-[0.96] transition-all text-xs sm:text-sm font-bold font-body cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] min-h-[44px]"
+              className="px-5 py-2.5 rounded-xl bg-[#FFF9F3] hover:bg-[#FAF0E6] text-[#854D27] border-2 border-[#D4B08C] active:scale-[0.96] transition text-xs sm:text-sm font-bold font-body cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] min-h-[44px]"
             >
               {cancelText}
             </button>
             <button
               type="button"
               onClick={onConfirm}
-              className={`px-5 py-2.5 rounded-xl active:scale-[0.96] transition-all text-xs sm:text-sm font-bold font-body cursor-pointer focus-visible:outline-none focus-visible:ring-2 min-h-[44px] ${styles.confirmBtn}`}
+              className={`px-5 py-2.5 rounded-xl active:scale-[0.96] transition text-xs sm:text-sm font-bold font-body cursor-pointer focus-visible:outline-none focus-visible:ring-2 min-h-[44px] ${styles.confirmBtn}`}
             >
               {confirmText}
             </button>

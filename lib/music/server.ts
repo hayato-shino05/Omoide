@@ -2,7 +2,6 @@ import 'server-only'
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import { parseMusicTrackReference } from './reference'
-import { JAPAN_PRESET_TRACKS, getJamendoStreamUrl } from './presets'
 import type { MusicAccess, MusicTrackReference, ResolvedTrack, SearchTrack } from './types'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://hvtioiriavbgpavkkuqx.supabase.co'
@@ -16,11 +15,6 @@ function getSupabase(): SupabaseClient | null {
   return _supabase
 }
 
-const ALLOWED_LICENSE_PATTERNS = [
-  /creativecommons\.org\/publicdomain\//,
-  /creativecommons\.org\/licenses\/by(?:\/|$)/,
-  /creativecommons\.org\/licenses\/by-sa(?:\/|$)/,
-]
 const REQUEST_TIMEOUT_MS = 8_000
 const SOUNDCLOUD_TOKEN_SKEW_MS = 60_000
 
@@ -39,27 +33,11 @@ interface SoundCloudTrack {
   stream_url?: string
 }
 
-interface JamendoTrack {
-  id?: string | number
-  name?: string
-  artist_name?: string
-  album_name?: string
-  duration?: number
-  license_ccurl?: string
-  shareurl?: string
-  image?: string
-  audio?: string
-}
-
 let soundCloudToken: { value: string; expiresAt: number } | null = null
 let soundCloudTokenRequest: Promise<string | null> | null = null
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
-}
-
-function isLicenseAllowed(licenseUrl: string): boolean {
-  return ALLOWED_LICENSE_PATTERNS.some((pattern) => pattern.test(licenseUrl))
 }
 
 function isAllowedSoundCloudStreamUrl(value: string): boolean {
@@ -84,11 +62,6 @@ function asSoundCloudTrack(value: unknown): SoundCloudTrack | null {
   return value as SoundCloudTrack
 }
 
-function asJamendoTrack(value: unknown): JamendoTrack | null {
-  if (!isRecord(value) || (typeof value.id !== 'string' && typeof value.id !== 'number') || typeof value.name !== 'string') return null
-  return value as JamendoTrack
-}
-
 function mapSoundCloudTrack(track: SoundCloudTrack): SearchTrack | null {
   const reference = parseMusicTrackReference(`soundcloud:${track.id}`)
   if (!reference || !track.title) return null
@@ -111,24 +84,6 @@ function mapSoundCloudTrack(track: SoundCloudTrack): SearchTrack | null {
     attribution: track.attribution,
     sourceUrl: track.permalink_url || track.user?.permalink_url,
     albumImage: track.artwork_url,
-  }
-}
-
-function mapJamendoTrack(track: JamendoTrack): SearchTrack | null {
-  const reference = parseMusicTrackReference(`jamendo:${track.id}`)
-  const licenseUrl = track.license_ccurl ?? ''
-  if (!reference || !track.name || !isLicenseAllowed(licenseUrl)) return null
-  return {
-    ...reference,
-    reference: toReference(reference),
-    access: 'playable',
-    name: track.name,
-    artistName: track.artist_name || 'Unknown artist',
-    albumName: track.album_name || undefined,
-    duration: typeof track.duration === 'number' && track.duration >= 0 ? track.duration : 0,
-    licenseUrl,
-    sourceUrl: track.shareurl,
-    albumImage: track.image,
   }
 }
 
@@ -196,25 +151,9 @@ async function soundCloudRequest(path: string, query?: Record<string, string>): 
   return response.json()
 }
 
-async function jamendoRequest(query: Record<string, string>): Promise<unknown | null> {
-  const clientId = process.env.JAMENDO_CLIENT_ID
-  if (!clientId) return null
-  const url = new URL('https://api.jamendo.com/v3.0/tracks/')
-  url.searchParams.set('client_id', clientId)
-  url.searchParams.set('format', 'json')
-  for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value)
-  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })
-  if (!response.ok) return null
-  return response.json()
-}
-
 function searchResults(payload: unknown): unknown[] {
   if (Array.isArray(payload)) return payload
   return isRecord(payload) && Array.isArray(payload.collection) ? payload.collection : []
-}
-
-function jamendoResults(payload: unknown): unknown[] {
-  return isRecord(payload) && Array.isArray(payload.results) ? payload.results : []
 }
 
 export async function searchMusicTracks(query: string, limit: number): Promise<SearchTrack[]> {
@@ -250,34 +189,7 @@ export async function searchMusicTracks(query: string, limit: number): Promise<S
   }
 
   const soundCloudPayload = await soundCloudRequest('/tracks', { q: query, limit: String(limit) })
-  const soundCloudTracks = searchResults(soundCloudPayload).map(asSoundCloudTrack).map((track) => track && mapSoundCloudTrack(track)).filter((track): track is SearchTrack => track !== null)
-  if (soundCloudTracks.length > 0) return soundCloudTracks.slice(0, limit)
-
-  const jamendoPayload = await jamendoRequest({ search: query, limit: String(limit) })
-  return jamendoResults(jamendoPayload).map(asJamendoTrack).map((track) => track && mapJamendoTrack(track)).filter((track): track is SearchTrack => track !== null).slice(0, limit)
-}
-
-function findPresetJamendoTrack(trackId: string) {
-  return JAPAN_PRESET_TRACKS.find((track) => track.provider === 'jamendo' && track.trackId === trackId) ?? null
-}
-
-function presetToResolved(preset: (typeof JAPAN_PRESET_TRACKS)[number]): ResolvedTrack | null {
-  const streamUrl = preset.audioUrl ?? getJamendoStreamUrl(preset.trackId)
-  if (!streamUrl || !streamUrl.startsWith('https://')) return null
-  return {
-    provider: 'jamendo',
-    trackId: preset.trackId,
-    reference: `jamendo:${preset.trackId}`,
-    access: 'playable',
-    name: preset.name,
-    artistName: preset.artistName,
-    albumName: preset.albumName,
-    duration: preset.duration,
-    licenseUrl: preset.licenseUrl,
-    sourceUrl: preset.sourceUrl,
-    albumImage: preset.albumImage,
-    streamUrl,
-  }
+  return searchResults(soundCloudPayload).map(asSoundCloudTrack).map((track) => track && mapSoundCloudTrack(track)).filter((track): track is SearchTrack => track !== null).slice(0, limit)
 }
 
 export async function resolveSoundCloudCdnUrl(streamUrl: string): Promise<string | null> {
@@ -375,36 +287,6 @@ export async function resolveMusicTrack(value: string): Promise<ResolvedTrack | 
     const streamUrl = await resolveSoundCloudCdnUrl(track.stream_url)
     if (!streamUrl || !isAllowedSoundCloudStreamUrl(streamUrl)) return null
     return { ...mapped, streamUrl }
-  }
-
-  const preset = findPresetJamendoTrack(reference.trackId)
-  if (preset) return presetToResolved(preset)
-
-  const fallbackStream = getJamendoStreamUrl(reference.trackId)
-  const payload = await jamendoRequest({ id: reference.trackId, limit: '1' })
-  const track = asJamendoTrack(jamendoResults(payload)[0])
-  const mapped = track && mapJamendoTrack(track)
-
-  if (mapped) {
-    const streamUrl = (typeof track.audio === 'string' && track.audio.startsWith('https://'))
-      ? track.audio
-      : fallbackStream
-    if (streamUrl) {
-      return { ...mapped, streamUrl }
-    }
-  }
-
-  if (fallbackStream) {
-    return {
-      provider: 'jamendo',
-      trackId: reference.trackId,
-      reference: `jamendo:${reference.trackId}`,
-      access: 'playable',
-      name: `Track ${reference.trackId}`,
-      artistName: 'Jamendo Artist',
-      duration: 0,
-      streamUrl: fallbackStream,
-    }
   }
 
   return null

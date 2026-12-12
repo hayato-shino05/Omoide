@@ -83,7 +83,7 @@ export default function BulletinBoard() {
   if (error) {
     return (
       <div style={{ textAlign: 'center', padding: '40px' }}>
-        <p style={{ color: '#dc3545', marginBottom: '16px', fontWeight: 600 }}>{error}</p>
+        <p style={{ color: '#B42318', marginBottom: '16px', fontWeight: 600 }}>{error}</p>
         <button
           type="button"
           onClick={refetch}
@@ -122,7 +122,7 @@ export default function BulletinBoard() {
       {/* ヘッダー */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Icon name="ClipboardList" size={24} style={{ color: '#D95D39' }} />
+          <Icon name="ClipboardList" size={24} style={{ color: '#B8431F' }} />
           <h3 style={{ color: '#854D27', margin: 0, fontSize: '1.25rem', fontFamily: 'var(--font-heading)' }}>
             {t('bulletinMessagesCount', { count: posts.length })}
           </h3>
@@ -133,7 +133,7 @@ export default function BulletinBoard() {
       {!threadsLoading && birthdayThreads.length > 0 && (
         <section style={{ marginBottom: '28px' }} aria-labelledby="birthday-threads-heading">
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-            <Icon name="Cake" size={22} style={{ color: '#D95D39' }} />
+            <Icon name="Cake" size={22} style={{ color: '#B8431F' }} />
             <h4 id="birthday-threads-heading" style={{ color: '#854D27', margin: 0, fontSize: '1.1rem', fontFamily: 'var(--font-heading)' }}>
               {t('birthdayThreadsTitle')}
             </h4>
@@ -192,7 +192,7 @@ export default function BulletinBoard() {
                     padding: '3px 10px',
                     borderRadius: '999px',
                     background: 'rgba(217, 93, 57, 0.12)',
-                    color: '#D95D39',
+                    color: '#B8431F',
                     fontSize: '0.72rem',
                     fontWeight: 700,
                     letterSpacing: '0.02em',
@@ -274,7 +274,6 @@ export default function BulletinBoard() {
                       display: 'block',
                       color: '#854D27',
                       fontSize: '0.78rem',
-                      opacity: 0.8,
                       marginTop: '2px',
                     }}
                   >
@@ -313,8 +312,8 @@ export default function BulletinBoard() {
                     transition: 'background 0.2s, border-color 0.2s',
                   }}
                   onMouseEnter={(e) => {
-                    e.currentTarget.style.background = '#D95D39'
-                    e.currentTarget.style.borderColor = '#D95D39'
+                    e.currentTarget.style.background = '#B8431F'
+                    e.currentTarget.style.borderColor = '#B8431F'
                   }}
                   onMouseLeave={(e) => {
                     e.currentTarget.style.background = '#854D27'
@@ -341,7 +340,7 @@ export default function BulletinBoard() {
             borderRadius: '12px',
           }}
         >
-          <Icon name="Mail" size={48} style={{ color: '#D95D39', display: 'block', margin: '0 auto 16px' }} />
+          <Icon name="Mail" size={48} style={{ color: '#B8431F', display: 'block', margin: '0 auto 16px' }} />
           <p style={{ color: '#854D27', fontWeight: 600 }}>
             {t('noBulletinMessages')}
           </p>

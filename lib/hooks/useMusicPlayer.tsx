@@ -1,8 +1,9 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import { useMusicStore } from '@/lib/stores/musicStore'
+import { useOptionalLanguage } from '@/lib/i18n/LanguageContext'
+import { translate, DEFAULT_LOCALE } from '@/lib/i18n/resolveLocale'
 
 export interface Track {
   id: string
@@ -15,17 +16,6 @@ export interface Track {
   artistName?: string
   lyricsLrc?: string
 }
-
-const DEFAULT_TRACKS: Track[] = JAPAN_PRESET_TRACKS.map((track) => ({
-  id: track.id,
-  name: track.name,
-  url: track.audioUrl,
-  duration: track.duration,
-  category: track.artistName || 'Birthday',
-  reference: track.reference,
-  albumImage: track.albumImage,
-  artistName: track.artistName,
-}))
 
 export type RepeatMode = 'off' | 'all' | 'one'
 
@@ -64,7 +54,10 @@ export interface UseMusicPlayerReturn {
 const MusicPlayerContext = createContext<UseMusicPlayerReturn | undefined>(undefined)
 
 function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
-  const [tracks, setTracks] = useState<Track[]>(customTracks || DEFAULT_TRACKS)
+  const language = useOptionalLanguage()
+  const playbackErrorMessage = translate(language?.language ?? DEFAULT_LOCALE, 'soundPlaybackError', DEFAULT_LOCALE)
+  const loadErrorMessage = translate(language?.language ?? DEFAULT_LOCALE, 'soundLoadError', DEFAULT_LOCALE)
+  const [tracks, setTracks] = useState<Track[]>(customTracks || [])
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
   const [volume, setVolumeState] = useState(0.5)
@@ -90,6 +83,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
   const playbackRequestRef = useRef(0)
   const initialSeekTimeRef = useRef<number | null>(null)
   const lastSaveTimeRef = useRef(0)
+  const lastTimeUpdateRef = useRef(0)
   const isHydratedRef = useRef(false)
   // ユーザーが曲を明示的に選択・操作したかどうかのフラグ（初期マウント時の先行自動保存を防止）
   const userSelectedTrackRef = useRef(false)
@@ -112,38 +106,23 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
         setRepeatMode(stored.repeatMode)
       }
       if (stored.savedTrack) {
-        // 過去のバグで先行自動保存された Jamendo プリセット曲はフォールバックとみなし、ユーザー明示選択と扱わない
-        const isPresetFallback =
-          Boolean(JAPAN_PRESET_TRACKS[0] && (
-            (stored.savedTrack.reference && stored.savedTrack.reference === JAPAN_PRESET_TRACKS[0].reference) ||
-            (stored.savedTrack.id && stored.savedTrack.id === JAPAN_PRESET_TRACKS[0].id)
-          ))
-        if (!isPresetFallback) {
-          userSelectedTrackRef.current = true
-          const foundIdx = tracksRef.current.findIndex(
-            (t) => (stored.savedTrack!.id && t.id === stored.savedTrack!.id) || (stored.savedTrack!.reference && t.reference === stored.savedTrack!.reference)
-          )
-          if (foundIdx >= 0) {
-            setCurrentTrackIndex(foundIdx)
-          } else {
-            setTracks([stored.savedTrack, ...tracksRef.current])
-            setCurrentTrackIndex(0)
-          }
+        userSelectedTrackRef.current = true
+        const foundIdx = tracksRef.current.findIndex(
+          (t) => (stored.savedTrack!.id && t.id === stored.savedTrack!.id) || (stored.savedTrack!.reference && t.reference === stored.savedTrack!.reference)
+        )
+        if (foundIdx >= 0) {
+          setCurrentTrackIndex(foundIdx)
+        } else {
+          setTracks([stored.savedTrack, ...tracksRef.current])
+          setCurrentTrackIndex(0)
         }
       } else if (stored.lastTrackId || stored.lastTrackReference) {
-        const isPresetFallback =
-          Boolean(JAPAN_PRESET_TRACKS[0] && (
-            (stored.lastTrackReference && stored.lastTrackReference === JAPAN_PRESET_TRACKS[0].reference) ||
-            (stored.lastTrackId && stored.lastTrackId === JAPAN_PRESET_TRACKS[0].id)
-          ))
-        if (!isPresetFallback) {
-          userSelectedTrackRef.current = true
-          const foundIdx = tracksRef.current.findIndex(
-            (t) => (stored.lastTrackId && t.id === stored.lastTrackId) || (stored.lastTrackReference && t.reference === stored.lastTrackReference)
-          )
-          if (foundIdx >= 0) {
-            setCurrentTrackIndex(foundIdx)
-          }
+        userSelectedTrackRef.current = true
+        const foundIdx = tracksRef.current.findIndex(
+          (t) => (stored.lastTrackId && t.id === stored.lastTrackId) || (stored.lastTrackReference && t.reference === stored.lastTrackReference)
+        )
+        if (foundIdx >= 0) {
+          setCurrentTrackIndex(foundIdx)
         }
       }
       if (typeof stored.savedTime === 'number' && stored.savedTime > 0) {
@@ -291,8 +270,12 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
 
     const handleTimeUpdate = () => {
       const t = audio.currentTime || 0
-      setCurrentTime(t)
       const now = Date.now()
+      // timeupdate は毎秒 4 回前後発火する。4 つの consumer 全体を再描画しないよう ~250ms に間引く
+      if (now - lastTimeUpdateRef.current >= 250) {
+        lastTimeUpdateRef.current = now
+        setCurrentTime(t)
+      }
       if (audioModeRef.current === 'track' && now - lastSaveTimeRef.current > 1500) {
         lastSaveTimeRef.current = now
         try {
@@ -366,7 +349,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
     const handleError = () => {
       setIsPlaying(false)
       setIsLoading(false)
-      setPlaybackError('Unable to play this track.')
+      setPlaybackError(playbackErrorMessage)
     }
 
     audio.addEventListener('timeupdate', handleTimeUpdate)
@@ -389,7 +372,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       audio.src = ''
       audioRef.current = null
     }
-  }, [])
+  }, [playbackErrorMessage])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -405,7 +388,8 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
     audioModeRef.current = 'track'
     previewReferenceRef.current = null
     const wasPlaying = isPlayingRef.current
-    audio.src = currentTrack.url
+    // URL に空白などが含まれる場合に備えてエンコードする（R2 のキーはエンコード必須）
+    audio.src = encodeURI(currentTrack.url)
     audio.load()
     if (wasPlaying) {
       audio.play().then(() => {
@@ -416,10 +400,10 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
         if (sourceGenerationRef.current !== sourceGeneration || playbackRequestRef.current !== playbackRequest || audioRef.current !== audio) return
         setIsPlaying(false)
         setIsLoading(false)
-        setPlaybackError('Unable to play this track.')
+        setPlaybackError(playbackErrorMessage)
       })
     }
-  }, [currentTrackIndex, currentTrack])
+  }, [currentTrackIndex, currentTrack, playbackErrorMessage])
 
   const play = useCallback(() => {
     const audio = audioRef.current
@@ -436,9 +420,9 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       if (sourceGenerationRef.current !== sourceGeneration || playbackRequestRef.current !== playbackRequest || audioRef.current !== audio) return
       setIsPlaying(false)
       setIsLoading(false)
-      setPlaybackError('Unable to play this track.')
+      setPlaybackError(playbackErrorMessage)
     })
-  }, [currentTrack])
+  }, [currentTrack, playbackErrorMessage])
 
   const pause = useCallback(() => {
     playbackRequestRef.current += 1
@@ -633,12 +617,12 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       previewReferenceRef.current = null
       setIsPlaying(false)
       setIsLoading(false)
-      setPlaybackError(error instanceof Error ? error.message : 'Unable to play this preview.')
+      setPlaybackError(error instanceof Error && error.message ? error.message : playbackErrorMessage)
     } finally {
       window.clearTimeout(timeoutId)
       if (previewAbortRef.current === controller) previewAbortRef.current = null
     }
-  }, [])
+  }, [playbackErrorMessage])
 
   const commitReference = useCallback(async (reference: string): Promise<boolean> => {
     const normalizedReference = reference.trim()
@@ -669,7 +653,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
         typeof resolved.streamUrl !== 'string' ||
         !resolved.streamUrl.startsWith('https://')
       ) {
-        throw new Error('Unable to load this track.')
+        throw new Error(loadErrorMessage)
       }
 
       const nextTrack: Track = {
@@ -711,7 +695,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
           if (sourceGenerationRef.current !== sourceGeneration || playbackRequestRef.current !== playbackRequest) return
           setIsPlaying(false)
           setIsLoading(false)
-          setPlaybackError('Unable to play this track.')
+          setPlaybackError(playbackErrorMessage)
         })
       } else {
         setIsPlaying(true)
@@ -719,14 +703,14 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       return true
     } catch (error) {
       if (!controller.signal.aborted) {
-        setPlaybackError(error instanceof Error ? error.message : 'Unable to load this track.')
+        setPlaybackError(error instanceof Error && error.message ? error.message : loadErrorMessage)
       }
       return false
     } finally {
       window.clearTimeout(timeoutId)
       setIsLoading(false)
     }
-  }, [])
+  }, [loadErrorMessage, playbackErrorMessage])
 
   const retry = useCallback(() => {
     if (!currentTrack) return

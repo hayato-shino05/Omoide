@@ -1,10 +1,9 @@
 'use client'
 
-import React, { useState, useEffect, useCallback, type KeyboardEvent } from 'react'
+import React, { useState, useEffect, useCallback, useRef, type KeyboardEvent } from 'react'
 import dynamic from 'next/dynamic'
 import {
   Music,
-  Disc3,
   Play,
   Pause,
   SkipBack,
@@ -15,10 +14,12 @@ import {
   Volume2,
   VolumeX,
   LoaderCircle,
+  Mic,
 } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useMusicPlayer } from '@/lib/hooks/useMusicPlayer'
 import { useToast } from '@/components/ui/Toast'
+import { VinylArtwork } from '@/components/ui/VinylArtwork'
 
 const SongPickerModal = dynamic(() => import('@/components/community/SongPickerModal'), { ssr: false })
 const LyricsDrawer = dynamic(() => import('@/components/ui/LyricsDrawer'), { ssr: false })
@@ -70,14 +71,17 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
   const [lastAudibleVolume, setLastAudibleVolume] = useState(0.5)
   const [artworkFailedFor, setArtworkFailedFor] = useState<string | null>(null)
 
+  // 同じエラー文字列で繰り返しトーストを出さない（effect ループ防止）
+  const lastErrorToastRef = useRef<string | null>(null)
   useEffect(() => {
-    if (playbackError) {
+    if (playbackError && lastErrorToastRef.current !== playbackError) {
+      lastErrorToastRef.current = playbackError
       toast.error(playbackError, { title: t('soundPlaybackError') })
     }
   }, [playbackError, t, toast])
 
   const handleConfirmTrack = useCallback((reference: string) => {
-    const existingTrack = tracks.find((track) => track.reference === reference || `jamendo:${track.id}` === reference)
+    const existingTrack = tracks.find((track) => track.reference === reference || `omoide:${track.id}` === reference)
     if (existingTrack) {
       selectTrack(existingTrack.id)
       setIsPickerOpen(false)
@@ -101,7 +105,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
     setIsMuted(true)
   }, [isMuted, volume, lastAudibleVolume, setVolume])
 
-  const currentReference = currentTrack?.reference ?? (currentTrack ? `jamendo:${currentTrack.id}` : '')
+  const currentReference = currentTrack?.reference ?? (currentTrack ? `omoide:${currentTrack.id}` : '')
   const progressMax = duration > 0 ? duration : currentTrack?.duration ?? 0
   const artworkUrl = currentTrack && 'albumImage' in currentTrack && typeof currentTrack.albumImage === 'string'
     ? currentTrack.albumImage
@@ -132,9 +136,10 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
   }, [progressMax, currentTime, seekTo, toggle])
 
   return (
-    <div className="relative w-full max-w-6xl">
-      {/* 歌詞スライドパネル（MusicPlayerの背面から上へせり上がる） */}
+    <div className="relative w-full max-w-6xl rounded-2xl border border-amber-950/10 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.12)] font-body text-[var(--music-text)]">
+      {/* 歌詞（同一カード内に埋め込み展開。タブはカード上端に浮かぶ） */}
       <LyricsDrawer
+        embedded
         isOpen={isLyricsOpen}
         onClose={() => setIsLyricsOpen(false)}
         onToggle={() => setIsLyricsOpen((prev) => !prev)}
@@ -142,29 +147,19 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
 
       {/* メイン音楽プレイヤー（前面 z-30） */}
       <section
-        className="relative z-30 w-full rounded-2xl transition-all duration-200 ease-out pointer-events-auto opacity-100 scale-100 translate-y-0 min-h-[84px] px-5 py-3.5 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md text-[var(--music-text)] border border-amber-950/10 dark:border-amber-100/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] font-body flex flex-wrap items-center justify-between gap-4"
+        className="relative z-30 w-full rounded-2xl transition duration-200 ease-out pointer-events-auto opacity-100 scale-100 translate-y-0 min-h-[84px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-4"
         aria-label={t('selectMusic')}
       >
 
         {/* 左ゾーン: アートワーク ＋ 音波インジケーター ＋ 楽曲情報 */}
         <div className="flex items-center gap-3.5 min-w-0 flex-1 basis-64 max-w-xs lg:max-w-sm">
-          <div
-            className="relative w-14 h-14 flex-shrink-0 rounded-xl overflow-hidden border border-amber-950/10 dark:border-amber-100/10 bg-amber-50/50 dark:bg-slate-800/80 flex items-center justify-center text-[#D95D39] shadow-inner"
-            aria-hidden="true"
-          >
-            {isSafeHttpsUrl(artworkUrl) && artworkFailedFor !== currentTrack?.id ? (
-              <img
-                src={artworkUrl}
-                alt=""
-                className="h-full w-full object-cover"
-                onError={() => setArtworkFailedFor(currentTrack?.id ?? null)}
-              />
-            ) : isPlaying ? (
-              <Disc3 className="w-7 h-7 text-[#D95D39] motion-safe:animate-[spin_8s_linear_infinite]" />
-            ) : (
-              <Music className="w-6 h-6 text-[#D95D39]/80" />
-            )}
-          </div>
+          <VinylArtwork
+            className="w-14 h-14 mr-4"
+            artworkUrl={isSafeHttpsUrl(artworkUrl) && artworkFailedFor !== currentTrack?.id ? artworkUrl : null}
+            isPlaying={isPlaying}
+            artworkFailed={artworkFailedFor === currentTrack?.id}
+            onArtworkError={() => setArtworkFailedFor(currentTrack?.id ?? null)}
+          />
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
@@ -173,15 +168,15 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
               </span>
               {/* 和風音波アニメーション */}
               <div className="flex items-end gap-0.5 h-3" aria-hidden="true">
-                <span className={`w-0.5 bg-[#D95D39] rounded-full transition-all ${isPlaying ? 'motion-safe:animate-soundbar-1' : 'h-1 opacity-35'}`} />
-                <span className={`w-0.5 bg-[#D95D39] rounded-full transition-all ${isPlaying ? 'motion-safe:animate-soundbar-2' : 'h-2 opacity-35'}`} />
-                <span className={`w-0.5 bg-[#D95D39] rounded-full transition-all ${isPlaying ? 'motion-safe:animate-soundbar-3' : 'h-1.5 opacity-35'}`} />
+                <span className={`w-0.5 bg-[#D95D39] rounded-full transition ${isPlaying ? 'motion-safe:animate-soundbar-1' : 'h-1 opacity-35'}`} />
+                <span className={`w-0.5 bg-[#D95D39] rounded-full transition ${isPlaying ? 'motion-safe:animate-soundbar-2' : 'h-2 opacity-35'}`} />
+                <span className={`w-0.5 bg-[#D95D39] rounded-full transition ${isPlaying ? 'motion-safe:animate-soundbar-3' : 'h-1.5 opacity-35'}`} />
               </div>
             </div>
-            <strong className="block text-sm font-bold text-slate-800 dark:text-slate-100 truncate mt-0.5 leading-snug">
+            <strong className="block text-sm font-bold text-slate-800 truncate mt-0.5 leading-snug">
               {trackTitle}
             </strong>
-            <span className="block text-xs text-slate-500 dark:text-slate-400 truncate leading-tight mt-0.5">
+            <span className="block text-xs text-slate-500 truncate leading-tight mt-0.5">
               {trackArtist}
             </span>
           </div>
@@ -194,10 +189,10 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             {/* シャッフル（再生コントローラー左側） */}
             <button
               type="button"
-              className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden ${
+              className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center transition active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden ${
                 isShuffle
                   ? 'text-[#D95D39] bg-amber-500/15 border border-[#D95D39]/30 shadow-xs'
-                  : 'text-stone-400 dark:text-stone-500 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100/80 dark:hover:bg-stone-800/80 border border-transparent'
+                  : 'text-stone-400  hover:text-stone-700  hover:bg-stone-100/80  border border-transparent'
               }`}
               onClick={toggleShuffle}
               aria-label={isShuffle ? t('shuffleOn') : t('shuffleOff')}
@@ -210,7 +205,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             {/* 前の曲 */}
             <button
               type="button"
-              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-stone-200/80 dark:border-stone-700/80 bg-stone-100/80 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:text-[#D95D39] hover:border-[#D95D39]/30 hover:bg-stone-200/80 dark:hover:bg-stone-700/80 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
+              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-stone-200/80 bg-stone-100/80 text-stone-700 hover:text-[#D95D39] hover:border-[#D95D39]/30 hover:bg-stone-200/80 active:scale-[0.96] flex items-center justify-center cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
               onClick={prevTrack}
               aria-label={t('previousTrack')}
             >
@@ -220,7 +215,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             {/* メイン再生 / 一時停止ボタン */}
             <button
               type="button"
-              className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-[#D95D39] hover:bg-[#c44e2b] text-white shadow-md hover:shadow-lg active:scale-[0.96] flex items-center justify-center cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]/60 focus-visible:ring-offset-2 focus-visible:outline-hidden"
+              className="w-12 h-12 min-w-[48px] min-h-[48px] rounded-full bg-[#D95D39] hover:bg-[#c44e2b] text-white shadow-md hover:shadow-lg active:scale-[0.96] flex items-center justify-center cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]/60 focus-visible:ring-offset-2 focus-visible:outline-hidden"
               onClick={toggle}
               aria-label={isPlaying ? t('pause') : t('play')}
               aria-pressed={isPlaying}
@@ -239,7 +234,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             {/* 次の曲 */}
             <button
               type="button"
-              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-stone-200/80 dark:border-stone-700/80 bg-stone-100/80 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:text-[#D95D39] hover:border-[#D95D39]/30 hover:bg-stone-200/80 dark:hover:bg-stone-700/80 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
+              className="w-10 h-10 min-w-[40px] min-h-[40px] rounded-full border border-stone-200/80 bg-stone-100/80 text-stone-700 hover:text-[#D95D39] hover:border-[#D95D39]/30 hover:bg-stone-200/80 active:scale-[0.96] flex items-center justify-center cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
               onClick={nextTrack}
               aria-label={t('nextTrack')}
             >
@@ -249,10 +244,10 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             {/* リピート（再生コントローラー右側） */}
             <button
               type="button"
-              className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center transition-all active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden relative ${
+              className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center transition active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden relative ${
                 repeatMode !== 'off'
                   ? 'text-[#D95D39] bg-amber-500/15 border border-[#D95D39]/30 shadow-xs'
-                  : 'text-stone-400 dark:text-stone-500 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100/80 dark:hover:bg-stone-800/80 border border-transparent'
+                  : 'text-stone-400  hover:text-stone-700  hover:bg-stone-100/80  border border-transparent'
               }`}
               onClick={toggleRepeat}
               aria-label={repeatMode === 'one' ? t('repeatOne') : repeatMode === 'all' ? t('repeatAll') : t('repeatOff')}
@@ -268,7 +263,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
           </div>
 
           {/* シークバー ＆ タイム表示 */}
-          <div className="w-full flex items-center gap-2.5 text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+          <div className="w-full flex items-center gap-2.5 text-[11px] font-medium text-slate-500 tabular-nums">
             <span className="w-9 text-right flex-shrink-0 select-none">{formatTime(currentTime)}</span>
             <div className="relative flex-1 flex items-center py-1 group cursor-pointer">
               <input
@@ -285,7 +280,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
                 style={{
                   background: `linear-gradient(to right, #D95D39 0%, #D95D39 ${progressPercent}%, rgba(159, 179, 200, 0.25) ${progressPercent}%, rgba(159, 179, 200, 0.25) 100%)`,
                 }}
-                className="w-full h-1 group-hover:h-1.5 rounded-full appearance-none transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#D95D39] [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:group-hover:scale-125 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#D95D39] [&::-moz-range-thumb]:border-0"
+                className="w-full h-1 group-hover:h-1.5 rounded-full appearance-none transition duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#D95D39] [&::-webkit-slider-thumb]:shadow-sm [&::-webkit-slider-thumb]:transition-transform [&::-webkit-slider-thumb]:group-hover:scale-125 [&::-moz-range-thumb]:w-3 [&::-moz-range-thumb]:h-3 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#D95D39] [&::-moz-range-thumb]:border-0"
               />
             </div>
             <span className="w-9 text-left flex-shrink-0 select-none">{formatTime(progressMax)}</span>
@@ -298,7 +293,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full border border-stone-200/80 dark:border-stone-700/80 bg-stone-100/80 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:text-[#D95D39] hover:border-[#D95D39]/30 hover:bg-stone-200/80 dark:hover:bg-stone-700/80 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
+              className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full border border-stone-200/80 bg-stone-100/80 text-stone-700 hover:text-[#D95D39] hover:border-[#D95D39]/30 hover:bg-stone-200/80 active:scale-[0.96] flex items-center justify-center cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
               onClick={handleMuteToggle}
               aria-label={isMuted || volume === 0 ? t('unmute') : t('mute')}
               aria-pressed={isMuted || volume === 0}
@@ -332,10 +327,25 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
                 style={{
                   background: `linear-gradient(to right, #D95D39 0%, #D95D39 ${volumePercent}%, rgba(159, 179, 200, 0.25) ${volumePercent}%, rgba(159, 179, 200, 0.25) 100%)`,
                 }}
-                className="w-16 h-1 hover:h-1.5 rounded-full appearance-none transition-all duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#D95D39] [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#D95D39] [&::-moz-range-thumb]:border-0"
+                className="w-16 h-1 hover:h-1.5 rounded-full appearance-none transition duration-200 cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-2.5 [&::-webkit-slider-thumb]:h-2.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[#D95D39] [&::-moz-range-thumb]:w-2.5 [&::-moz-range-thumb]:h-2.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[#D95D39] [&::-moz-range-thumb]:border-0"
               />
             </div>
           </div>
+
+          {/* 歌詞トグルボタン */}
+          <button
+            type="button"
+            onClick={() => setIsLyricsOpen((prev) => !prev)}
+            aria-label={isLyricsOpen ? t('lyricsClose') : t('lyricsTitle')}
+            aria-pressed={isLyricsOpen}
+            className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center transition active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden ${
+              isLyricsOpen
+                ? 'text-[#D95D39] bg-amber-500/15 border border-[#D95D39]/30 shadow-xs'
+                : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100/80 border border-transparent'
+            }`}
+          >
+            <Mic className="w-4 h-4" aria-hidden="true" />
+          </button>
 
           {/* 楽曲選択モーダル起動ボタン */}
           <button
@@ -343,9 +353,9 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             onClick={() => setIsPickerOpen(true)}
             disabled={isCommitting}
             aria-label={t('selectMusic')}
-            className="min-h-[44px] px-4 py-2 inline-flex items-center gap-2 rounded-xl bg-amber-50/60 dark:bg-slate-800/80 border border-amber-950/15 dark:border-amber-100/15 text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-[#D95D39]/10 hover:border-[#D95D39]/40 hover:text-[#D95D39] dark:hover:text-[#D95D39] active:scale-[0.96] cursor-pointer transition-all shadow-xs disabled:opacity-60 disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden whitespace-nowrap"
+            className="min-h-[44px] px-4 py-2 inline-flex items-center gap-2 rounded-xl bg-amber-50/60 border border-amber-950/15 text-xs font-semibold text-slate-800 hover:bg-[#D95D39]/10 hover:border-[#D95D39]/40 hover:text-[#D95D39] active:scale-[0.96] cursor-pointer transition shadow-xs disabled:opacity-60 disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden whitespace-nowrap"
           >
-            <Disc3 className="w-4 h-4 text-[#D95D39] shrink-0" aria-hidden="true" />
+            <Music className="w-4 h-4 text-[#D95D39] shrink-0" aria-hidden="true" />
             <span>{isCommitting ? t('loading') : t('selectMusic')}</span>
           </button>
         </div>

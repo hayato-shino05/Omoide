@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, createContext, useContext, useCallback, useRef, useSyncExternalStore } from 'react'
+import { useState, useEffect, createContext, useContext, useCallback, useMemo, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from './Icon'
 import { useOptionalLanguage } from '@/lib/i18n/LanguageContext'
@@ -80,7 +80,7 @@ export function ToastProvider({ children, position = 'top-right', maxToasts = 5 
   )
 
   const addToast = useCallback((toast: Omit<Toast, 'id'>) => {
-    const id = Math.random().toString(36).substr(2, 9)
+    const id = Math.random().toString(36).slice(2, 11)
     setToasts((prev) => {
       const newToasts = [...prev, { ...toast, id }]
       return newToasts.slice(-maxToasts)
@@ -147,27 +147,32 @@ export function ToastProvider({ children, position = 'top-right', maxToasts = 5 
   )
 
   const positionClasses: Record<ToastPosition, string> = {
-    'top-right': 'top-4 right-4',
-    'top-left': 'top-4 left-4',
-    'top-center': 'top-4 left-1/2 -translate-x-1/2',
-    'bottom-right': 'bottom-4 right-4',
-    'bottom-left': 'bottom-4 left-4',
-    'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2',
+    'top-right': 'top-4 right-4 items-end',
+    'top-left': 'top-4 left-4 items-start',
+    'top-center': 'top-4 left-1/2 -translate-x-1/2 items-center',
+    'bottom-right': 'bottom-4 right-4 items-end',
+    'bottom-left': 'bottom-4 left-4 items-start',
+    'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2 items-center',
   }
 
+  // 参照が安定したコンテキスト値。consumer の effect 依存で無限ループしないようにする
+  const contextValue = useMemo<ToastContextType>(
+    () => ({ toasts, addToast, removeToast, updateToast, success, error, warning, info, loading, promise }),
+    [toasts, addToast, removeToast, updateToast, success, error, warning, info, loading, promise],
+  )
+
   return (
-    <ToastContext.Provider
-      value={{ toasts, addToast, removeToast, updateToast, success, error, warning, info, loading, promise }}
-    >
+    <ToastContext.Provider value={contextValue}>
       {children}
       {mounted &&
         createPortal(
           <div
-            className={`fixed z-[100] flex flex-col gap-3 pointer-events-none ${positionClasses[position]}`}
+            // モーダル（z-99999）より上に出すため 100000 にする。エラーが背後に隠れないようにする
+            className={`fixed z-[100000] flex flex-col gap-2.5 pointer-events-none ${positionClasses[position]}`}
             aria-live="polite"
             aria-label={t('notifications')}
           >
-            {toasts.map((toast, index) => (
+            {toasts.map((toast) => (
               <ToastItem
                 key={toast.id}
                 toast={toast}
@@ -175,7 +180,6 @@ export function ToastProvider({ children, position = 'top-right', maxToasts = 5 
                   toast.onClose?.()
                   removeToast(toast.id)
                 }}
-                index={index}
                 position={position}
               />
             ))}
@@ -186,53 +190,74 @@ export function ToastProvider({ children, position = 'top-right', maxToasts = 5 
   )
 }
 
-const typeStyles: Record<ToastType, { bg: string; border: string; icon: React.ReactNode }> = {
+// 和風ヴィンテージのトースト。種別ごとにアクセント色を変える
+const typeStyles: Record<ToastType, { accent: string; iconBg: string; iconColor: string; iconName: 'CheckCircle2' | 'CircleX' | 'AlertTriangle' | 'Info' | 'LoaderCircle'; progress: string }> = {
   success: {
-    bg: 'bg-emerald-800/95 dark:bg-emerald-900/95',
-    border: 'border-emerald-600/50',
-    icon: <Icon name="CheckCircle2" size={20} className="text-emerald-200" aria-hidden="true" />,
+    accent: '#2E7D6F',
+    iconBg: '#E3F2EE',
+    iconColor: '#2E7D6F',
+    iconName: 'CheckCircle2',
+    progress: '#2E7D6F',
   },
   error: {
-    bg: 'bg-rose-900/95 dark:bg-rose-950/95',
-    border: 'border-rose-700/60',
-    icon: <Icon name="CircleX" size={20} className="text-rose-200" aria-hidden="true" />,
+    accent: '#B42318',
+    iconBg: '#FDECEA',
+    iconColor: '#B42318',
+    iconName: 'CircleX',
+    progress: '#B42318',
   },
   warning: {
-    bg: 'bg-amber-800/95 dark:bg-amber-900/95',
-    border: 'border-amber-600/50',
-    icon: <Icon name="AlertTriangle" size={20} className="text-amber-200" aria-hidden="true" />,
+    accent: '#B54708',
+    iconBg: '#FFF4E5',
+    iconColor: '#B54708',
+    iconName: 'AlertTriangle',
+    progress: '#B54708',
   },
   info: {
-    bg: 'bg-[#854D27]/95 dark:bg-stone-900/95',
-    border: 'border-[#D4B08C]/60',
-    icon: <Icon name="Info" size={20} className="text-[#FBE8D3]" aria-hidden="true" />,
+    accent: '#854D27',
+    iconBg: '#F3E5D8',
+    iconColor: '#854D27',
+    iconName: 'Info',
+    progress: '#854D27',
   },
   loading: {
-    bg: 'bg-stone-800/95 dark:bg-stone-900/95',
-    border: 'border-[#D4B08C]/50',
-    icon: <Icon name="LoaderCircle" size={20} className="animate-spin text-[#D4B08C]" aria-hidden="true" />,
+    accent: '#854D27',
+    iconBg: '#F3E5D8',
+    iconColor: '#854D27',
+    iconName: 'LoaderCircle',
+    progress: '#854D27',
   },
 }
 
 interface ToastItemProps {
   toast: Toast
   onClose: () => void
-  index: number
   position: ToastPosition
 }
 
-function ToastItem({ toast, onClose, index, position }: ToastItemProps) {
+// 入場はバネで軽く、退場は enter より短く小さく（better-motion の原則）
+const ENTER_DURATION = 250
+const EXIT_DURATION = 150
+
+function ToastItem({ toast, onClose, position }: ToastItemProps) {
   const lang = useOptionalLanguage()
   const t = lang?.t ?? ((k: string) => k)
   const [isExiting, setIsExiting] = useState(false)
+  const [isEntered, setIsEntered] = useState(false)
   const [progress, setProgress] = useState(100)
-  const timerRef = useRef<NodeJS.Timeout | null>(null)
-  const progressRef = useRef<NodeJS.Timeout | null>(null)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const progressRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
   const handleClose = useCallback(() => {
     setIsExiting(true)
-    setTimeout(onClose, 200)
+    timerRef.current = setTimeout(onClose, EXIT_DURATION)
   }, [onClose])
+
+  // マウント直後の次フレームで入場状態へ遷移する
+  useEffect(() => {
+    const raf = requestAnimationFrame(() => setIsEntered(true))
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   useEffect(() => {
     if (toast.duration && toast.duration > 0) {
@@ -256,38 +281,54 @@ function ToastItem({ toast, onClose, index, position }: ToastItemProps) {
 
   const style = typeStyles[toast.type]
 
-  const slideDirection = position.includes('right')
-    ? 'translate-x-full'
-    : position.includes('left')
-    ? '-translate-x-full'
-    : 'translate-y-full'
+  const fromRight = position.includes('right')
+  const fromLeft = position.includes('left')
+  const fromTop = position.startsWith('top')
+
+  // 出現方向。トリガー側（position）から滑り込む
+  const hiddenTransform = fromRight
+    ? 'translateX(24px)'
+    : fromLeft
+      ? 'translateX(-24px)'
+      : fromTop
+        ? 'translateY(-12px)'
+        : 'translateY(12px)'
+  const visibleTransform = 'translateX(0) translateY(0) scale(1)'
 
   return (
     <div
-      className={`
-        pointer-events-auto min-w-[300px] sm:min-w-[340px] max-w-md
-        ${style.bg} backdrop-blur-md
-        text-white rounded-xl shadow-2xl
-        border ${style.border}
-        transition-all duration-200 ease-out
-        ${isExiting ? `opacity-0 ${slideDirection}` : 'opacity-100 translate-x-0 translate-y-0'}
-      `}
+      className="pointer-events-auto w-[min(340px,calc(100vw-2rem))] rounded-2xl border-2 bg-[#FFF9F3] overflow-hidden"
       style={{
-        animationDelay: `${index * 50}ms`,
+        borderColor: style.accent,
+        boxShadow: '4px 4px 0 #D4B08C',
+        transform: isExiting ? hiddenTransform : isEntered ? visibleTransform : `${hiddenTransform} scale(0.96)`,
+        opacity: isExiting || !isEntered ? 0 : 1,
+        transition: `transform ${isExiting ? EXIT_DURATION : ENTER_DURATION}ms cubic-bezier(0.2, 0, 0, 1), opacity ${isExiting ? EXIT_DURATION : ENTER_DURATION}ms ease-out`,
       }}
       role={toast.type === 'error' || toast.type === 'warning' ? 'alert' : 'status'}
       aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
     >
-      <div className="flex items-start gap-3 p-3.5 sm:p-4">
-        {/* アイコン */}
-        <div className="flex-shrink-0 mt-0.5">{style.icon}</div>
+      <div className="flex items-start gap-3 p-3.5">
+        {/* 種別アイコン（丸いアクセント台） */}
+        <div
+          className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center border-2"
+          style={{ background: style.iconBg, borderColor: style.accent }}
+        >
+          <Icon
+            name={style.iconName}
+            size={18}
+            className={toast.type === 'loading' ? 'animate-spin' : undefined}
+            style={{ color: style.iconColor }}
+            aria-hidden="true"
+          />
+        </div>
 
         {/* 本文 */}
-        <div className="flex-1 min-w-0 pr-2">
+        <div className="flex-1 min-w-0">
           {toast.title && (
-            <p className="font-semibold text-white mb-0.5 text-sm sm:text-base font-heading">{toast.title}</p>
+            <p className="font-bold text-[#3D2314] mb-0.5 text-sm font-heading">{toast.title}</p>
           )}
-          <p className="text-white/95 text-xs sm:text-sm font-body leading-relaxed">{toast.message}</p>
+          <p className="text-[#5C4633] text-xs sm:text-sm font-body leading-relaxed break-words">{toast.message}</p>
 
           {/* アクションボタン */}
           {toast.action && (
@@ -296,31 +337,32 @@ function ToastItem({ toast, onClose, index, position }: ToastItemProps) {
                 toast.action?.onClick()
                 handleClose()
               }}
-              className="mt-2 inline-flex items-center text-xs sm:text-sm font-semibold text-white hover:text-amber-200 underline underline-offset-4 min-h-[36px] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded"
+              className="mt-2 inline-flex items-center text-xs sm:text-sm font-bold underline underline-offset-4 min-h-[44px] px-1 -mx-1 cursor-pointer rounded focus-visible:outline-none focus-visible:ring-2"
+              style={{ color: style.accent }}
             >
               {toast.action.label}
             </button>
           )}
         </div>
 
-        {/* 閉じるボタン */}
+        {/* 閉じるボタン（44px タッチターゲット、押下で 0.96 に縮む） */}
         {toast.type !== 'loading' && (
           <button
             onClick={handleClose}
-            className="flex-shrink-0 w-11 h-11 -mr-2 -mt-2 rounded-full hover:bg-white/20 flex items-center justify-center text-white/80 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="flex-shrink-0 w-11 h-11 rounded-full flex items-center justify-center text-[#854D27]/70 hover:text-[#854D27] hover:bg-[#F3E5D8] active:scale-[0.96] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] motion-reduce:active:scale-100"
             aria-label={t('closeNotification')}
           >
-            <Icon name="Close" size={16} className="text-rose-100" aria-hidden="true" />
+            <Icon name="Close" size={16} aria-hidden="true" />
           </button>
         )}
       </div>
 
-      {/* プログレスバー */}
+      {/* 残り時間プログレスバー */}
       {toast.duration && toast.duration > 0 && (
-        <div className="h-1 bg-black/20 rounded-b-xl overflow-hidden">
+        <div className="h-1 bg-[#3D2314]/10">
           <div
-            className="h-full bg-white/40 transition-all duration-100 ease-linear"
-            style={{ width: `${progress}%` }}
+            className="h-full transition-[width] duration-100 ease-linear motion-reduce:transition-none"
+            style={{ width: `${progress}%`, background: style.progress }}
           />
         </div>
       )}

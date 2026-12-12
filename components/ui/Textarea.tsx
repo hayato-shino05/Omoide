@@ -29,8 +29,8 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           id={textareaId}
           disabled={disabled}
           className={`
-            w-full px-4 py-3 bg-white/10 dark:bg-stone-900/60 border rounded-xl text-white placeholder-white/45 font-body
-            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] dark:focus-visible:ring-[#D4B08C] focus-visible:border-[#854D27]
+            w-full px-4 py-3 bg-white/10  border rounded-xl text-white placeholder-white/45 font-body
+            focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]  focus-visible:border-[#854D27]
             transition-colors duration-150 resize-y min-h-[96px]
             disabled:opacity-50 disabled:cursor-not-allowed
             ${error ? 'border-rose-400 focus-visible:ring-rose-400/25 focus-visible:border-rose-400' : 'border-[#D4B08C]/60 hover:border-[#D4B08C]'}

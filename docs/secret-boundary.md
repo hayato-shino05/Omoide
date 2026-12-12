@@ -31,9 +31,9 @@ Next.js の規約に従い、`NEXT_PUBLIC_*` で始まる環境変数は静的�
 
 | 変数名 | 参照箇所 | 用途 | 値の性質 |
 | --- | --- | --- | --- |
-| `SUPABASE_SERVICE_ROLE_KEY` | `lib/time-capsule/server.ts` (`getServiceKey`, `createAccessCode`, `createInviteToken`, `hashAccessCode`) | service role クライアント生成・HMAC 署名鍵 (招待トークン / アクセスコード) | **secret** — 絶対にクライアントへ渡さない、anon キーとは別物 |
+| `SUPABASE_SERVICE_ROLE_KEY` | `lib/time-capsule/server.ts` (`getServiceKey`, `createAccessCode`, `createInviteToken`, `hashAccessCode`), `lib/supabase/server.ts` (`getServiceSupabase`) | service role クライアント生成・HMAC 署名鍵 (招待トークン / アクセスコード) | **secret** — 絶対にクライアントへ渡さない、anon キーとは別物 |
 
-`SUPABASE_SERVICE_ROLE_KEY` は RLS を bypass する権限を持つため、サーバ実行コンテキスト (API Route / Server Action / `getServerSideProps`) 以外で参照してはならない。本リポジトリでは `lib/time-capsule/server.ts` からのみ参照される。
+`SUPABASE_SERVICE_ROLE_KEY` は RLS を bypass する権限を持つため、サーバ実行コンテキスト (API Route / Server Action / `getServerSideProps`) 以外で参照してはならない。本リポジトリでは `lib/time-capsule/server.ts` と `lib/supabase/server.ts` からのみ参照される。
 
 > その他の潜在 env 変数 (例: `VERCEL_URL`, `NODE_ENV`) は Next.js / Vercel runtime が自動注入するもので、本リポジトリのコードから `process.env.*` で明示的に参照していない。追加する場合は本セクションへ追記する。
 

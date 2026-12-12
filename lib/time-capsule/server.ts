@@ -76,11 +76,15 @@ export function createAuthenticatedClient(accessToken: string): SupabaseClient {
   })
 }
 
+let serviceClientInstance: SupabaseClient | null = null
+
 export function createServiceClient(): SupabaseClient {
+  if (serviceClientInstance) return serviceClientInstance
   const { url } = getConfig()
-  return createClient(url, getServiceKey(), {
+  serviceClientInstance = createClient(url, getServiceKey(), {
     auth: { persistSession: false, autoRefreshToken: false },
   })
+  return serviceClientInstance
 }
 
 export async function requireUser(request: Request): Promise<{ client: SupabaseClient; user: User }> {
@@ -126,8 +130,12 @@ export function hashAccessAttemptBucket(identity: string): string {
 
 export function getAccessAttemptBucketFingerprint(request: Request): string {
   // X-Forwarded-For は偽装可能なため、信頼できる送信元情報として扱わない。
-  const identity = request.headers.get('user-agent')?.trim() || 'unknown-client'
-  return hashAccessAttemptBucket(identity)
+  // User-Agent 単独も攻撃者が回転させやすいため、IP（あれば）+ UA の組み合わせでバケットする。
+  // Vercel 等のプロキシでは x-forwarded-for の先頭が実クライアントIP。
+  const forwardedFor = request.headers.get('x-forwarded-for')
+  const clientIp = forwardedFor?.split(',')[0]?.trim() || ''
+  const userAgent = request.headers.get('user-agent')?.trim() || 'unknown-client'
+  return hashAccessAttemptBucket(`${clientIp}|${userAgent}`)
 }
 
 export function createInviteToken(ownerId: string, idempotencyKey: string): string {

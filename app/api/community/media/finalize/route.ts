@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createServiceClient, verifyCommunityMediaUploadToken } from '@/lib/time-capsule/server'
 import { getMediaKind, inspectMediaBlob, isCommunityMediaMimeType, MAX_COMMUNITY_MEDIA_SIZE } from '@/lib/validations/upload'
+import { logApiError } from '@/lib/api-logger'
 
 function parseText(value: unknown, maxLength: number): string | null {
   if (typeof value !== 'string') return null
@@ -28,7 +29,9 @@ export async function POST(request: NextRequest) {
   let body: unknown
   try {
     body = await request.json()
-  } catch {
+  } catch (error) {
+
+    logApiError('community.media.finalize', error)
     return NextResponse.json({ error: 'メディア内容が無効です' }, { status: 400 })
   }
   if (!body || typeof body !== 'object') return NextResponse.json({ error: 'メディア内容が無効です' }, { status: 400 })
@@ -108,7 +111,9 @@ export async function POST(request: NextRequest) {
 
     const { data: urlData } = supabase.storage.from('community-media').getPublicUrl(objectPath)
     return NextResponse.json({ data: { ...data, media_url: urlData.publicUrl } }, { status: 201 })
-  } catch {
+  } catch (error) {
+
+    logApiError('community.media.finalize', error)
     return NextResponse.json({ error: 'メディアを確定できません' }, { status: 500 })
   }
 }

@@ -32,16 +32,16 @@ const sizeClasses: Record<InputSize, { input: string; icon: string; label: strin
 
 const variantClasses: Record<InputVariant, { base: string; focus: string }> = {
   default: {
-    base: 'bg-white/10 dark:bg-stone-900/60 border border-[#D4B08C]/60 hover:border-[#D4B08C] rounded-xl text-white placeholder-white/50',
-    focus: 'focus:border-[#854D27] dark:focus:border-[#D4B08C] focus:ring-2 focus:ring-[#854D27]/25 dark:focus:ring-[#D4B08C]/25',
+    base: 'bg-white/10  border border-[#D4B08C]/60 hover:border-[#D4B08C] rounded-xl text-white placeholder-white/50',
+    focus: 'focus:border-[#854D27]  focus:ring-2 focus:ring-[#854D27]/25 ',
   },
   filled: {
-    base: 'bg-white/15 dark:bg-stone-800/80 border border-transparent hover:border-[#D4B08C]/40 rounded-xl text-white placeholder-white/50',
-    focus: 'focus:bg-white/10 dark:focus:bg-stone-900 focus:border-[#854D27] dark:focus:border-[#D4B08C] focus:ring-2 focus:ring-[#854D27]/20',
+    base: 'bg-white/15  border border-transparent hover:border-[#D4B08C]/40 rounded-xl text-white placeholder-white/50',
+    focus: 'focus:bg-white/10  focus:border-[#854D27]  focus:ring-2 focus:ring-[#854D27]/20',
   },
   flushed: {
     base: 'bg-transparent border-b border-[#D4B08C]/60 hover:border-[#D4B08C] rounded-none px-0 text-white placeholder-white/50',
-    focus: 'focus:border-[#854D27] dark:focus:border-[#D4B08C]',
+    focus: 'focus:border-[#854D27] ',
   },
 }
 
@@ -127,10 +127,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
               onBlur={() => setIsFocused(false)}
               className={`
                 w-full text-white placeholder-white/45 font-body
-                transition-all duration-200 outline-none
+                transition duration-200
                 disabled:opacity-50 disabled:cursor-not-allowed
                 ${variantStyle.base}
                 ${variantStyle.focus}
+                focus-visible:ring-2 focus-visible:ring-[#854D27]/40 focus-visible:outline-none
                 ${sizeStyle.input}
                 ${leftIcon ? 'pl-10' : ''}
                 ${rightIcon || showClearButton ? 'pr-11' : ''}

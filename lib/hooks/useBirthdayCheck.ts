@@ -25,25 +25,22 @@ export function useBirthdayCheck() {
     checkToday()
 
     // 毎日0時にチェック
-    const checkMidnight = () => {
-      const now = new Date()
-      const tomorrow = new Date(now)
-      tomorrow.setDate(tomorrow.getDate() + 1)
-      tomorrow.setHours(0, 0, 0, 0)
+    let intervalId: ReturnType<typeof setInterval> | undefined
+    const now = new Date()
+    const tomorrow = new Date(now)
+    tomorrow.setDate(tomorrow.getDate() + 1)
+    tomorrow.setHours(0, 0, 0, 0)
+    const timeUntilMidnight = tomorrow.getTime() - now.getTime()
 
-      const timeUntilMidnight = tomorrow.getTime() - now.getTime()
-
-      return setTimeout(() => {
-        checkToday()
-        // 次の日の0時にも再度チェック
-        setInterval(checkToday, 24 * 60 * 60 * 1000)
-      }, timeUntilMidnight)
-    }
-
-    const timeoutId = checkMidnight()
+    const timeoutId = setTimeout(() => {
+      checkToday()
+      // 次の日の0時にも再度チェック
+      intervalId = setInterval(checkToday, 24 * 60 * 60 * 1000)
+    }, timeUntilMidnight)
 
     return () => {
       clearTimeout(timeoutId)
+      if (intervalId) clearInterval(intervalId)
     }
   }, [birthdays])
 

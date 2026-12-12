@@ -62,7 +62,7 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
         <p className="text-sm font-bold text-red-600 mb-4">{error}</p>
         <button
           onClick={() => refetch()}
-          className="min-h-11 px-6 py-2.5 bg-[#854D27] text-[#FFF9F3] text-sm font-bold rounded-lg border border-[#D4B08C] shadow-md hover:bg-[#6D3D1E] active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+          className="min-h-11 px-6 py-2.5 bg-[#854D27] text-[#FFF9F3] text-sm font-bold rounded-lg border border-[#D4B08C] shadow-md hover:bg-[#6D3D1E] active:scale-95 transition inline-flex items-center gap-2 cursor-pointer"
         >
           <RotateCcw size={16} />
           {t('retry')}
@@ -73,6 +73,19 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
 
   return (
     <div>
+      {/* アルバム読み込み済みでも upload 失敗などのエラーは常に表示する */}
+      {error && files.length > 0 && (
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-lg border-2 border-[#B42318]/40 bg-[#FFF4F2] px-4 py-2.5" role="alert">
+          <p className="text-xs sm:text-sm font-bold text-[#8A1C13]">{error}</p>
+          <button
+            onClick={() => refetch()}
+            className="min-h-11 shrink-0 px-4 py-1.5 bg-[#854D27] text-[#FFF9F3] text-xs font-bold rounded-lg border border-[#D4B08C] cursor-pointer active:scale-[0.96] transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none motion-reduce:active:scale-100"
+          >
+            {t('retry')}
+          </button>
+        </div>
+      )}
+
       {/* ツールバー：フィルタ ＋ アップロード ＋ スライドショー */}
       <div className="flex gap-2.5 mb-5 flex-wrap items-center justify-between">
         <div className="flex gap-2 flex-wrap">
@@ -80,10 +93,10 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
             <button
               key={type}
               onClick={() => setFilter(type)}
-              className={`min-h-11 px-4 py-2 font-bold text-xs sm:text-sm tracking-wide rounded-md border-2 transition-all cursor-pointer shadow-xs ${
+              className={`min-h-11 px-4 py-2 font-bold text-xs sm:text-sm tracking-wide rounded-md border-2 transition cursor-pointer shadow-xs ${
                 filter === type
                   ? 'bg-[#854D27] text-[#FFF9F3] border-[#854D27] shadow-sm'
-                  : 'bg-[#FFF9F3] text-[#854D27] border-[#D4B08C] hover:bg-white'
+                  : 'bg-[#FFF9F3] text-[#854D27] border-[#D4B08C] hover:bg-[#FFFDF9]'
               }`}
             >
               {type === 'all'
@@ -99,7 +112,7 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
           {/* 写真・動画アップロードトグルボタン */}
           <button
             onClick={() => setShowUploader(!showUploader)}
-            className="min-h-11 px-4 py-2 bg-[#854D27] text-[#FFF9F3] font-bold text-xs sm:text-sm rounded-md border-2 border-[#D4B08C] shadow-xs hover:bg-[#6D3D1E] active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+            className="min-h-11 px-4 py-2 bg-[#854D27] text-[#FFF9F3] font-bold text-xs sm:text-sm rounded-md border-2 border-[#D4B08C] shadow-xs hover:bg-[#6D3D1E] active:scale-95 transition flex items-center gap-2 cursor-pointer"
           >
             <Icon name="Upload" size={16} />
             <span>{t('uploadMedia')}</span>
@@ -112,7 +125,7 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
                 setSelectedMedia(filteredFiles[0])
                 setSlideshowMode(true)
               }}
-              className="min-h-11 px-4 py-2 bg-[#854D27] text-[#FFF9F3] font-bold text-xs sm:text-sm rounded-md border-2 border-[#D4B08C] shadow-xs hover:bg-[#6D3D1E] active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+              className="min-h-11 px-4 py-2 bg-[#854D27] text-[#FFF9F3] font-bold text-xs sm:text-sm rounded-md border-2 border-[#D4B08C] shadow-xs hover:bg-[#6D3D1E] active:scale-95 transition flex items-center gap-2 cursor-pointer"
             >
               <Icon name="Play" size={16} />
               <span>{t('slideshow')}</span>
@@ -169,7 +182,7 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
           {!showUploader && (
             <button
               onClick={() => setShowUploader(true)}
-              className="min-h-11 px-6 py-2.5 bg-[#854D27] text-[#FFF9F3] text-sm font-bold rounded-lg border-2 border-[#D4B08C] shadow-sm hover:bg-[#6D3D1E] active:scale-95 transition-all inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-11 px-6 py-2.5 bg-[#854D27] text-[#FFF9F3] text-sm font-bold rounded-lg border-2 border-[#D4B08C] shadow-sm hover:bg-[#6D3D1E] active:scale-95 transition inline-flex items-center gap-2 cursor-pointer"
             >
               <Icon name="Upload" size={16} />
               {t('uploadPhotosNow')}

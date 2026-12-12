@@ -48,7 +48,7 @@ export function TagInput({ tags, onChange, placeholder }: TagInputProps) {
           <button
             type="button"
             onClick={() => removeTag(tag)}
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[#FFF9F3] hover:bg-white/20 active:scale-95 transition-all cursor-pointer text-sm font-bold"
+            className="w-7 h-7 rounded-full flex items-center justify-center text-[#FFF9F3] hover:bg-white/20 active:scale-95 transition cursor-pointer text-sm font-bold"
             aria-label={`${t('reset')} ${tag}`}
           >
             ×
@@ -61,7 +61,7 @@ export function TagInput({ tags, onChange, placeholder }: TagInputProps) {
         onChange={(e) => setInputValue(e.target.value)}
         onKeyDown={handleKeyDown}
         placeholder={tags.length === 0 ? effectivePlaceholder : ''}
-        className="flex-1 min-w-[120px] min-h-[36px] px-2 border-none outline-hidden bg-transparent font-[var(--font-body)] text-sm text-[#2C1810]"
+        className="flex-1 min-w-[120px] min-h-[44px] px-2 border-none bg-transparent font-[var(--font-body)] text-base sm:text-sm text-[#2C1810] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]/40 rounded"
       />
     </div>
   )

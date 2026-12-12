@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { listTodaysBirthdayThreads } from '@/lib/birthday/thread'
 import { getServiceSupabase, isServerSupabaseConfigured } from '@/lib/supabase/server'
+import { logApiError } from '@/lib/api-logger'
 
 export async function GET() {
   if (!isServerSupabaseConfigured()) {
@@ -10,7 +11,9 @@ export async function GET() {
   try {
     const threads = await listTodaysBirthdayThreads(client)
     return NextResponse.json({ data: threads }, { status: 200 })
-  } catch {
+  } catch (error) {
+
+    logApiError('community.birthdayThreads', error)
     try {
       const { data: posts } = await client
         .from('bulletin_posts')
@@ -24,7 +27,9 @@ export async function GET() {
         coverUrl: null,
       }))
       return NextResponse.json({ data: fallbackThreads }, { status: 200 })
-    } catch {
+    } catch (error) {
+
+      logApiError('community.birthdayThreads', error)
       return NextResponse.json({ data: [] }, { status: 200 })
     }
   }

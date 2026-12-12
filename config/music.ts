@@ -1,5 +1,3 @@
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
-
 export interface MusicTrack {
   id: string
   name: string
@@ -8,13 +6,7 @@ export interface MusicTrack {
   category: string
 }
 
-export const DEFAULT_MUSIC_TRACKS: MusicTrack[] = JAPAN_PRESET_TRACKS.map((track) => ({
-  id: track.id,
-  name: track.name,
-  url: track.audioUrl,
-  duration: track.duration,
-  category: 'Birthday',
-}))
+export const DEFAULT_MUSIC_TRACKS: MusicTrack[] = []
 
 export const MUSIC_CATEGORIES = ['Birthday']
 

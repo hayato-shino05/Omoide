@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getSupabase } from '@/lib/supabase/client'
+import { logApiError } from '@/lib/api-logger'
 
 export async function GET(request: NextRequest) {
   try {
@@ -17,7 +18,9 @@ export async function GET(request: NextRequest) {
     if (error) return NextResponse.json({ error: '誕生日リストを読み込めません' }, { status: 500 })
 
     return NextResponse.json({ data, count: data?.length || 0 })
-  } catch {
+  } catch (error) {
+
+    logApiError('birthdays.list', error)
     return NextResponse.json({ error: 'サーバーエラーが発生しました' }, { status: 500 })
   }
 }

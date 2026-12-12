@@ -29,27 +29,35 @@ export function MediaUploader({ onUploadComplete }: MediaUploaderProps) {
 
       const totalFiles = files.length
       let uploadedCount = 0
+      const failedFiles: string[] = []
 
       for (const file of Array.from(files)) {
         const validation = validateFile(file)
         if (!validation.valid) {
-          setError(
+          failedFiles.push(
             file.size > 50 * 1024 * 1024
-              ? t('fileTooLargeWithLimit', { size: 50 })
-              : t('fileTypeError')
+              ? `${file.name}: ${t('fileTooLargeWithLimit', { size: 50 })}`
+              : `${file.name}: ${t('fileTypeError')}`
           )
           continue
         }
 
         const result = await uploadFile(file)
-        if (result) {
+        if (result.ok) {
           uploadedCount++
           setUploadProgress(Math.round((uploadedCount / totalFiles) * 100))
+        } else {
+          failedFiles.push(`${file.name}: ${result.error}`)
         }
       }
 
       setIsUploading(false)
       setUploadProgress(0)
+
+      // アップロード失敗があっても他のファイルはそのまま残す。失敗は必ず通知する
+      if (failedFiles.length > 0) {
+        setError(failedFiles.join(' / '))
+      }
 
       if (uploadedCount > 0 && onUploadComplete) {
         onUploadComplete()
@@ -94,6 +102,7 @@ export function MediaUploader({ onUploadComplete }: MediaUploaderProps) {
           borderColor: isDragging ? '#854D27' : '#D4B08C',
           background: isDragging ? 'rgba(133, 77, 39, 0.1)' : '#FFF9F3',
         }}
+        className="focus-within:ring-2 focus-within:ring-[#854D27] focus-within:outline-none"
         style={{
           border: '3px dashed #D4B08C',
           borderRadius: '12px',
@@ -103,19 +112,20 @@ export function MediaUploader({ onUploadComplete }: MediaUploaderProps) {
           transition: 'all 0.3s',
         }}
       >
+        {/* sr-only でも tab order に乗るよう display:none は使わない */}
         <input
           type="file"
           multiple
           accept="image/*,video/*"
           onChange={handleInputChange}
-          style={{ display: 'none' }}
+          className="sr-only"
           id="media-upload-input"
           disabled={isUploading}
         />
 
         <label
           htmlFor="media-upload-input"
-          className="block w-full"
+          className="block w-full min-h-[44px] rounded-lg"
           style={{ cursor: isUploading ? 'not-allowed' : 'pointer' }}
         >
           {isUploading ? (

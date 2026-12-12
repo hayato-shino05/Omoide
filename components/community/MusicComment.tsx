@@ -96,11 +96,9 @@ export function MusicComment({ trackReference }: MusicCommentProps) {
   const accessMessage = resolvedTrack?.access === 'blocked' || resolvedTrack?.access === 'unavailable' ? t('soundLoadError') : null
   const isPlaying = state.kind === 'ready' && state.isPlaying
   const provider = resolvedTrack?.provider ?? trackReference.split(':', 1)[0]
-  const providerLabel = provider === 'jamendo'
-    ? t('provider_jamendo')
-    : provider === 'soundcloud'
-      ? t('provider_soundcloud')
-      : t('music')
+  const providerLabel = provider === 'soundcloud'
+    ? t('provider_soundcloud')
+    : t('music')
   const buttonLabel = isBusy ? t('loading') : isPlaying ? t('pause') : t('play')
 
   return (
@@ -120,18 +118,18 @@ export function MusicComment({ trackReference }: MusicCommentProps) {
             aria-busy={isBusy}
             aria-label={buttonLabel}
             aria-pressed={state.kind === 'ready' ? state.isPlaying : undefined}
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--music-accent)] bg-[var(--music-accent)] text-[var(--music-surface)] outline-none transition-colors hover:bg-[var(--music-text)] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--music-surface)] disabled:cursor-wait disabled:opacity-75 motion-reduce:transition-none"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--music-accent)] bg-[var(--music-accent)] text-[var(--music-surface)] outline-none transition duration-150 hover:bg-[var(--music-text)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--music-surface)] disabled:cursor-wait disabled:opacity-75 motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             <Icon name={isBusy ? 'Volume' : isPlaying ? 'Pause' : 'Play'} size={18} />
           </button>
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2 text-xs font-semibold leading-6 text-[var(--music-accent)]">
               <Icon name="Music" size={14} aria-hidden="true" />
-              <span className="truncate rounded-full border border-[var(--music-border)] bg-[var(--music-surface-elevated)] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[var(--music-text-muted)]">
+              <span className="truncate rounded-full border border-[var(--music-border)] bg-[var(--music-surface-elevated)] px-2.5 py-0.5 text-xs font-semibold text-[var(--music-text-muted)]">
                 {providerLabel}
               </span>
               {resolvedTrack && (
-                <span className="truncate text-[0.72rem] font-normal text-[var(--music-text-muted)]" aria-live="polite">
+                <span className="truncate text-xs font-normal text-[var(--music-text-muted)]" aria-live="polite">
                   {isPlaying ? t('play') : t('soundReady')}
                 </span>
               )}

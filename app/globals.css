@@ -73,52 +73,8 @@ span.text-white\! {
   --transition-base: 200ms cubic-bezier(0.2, 0, 0, 1);
   --transition-enter: 250ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* アクセシブルなフォーカスリングトークン */
-  --focus-ring: 0 0 0 3px rgba(133, 77, 39, 0.4);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #D4B08C;
-    --color-secondary: #854D27;
-    --color-background: #1A120B;
-    --color-surface: #2C1810;
-    --color-text: #F5E6D8;
-    --color-accent: #E76F51;
-    --shadow-vintage: 4px 4px 0 #3D2314;
-    --shadow-vintage-hover: 6px 6px 0 #3D2314;
-
-    --music-surface: #102A43;
-    --music-surface-elevated: #243B53;
-    --music-text: #F0F4F8;
-    --music-text-muted: #BCCCDC;
-    --music-border: #486581;
-    --music-accent: #E76F51;
-    --music-focus: #67E8F9;
-    --music-error: #FFB4AB;
-    --music-success: #86EFAC;
-  }
-}
-
-.dark {
-  --color-primary: #D4B08C;
-  --color-secondary: #854D27;
-  --color-background: #1A120B;
-  --color-surface: #2C1810;
-  --color-text: #F5E6D8;
-  --color-accent: #E76F51;
-  --shadow-vintage: 4px 4px 0 #3D2314;
-  --shadow-vintage-hover: 6px 6px 0 #3D2314;
-
-  --music-surface: #102A43;
-  --music-surface-elevated: #243B53;
-  --music-text: #F0F4F8;
-  --music-text-muted: #BCCCDC;
-  --music-border: #486581;
-  --music-accent: #E76F51;
-  --music-focus: #67E8F9;
-  --music-error: #FFB4AB;
-  --music-success: #86EFAC;
+  /* アクセシブルなフォーカスリング（#0B7285 は #FFF9F3 上で 5.35:1 を確保） */
+  --focus-ring: 0 0 0 3px #0B7285;
 }
 
 /* ===== テーマ切り替え時のトランジション抑制 ===== */
@@ -130,6 +86,11 @@ span.text-white\! {
 }
 
 /* ===== ベーススタイル ===== */
+html {
+  /* 固定ヘッダー分のスクロールパディング（アンカー・フォーカスがヘッダーに隠れないようにする） */
+  scroll-padding-block-start: 88px;
+}
+
 body {
   font-family: var(--font-body);
   background-color: transparent;
@@ -137,12 +98,18 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* ===== タイポグラフィ ===== */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+}
+
+/* 音楽系モーダルなど、見出しを本文書体で統一したい面では font-body を付ける */
+:is(h1, h2, h3, h4, h5, h6).font-body {
+  font-family: var(--font-body);
 }
 
 h1 {
@@ -180,8 +147,9 @@ h1 {
 }
 
 .btn-vintage:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-vintage), var(--focus-ring);
+  /* box-shadow の ring はボタン自身の茶色背景と区別がつかないため outline を使う */
+  outline: 3px solid #0B7285;
+  outline-offset: 2px;
 }
 
 /* ===== ビンテージ風カード／ボックススタイル ===== */
@@ -577,7 +545,7 @@ body.theme-bunka {
 
 /* ===== レイアウト位置 ===== */
 .main-layout {
-  min-height: 100vh;
+  min-height: 100dvh;
   position: relative;
 }
 
@@ -586,7 +554,7 @@ body.theme-bunka {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 100px 20px;
   position: relative;
   z-index: 10;
@@ -595,8 +563,8 @@ body.theme-bunka {
 /* 固定配置用クラス */
 .fixed-top-left {
   position: fixed;
-  top: 20px;
-  left: 20px;
+  top: calc(20px + env(safe-area-inset-top));
+  left: calc(20px + env(safe-area-inset-left));
   z-index: 1000;
   display: flex;
   flex-direction: column;
@@ -605,7 +573,7 @@ body.theme-bunka {
 
 .fixed-top-center {
   position: fixed;
-  top: 20px;
+  top: calc(20px + env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
@@ -613,15 +581,15 @@ body.theme-bunka {
 
 .fixed-top-right {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: calc(20px + env(safe-area-inset-top));
+  right: calc(20px + env(safe-area-inset-right));
   z-index: 1000;
 }
 
 .fixed-bottom-left {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  left: calc(20px + env(safe-area-inset-left));
   z-index: 1000;
   max-width: calc(50vw - 420px);
   transition: bottom 0.25s ease-out;
@@ -682,7 +650,7 @@ body.theme-bunka {
 
 .fixed-bottom-center {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(24px + env(safe-area-inset-bottom));
   left: 50%;
   width: min(980px, calc(100vw - 560px));
   transform: translateX(-50%);
@@ -691,8 +659,8 @@ body.theme-bunka {
 
 .fixed-bottom-right {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom));
+  right: calc(20px + env(safe-area-inset-right));
   z-index: 1000;
 }
 
@@ -862,6 +830,26 @@ body.theme-bunka {
   /* カウントダウンカードの極小画面用余白調整 */
   .countdown-card-wrapper {
     margin-top: -10px !important;
+  }
+}
+
+/* ===== レコード盤回転アニメーション ===== */
+@keyframes omoide-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: omoide-vinyl-spin 2.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl-spin {
+    animation: none !important;
   }
 }
 
@@ -1084,15 +1072,16 @@ input[type="search"]::-ms-reveal {
 }
 
 /* ===== フォーカス時のスタイル ===== */
+/* #854D27 は #FFF9F3 上で 3:1 以上を確保する測定済みの色（WCAG 1.4.11 対応） */
 *:focus-visible {
-  outline: 2px solid rgba(236, 72, 153, 0.5);
+  outline: 2px solid #854D27;
   outline-offset: 2px;
 }
 
 /* ===== テキスト選択時のスタイル ===== */
 ::selection {
-  background: rgba(236, 72, 153, 0.3);
-  color: white;
+  background: #D4B08C;
+  color: #3D2314;
 }
 
 
@@ -1339,7 +1328,12 @@ input[type="search"]::-ms-reveal {
   font-size: 0.7em;
   text-align: right;
   margin-top: 4px;
-  opacity: 0.7;
+  /* opacity で薄くすると文字が読めなくなるため実色で運用する */
+}
+
+.chat-message--failed {
+  outline: 2px dashed #B42318;
+  outline-offset: -2px;
 }
 
 /* 固定表示のチャットボタン */

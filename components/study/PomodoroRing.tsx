@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect } from 'react'
-import { Play, Pause, RotateCcw, Coffee, Sparkles, BookOpen, Sliders } from 'lucide-react'
+import { RotateCcw, Coffee, Sparkles, BookOpen, Sliders } from 'lucide-react'
+import { Icon } from '@/components/ui/Icon'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import {
   type PomodoroMode,
@@ -68,7 +69,7 @@ export function PomodoroRing({
   const modeConfig = {
     focus: {
       label: t('studyPomodoroFocus'),
-      color: '#D95D39', // 弁柄色 (Bengara 赤朱色)
+      color: '#B8431F', // 弁柄色 (Bengara 赤朱色)
       icon: BookOpen,
       displayDuration: t('studyPomodoroMinutes', { min: durations.focus }),
     },
@@ -96,17 +97,17 @@ export function PomodoroRing({
           className={`flex items-center gap-1.5 p-1.5 rounded-full transition-colors ${
             isZen
               ? 'bg-stone-950/70 backdrop-blur-md border border-[#D4B08C]/35 shadow-lg'
-              : 'bg-white border-2 border-[#D4B08C] shadow-2xs'
+              : 'bg-[#FFFDF9] border-2 border-[#D4B08C] shadow-2xs'
           }`}
         >
           <button
             type="button"
             onClick={() => onSwitchMode('focus')}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold font-body transition-all active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center ${
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold font-body transition active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center ${
               mode === 'focus'
                 ? isZen
-                  ? 'bg-[#D95D39] text-white shadow-md'
-                  : 'bg-[#D95D39] text-white border border-[#854D27] shadow-xs'
+                  ? 'bg-[#B8431F] text-white shadow-md'
+                  : 'bg-[#B8431F] text-white border border-[#854D27] shadow-xs'
                 : isZen
                   ? 'text-white/80 hover:bg-white/10 hover:text-white'
                   : 'text-[#5C3A21] hover:bg-[#FAF3EB]'
@@ -117,7 +118,7 @@ export function PomodoroRing({
           <button
             type="button"
             onClick={() => onSwitchMode('short_break')}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold font-body transition-all active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center ${
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold font-body transition active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center ${
               mode === 'short_break'
                 ? isZen
                   ? 'bg-[#2E7D6F] text-white shadow-md'
@@ -132,7 +133,7 @@ export function PomodoroRing({
           <button
             type="button"
             onClick={() => onSwitchMode('long_break')}
-            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold font-body transition-all active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center ${
+            className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold font-body transition active:scale-95 cursor-pointer min-h-[44px] flex items-center justify-center ${
               mode === 'long_break'
                 ? isZen
                   ? 'bg-[#4A6572] text-white shadow-md'
@@ -153,7 +154,7 @@ export function PomodoroRing({
             onClick={onOpenSettings}
             aria-label={t('studyPomodoroSettings')}
             title={t('studyPomodoroSettings')}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition-all cursor-pointer"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#FFFDF9] hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition cursor-pointer"
           >
             <Sliders size={17} />
           </button>
@@ -229,16 +230,16 @@ export function PomodoroRing({
             type="button"
             onClick={isRunning ? onPause : onStart}
             aria-label={isRunning ? t('studyPomodoroPause') : t('studyPomodoroStart')}
-            className="flex items-center justify-center w-14 h-14 rounded-full bg-[#D95D39] hover:bg-[#C24E2B] text-white border-2 border-[#854D27] shadow-xs active:scale-95 transition-all cursor-pointer"
+            className="flex items-center justify-center w-14 h-14 rounded-full bg-[#B8431F] hover:bg-[#9A3818] text-white border-2 border-[#854D27] shadow-xs active:scale-95 transition cursor-pointer"
           >
-            {isRunning ? <Pause size={22} /> : <Play size={22} className="ml-1 text-white" />}
+            <Icon name={isRunning ? 'Pause' : 'Play'} size={22} className={isRunning ? undefined : 'ml-1 text-white'} aria-hidden="true" />
           </button>
 
           <button
             type="button"
             onClick={onReset}
             aria-label={t('studyPomodoroReset')}
-            className="flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition-all cursor-pointer"
+            className="flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFDF9] hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition cursor-pointer"
           >
             <RotateCcw size={16} />
           </button>

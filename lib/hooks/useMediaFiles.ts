@@ -19,13 +19,17 @@ interface MediaSubmission {
   created_at: string
 }
 
+export type UploadFileResult =
+  | { ok: true; media: MediaFile }
+  | { ok: false; error: string }
+
 interface UseMediaFilesReturn {
   files: MediaFile[]
   isLoading: boolean
   error: string | null
   stats: MediaStats | null
   refetch: () => Promise<void>
-  uploadFile: (file: File) => Promise<MediaFile | null>
+  uploadFile: (file: File) => Promise<UploadFileResult>
 }
 
 function toMediaFile(submission: MediaSubmission): MediaFile {
@@ -102,16 +106,16 @@ export function useMediaFiles(): UseMediaFilesReturn {
     void fetchFiles()
   }, [fetchFiles])
 
-  const uploadFile = useCallback(async (file: File): Promise<MediaFile | null> => {
+  const uploadFile = useCallback(async (file: File): Promise<UploadFileResult> => {
     try {
       const data = await uploadCommunityMedia({ file, sender: 'Guest' })
 
       setCacheTime(0)
       await fetchFiles(true)
-      return toMediaFile(data)
+      return { ok: true, media: toMediaFile(data) }
     } catch (err) {
-      setError(err instanceof Error ? err.message : tRef.current('uploadFileFailed'))
-      return null
+      // 呼び出し側が個別ファイルの失敗を通知できるよう、結果としてエラーを返す
+      return { ok: false, error: err instanceof Error ? err.message : tRef.current('uploadFileFailed') }
     }
   }, [fetchFiles])
 

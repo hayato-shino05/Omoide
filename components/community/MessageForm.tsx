@@ -292,7 +292,8 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
       } else {
         // モードA: 新規投稿を作成 (/api/community へ送信)
         const formData = new FormData()
-        formData.set('kind', 'message')
+        // UI は bulletin_posts のみ読むため、新規投稿は kind='post' で統一する
+        formData.set('kind', 'post')
         formData.set('sender', trimmedSender)
         formData.set('content', trimmedMessage)
         if (recipient.trim()) formData.set('birthdayPerson', recipient.trim())
@@ -412,7 +413,7 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
             transition: 'all 0.2s ease',
           }}
         >
-          <Icon name="PenLine" size={16} style={{ color: mode === 'new' ? '#D95D39' : 'inherit' }} />
+          <Icon name="PenLine" size={16} style={{ color: mode === 'new' ? '#B8431F' : 'inherit' }} />
           <span>{t('postModeNew')}</span>
         </button>
 
@@ -429,10 +430,10 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
           }}
           style={{
             padding: '10px 12px',
-            border: mode === 'reply' ? '2px solid #D95D39' : '1px solid transparent',
+            border: mode === 'reply' ? '2px solid #B8431F' : '1px solid transparent',
             borderRadius: '8px',
             background: mode === 'reply' ? '#FFF5F0' : 'transparent',
-            color: mode === 'reply' ? '#D95D39' : '#854D27',
+            color: mode === 'reply' ? '#B8431F' : '#854D27',
             fontWeight: 700,
             fontSize: '0.88rem',
             cursor: 'pointer',
@@ -440,11 +441,11 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px',
-            boxShadow: mode === 'reply' ? '2px 2px 0 #D95D39' : 'none',
+            boxShadow: mode === 'reply' ? '2px 2px 0 #B8431F' : 'none',
             transition: 'all 0.2s ease',
           }}
         >
-          <Icon name="MessageCircle" size={16} style={{ color: mode === 'reply' ? '#D95D39' : 'inherit' }} />
+          <Icon name="MessageCircle" size={16} style={{ color: mode === 'reply' ? '#B8431F' : 'inherit' }} />
           <span>{t('postModeReply')}</span>
         </button>
       </div>
@@ -453,8 +454,8 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
       <div
         style={{
           padding: '10px 14px',
-          background: mode === 'new' ? 'rgba(133, 77, 39, 0.06)' : 'rgba(217, 93, 57, 0.08)',
-          border: `1.5px solid ${mode === 'new' ? '#D4B08C' : '#D95D39'}`,
+          background: mode === 'new' ? 'rgba(133, 77, 39, 0.06)' : 'rgba(184, 67, 31, 0.08)',
+          border: `1.5px solid ${mode === 'new' ? '#D4B08C' : '#B8431F'}`,
           borderRadius: '8px',
           fontSize: '0.82rem',
           color: '#854D27',
@@ -490,6 +491,7 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
           placeholder={t('yourName')}
           aria-label={t('yourName')}
           required
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] text-base sm:text-[0.95rem]"
           style={{
             width: '100%',
             padding: '10px 14px',
@@ -520,6 +522,7 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
             onChange={(e) => setRecipient(e.target.value)}
             placeholder={t('recipientExamplePlaceholder')}
             aria-label={t('recipientOptional')}
+            className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] text-base sm:text-[0.95rem]"
             style={{
               width: '100%',
               padding: '10px 14px',
@@ -550,6 +553,7 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
           placeholder={mode === 'new' ? t('typeMessage') : t('typeReply')}
           aria-label={t('messagePlaceholder')}
           rows={3}
+          className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] text-base sm:text-[0.95rem]"
           style={{
             width: '100%',
             padding: '10px 14px',
@@ -785,11 +789,11 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
         <div
           role="alert"
           style={{
-            color: '#dc3545',
-            background: 'rgba(220, 53, 69, 0.1)',
+            color: '#B42318',
+            background: '#FFF4F2',
             padding: '8px 12px',
             borderRadius: '8px',
-            border: '1px solid rgba(220, 53, 69, 0.3)',
+            border: '1px solid rgba(180, 35, 24, 0.3)',
             fontSize: '0.85rem',
             fontWeight: 600,
           }}
@@ -809,7 +813,7 @@ export function MessageForm({ birthdayPerson, initialThreadId, defaultMode = 'ne
           width: '100%',
           minHeight: '44px',
           padding: '12px 20px',
-          background: isSubmitting ? '#999' : mode === 'reply' ? '#D95D39' : '#854D27',
+          background: isSubmitting ? '#999' : mode === 'reply' ? '#B8431F' : '#854D27',
           color: '#FFF9F3',
           border: '2px solid #D4B08C',
           borderRadius: '8px',

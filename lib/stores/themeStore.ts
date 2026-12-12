@@ -8,12 +8,10 @@ import { detectSeasonAndFestival } from '@/lib/utils/theme'
 interface ThemeState {
   currentTheme: ThemeName
   isAutoTheme: boolean
-  prefersDark: boolean
-  
+
   // アクション
   setTheme: (theme: ThemeName) => void
   setAutoTheme: (auto: boolean) => void
-  setPrefersDark: (dark: boolean) => void
   detectTheme: () => ThemeName
   toggleAutoTheme: () => void
 }
@@ -23,11 +21,9 @@ export const useThemeStore = create<ThemeState>()(
     (set, get) => ({
       currentTheme: 'spring',
       isAutoTheme: true,
-      prefersDark: false,
 
       setTheme: (theme) => set({ currentTheme: theme, isAutoTheme: false }),
       setAutoTheme: (auto) => set({ isAutoTheme: auto }),
-      setPrefersDark: (dark) => set({ prefersDark: dark }),
 
       detectTheme: () => detectSeasonAndFestival(),
 
@@ -46,7 +42,6 @@ export const useThemeStore = create<ThemeState>()(
       partialize: (state) => ({
         currentTheme: state.currentTheme,
         isAutoTheme: state.isAutoTheme,
-        prefersDark: state.prefersDark,
       }),
     }
   )

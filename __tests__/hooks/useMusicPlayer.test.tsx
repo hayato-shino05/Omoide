@@ -172,4 +172,38 @@ describe('useMusicPlayer - Supabase 楽曲の優先度および Jamendo 先行�
     expect(result.current.currentTrack?.id).toBe('track-b')
     expect(useMusicStore.getState().lastTrackId).toBe('track-b')
   })
+
+  it('空白を含む R2 の URL は encodeURI されて audio.src に設定されること', async () => {
+    const audioInstances: MockAudio[] = []
+    class CapturingAudio extends MockAudio {
+      constructor() {
+        super()
+        audioInstances.push(this)
+      }
+    }
+    vi.stubGlobal('Audio', CapturingAudio)
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          data: [
+            {
+              id: 'r2-track',
+              name: 'R2 Song',
+              audioUrl: 'https://r2.example/audio/136_abc def.mp3',
+              duration: 200,
+            },
+          ],
+        }),
+      })
+    )
+
+    renderHook(() => useMusicPlayer(), { wrapper })
+
+    await waitFor(() => {
+      expect(audioInstances.length).toBeGreaterThan(0)
+      expect(audioInstances[0].src).toBe('https://r2.example/audio/136_abc%20def.mp3')
+    })
+  })
 })

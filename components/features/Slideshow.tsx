@@ -122,7 +122,7 @@ export function Slideshow({ media, autoPlay = true, interval = 5000, onClose }: 
         <button
           onClick={goToPrev}
           aria-label={t('previousMedia')}
-          className="min-w-11 min-h-11 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 active:scale-95 text-white border-none flex items-center justify-center cursor-pointer transition-all z-20"
+          className="min-w-11 min-h-11 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 active:scale-95 text-white border-none flex items-center justify-center cursor-pointer transition z-20"
           style={{
             position: 'absolute',
             left: '20px',
@@ -135,7 +135,7 @@ export function Slideshow({ media, autoPlay = true, interval = 5000, onClose }: 
         <button
           onClick={goToNext}
           aria-label={t('nextMedia')}
-          className="min-w-11 min-h-11 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 active:scale-95 text-white border-none flex items-center justify-center cursor-pointer transition-all z-20"
+          className="min-w-11 min-h-11 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 active:scale-95 text-white border-none flex items-center justify-center cursor-pointer transition z-20"
           style={{
             position: 'absolute',
             right: '20px',
@@ -151,7 +151,7 @@ export function Slideshow({ media, autoPlay = true, interval = 5000, onClose }: 
       <div className="p-4 sm:p-5 flex justify-center items-center gap-4 bg-black/60 z-20">
         <button
           onClick={() => setIsPlaying((prev) => !prev)}
-          className="min-h-11 px-5 py-2.5 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer font-[var(--font-body)] text-sm font-bold shadow-xs hover:bg-[#6D3D1E] active:scale-95 transition-all flex items-center gap-2"
+          className="min-h-11 px-5 py-2.5 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer font-[var(--font-body)] text-sm font-bold shadow-xs hover:bg-[#6D3D1E] active:scale-95 transition flex items-center gap-2"
         >
           <Icon name={isPlaying ? 'Pause' : 'Play'} size={18} /> {isPlaying ? t('pause') : t('play')}
         </button>
@@ -162,7 +162,7 @@ export function Slideshow({ media, autoPlay = true, interval = 5000, onClose }: 
 
         <button
           onClick={onClose}
-          className="min-h-11 px-5 py-2.5 bg-white/15 text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer font-[var(--font-body)] text-sm font-bold hover:bg-white/25 active:scale-95 transition-all flex items-center gap-2"
+          className="min-h-11 px-5 py-2.5 bg-white/15 text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer font-[var(--font-body)] text-sm font-bold hover:bg-white/25 active:scale-95 transition flex items-center gap-2"
         >
           <Icon name="X" size={18} /> {t('close')}
         </button>
@@ -180,7 +180,7 @@ export function Slideshow({ media, autoPlay = true, interval = 5000, onClose }: 
             className="w-8 h-8 flex items-center justify-center cursor-pointer bg-transparent border-none"
           >
             <span
-              className={`block w-2.5 h-2.5 rounded-full transition-all ${
+              className={`block w-2.5 h-2.5 rounded-full transition ${
                 i === currentIndex ? 'bg-[#D4B08C] scale-125' : 'bg-white/30 hover:bg-white/60'
               }`}
             />

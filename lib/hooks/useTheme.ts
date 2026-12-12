@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useMemo } from 'react'
 import { detectSeasonAndFestival, getThemeConfig } from '@/lib/utils/theme'
 import type { ThemeName } from '@/types'
 import type { ThemeConfig } from '@/config/themes'
@@ -37,13 +37,17 @@ export function useTheme(): UseThemeReturn {
     }
   }, [])
 
-  const themeConfig = getThemeConfig(theme)
+  const themeConfig = useMemo(() => getThemeConfig(theme), [theme])
 
-  return {
-    theme,
-    themeConfig,
-    setTheme,
-    isAutoDetect,
-    setAutoDetect,
-  }
+  // 呼び出し側の context 値を毎レンダー作り直さないよう参照を固定する
+  return useMemo(
+    () => ({
+      theme,
+      themeConfig,
+      setTheme,
+      isAutoDetect,
+      setAutoDetect,
+    }),
+    [theme, themeConfig, setTheme, isAutoDetect, setAutoDetect],
+  )
 }

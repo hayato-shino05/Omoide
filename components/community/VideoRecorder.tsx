@@ -73,7 +73,7 @@ export default function VideoRecorder({ birthdayPerson, onRecorded }: VideoRecor
   return (
     <div className="bg-[#FFF9F3] rounded-2xl p-6 border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C] text-[#2C1810]">
       <h3 className="text-xl font-bold text-[#854D27] mb-4 flex items-center gap-2">
-        <svg className="w-6 h-6 text-[#D95D39]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-[#B8431F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
         </svg>
         {t('recordVideoMessage')}
@@ -148,7 +148,7 @@ export default function VideoRecorder({ birthdayPerson, onRecorded }: VideoRecor
           <button
             type="button"
             onClick={startRecording}
-            className="min-h-[44px] px-6 py-3 bg-[#D95D39] hover:bg-[#C24E2B] text-[#FFF9F3] rounded-full font-bold transition-colors flex items-center gap-2 cursor-pointer shadow-[2px_2px_0_#854D27] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="min-h-[44px] px-6 py-3 bg-[#B8431F] hover:bg-[#9A3818] text-[#FFF9F3] rounded-full font-bold transition-colors flex items-center gap-2 cursor-pointer shadow-[2px_2px_0_#854D27] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="6" />
@@ -215,7 +215,7 @@ export default function VideoRecorder({ birthdayPerson, onRecorded }: VideoRecor
             value={sender}
             onChange={(e) => setSender(e.target.value)}
             placeholder={t('yourName')}
-            className="w-full min-h-[44px] px-4 py-2 bg-white border-2 border-[#D4B08C] rounded-xl text-[#2C1810] placeholder-[#854D27]/50 focus:outline-none focus:ring-2 focus:ring-[#854D27] text-sm"
+            className="w-full min-h-[44px] px-4 py-2 bg-[#FFFDF9] border-2 border-[#D4B08C] rounded-xl text-[#2C1810] placeholder-[#854D27]/50 focus:outline-none focus:ring-2 focus:ring-[#854D27] text-sm"
           />
           {uploadError && (
             <p role="alert" className="text-red-700 text-sm font-medium">{uploadError}</p>
@@ -224,7 +224,7 @@ export default function VideoRecorder({ birthdayPerson, onRecorded }: VideoRecor
             type="button"
             onClick={handleUpload}
             disabled={uploading || !sender.trim()}
-            className="w-full min-h-[44px] px-4 py-3 bg-[#854D27] hover:bg-[#6D3D1E] disabled:opacity-50 text-[#FFF9F3] rounded-xl font-bold transition-all cursor-pointer disabled:cursor-not-allowed shadow-[3px_3px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="w-full min-h-[44px] px-4 py-3 bg-[#854D27] hover:bg-[#6D3D1E] disabled:opacity-50 text-[#FFF9F3] rounded-xl font-bold transition cursor-pointer disabled:cursor-not-allowed shadow-[3px_3px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
           >
             {uploading ? t('sending') : t('sendVideo')}
           </button>

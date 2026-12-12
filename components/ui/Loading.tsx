@@ -87,7 +87,7 @@ export default function Loading({
           <div className={`${sizeStyle.container} relative`}>
             <svg className="animate-spin" viewBox="0 0 50 50">
               <circle
-                className="stroke-amber-950/20 dark:stroke-white/20"
+                className="stroke-amber-950/20"
                 cx="25"
                 cy="25"
                 r="20"
@@ -123,7 +123,7 @@ export default function Loading({
     >
       {renderLoader()}
       {text ? (
-        <p className={`text-[#854D27] dark:text-amber-100 font-medium ${sizeStyle.text}`}>{text}</p>
+        <p className={`text-[#854D27]  font-medium ${sizeStyle.text}`}>{text}</p>
       ) : (
         <span className="sr-only">読み込み中...</span>
       )}
@@ -187,7 +187,7 @@ export function TextSkeleton({ lines = 3, lastLineWidth = '60%' }: TextSkeletonP
 // カード用スケルトン
 export function CardSkeleton() {
   return (
-    <div className="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20">
+    <div className="bg-white/10 rounded-2xl p-5 border border-white/20">
       <div className="flex items-center gap-3 mb-4">
         <Skeleton className="w-10 h-10 rounded-full" />
         <div className="flex-1">
@@ -272,7 +272,7 @@ export function ProgressLoading({ progress, text, showPercentage = true }: Progr
       )}
       <div className="h-2 bg-white/10 rounded-full overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-pink-500 to-purple-500 rounded-full transition-all duration-500 ease-out"
+          className="h-full bg-[#B84A2C] rounded-full transition-[width] duration-500 ease-out"
           style={{ width: `${displayProgress}%` }}
         />
       </div>

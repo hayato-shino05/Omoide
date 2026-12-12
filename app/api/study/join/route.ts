@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServiceSupabase, isServerSupabaseConfigured } from '@/lib/supabase/server'
+import { getServiceSupabase, isServerSupabaseConfigured, isOfflineFallbackAllowed } from '@/lib/supabase/server'
 import { randomBytes, createHash } from 'node:crypto'
 
 export async function POST(request: NextRequest) {
@@ -31,6 +31,9 @@ export async function POST(request: NextRequest) {
 
     // オフライン・ローカル開発用のフォールバック処理（Supabase環境変数が未設定の場合）
     if (!isServerSupabaseConfigured()) {
+      if (!isOfflineFallbackAllowed()) {
+        return NextResponse.json({ error: '勉強部屋は現在利用できません' }, { status: 503 })
+      }
       const mockMemberData = {
         id: `member-${Date.now()}`,
         room_id: roomId,

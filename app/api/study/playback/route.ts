@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServiceSupabase, isServerSupabaseConfigured } from '@/lib/supabase/server'
+import { getServiceSupabase, isServerSupabaseConfigured, isOfflineFallbackAllowed } from '@/lib/supabase/server'
 import { createHash, createHmac } from 'node:crypto'
 
 export async function POST(request: NextRequest) {
@@ -17,9 +17,15 @@ export async function POST(request: NextRequest) {
 
     // オフライン・ローカル開発用のフォールバック処理（Supabase環境変数が未設定の場合）
     if (!isServerSupabaseConfigured()) {
-      const secretKey = hostTokenHash || 'omoide-study-secret'
+      if (!isOfflineFallbackAllowed()) {
+        return NextResponse.json({ error: '勉強部屋は現在利用できません' }, { status: 503 })
+      }
+      // トークン未指定時は署名を発行しない（固定の公開シークレットで署名すると偽造可能になるため）
+      if (!hostTokenHash) {
+        return NextResponse.json({ error: 'ホスト認証に失敗しました' }, { status: 403 })
+      }
       const signPayload = `${roomId}:${payload.current_track_id || ''}:${payload.playback_state || 'playing'}`
-      const signature = createHmac('sha256', secretKey).update(signPayload).digest('hex')
+      const signature = createHmac('sha256', hostTokenHash).update(signPayload).digest('hex')
 
       return NextResponse.json({ success: true, signature }, { status: 200 })
     }
@@ -51,9 +57,11 @@ export async function POST(request: NextRequest) {
     }
 
     // ブロードキャスト検証用の暗号署名を生成
-    const secretKey = hostTokenHash || 'omoide-study-secret'
+    if (!hostTokenHash) {
+      return NextResponse.json({ error: 'ホスト認証に失敗しました' }, { status: 403 })
+    }
     const signPayload = `${roomId}:${payload.current_track_id || ''}:${payload.playback_state || 'playing'}`
-    const signature = createHmac('sha256', secretKey).update(signPayload).digest('hex')
+    const signature = createHmac('sha256', hostTokenHash).update(signPayload).digest('hex')
 
     return NextResponse.json({ success: true, data, signature }, { status: 200 })
   } catch (err) {

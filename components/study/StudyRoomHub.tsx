@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react'
+import { createPortal } from 'react-dom'
 import dynamic from 'next/dynamic'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -236,7 +237,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
       {/* ヘッダー・アクションバナー（和紙の温もりとDiscord風の軽快さを両立） */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-[#FFFDF9] via-[#FAF3EB] to-[#F5EBE1] border-2 border-[#D4B08C] shadow-xs mb-6">
         <div className="max-w-xl">
-          <div className="flex items-center gap-2 text-[#D95D39] text-xs font-bold uppercase tracking-wider mb-1.5 font-body">
+          <div className="flex items-center gap-2 text-[#B8431F] text-xs font-bold uppercase tracking-wider mb-1.5 font-body">
             <Radio size={15} className="motion-safe:animate-pulse" />
             <span>{t('studyRoomTitle')}</span>
           </div>
@@ -252,7 +253,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white text-xs font-bold transition-all shadow-xs cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#B8431F] hover:bg-[#9A3818] active:scale-[0.96] text-white text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
           >
             <Plus size={16} />
             <span>{t('studyCreateRoom')}</span>
@@ -261,9 +262,9 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsZenSoloOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] text-xs font-bold transition-all shadow-2xs cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF0E6] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] text-xs font-bold transition shadow-2xs cursor-pointer min-h-[44px]"
           >
-            <Maximize2 size={15} className="text-[#D95D39]" />
+            <Maximize2 size={15} className="text-[#B8431F]" />
             <span>{t('studySoloZen')}</span>
           </button>
         </div>
@@ -278,7 +279,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('studySearchPlaceholder')}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border-2 border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] shadow-inner transition-colors font-body min-h-[44px]"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#FFFDF9] border-2 border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] shadow-inner transition-colors font-body min-h-[44px]"
           />
         </div>
 
@@ -287,7 +288,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           onClick={loadRooms}
           title={t('studyRefreshRooms')}
           aria-label={t('studyRefreshRooms')}
-          className="p-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] border-2 border-[#D4B08C] text-[#3D2314] transition-all shadow-xs active:scale-[0.96] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+          className="p-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF0E6] border-2 border-[#D4B08C] text-[#3D2314] transition shadow-xs active:scale-[0.96] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
         >
           <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} />
         </button>
@@ -303,7 +304,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="mt-4 px-4 py-2 rounded-xl bg-[#D95D39] text-white text-xs font-bold hover:bg-[#c44e2b] active:scale-[0.96] transition-all shadow-xs cursor-pointer min-h-[44px]"
+            className="mt-4 px-4 py-2 rounded-xl bg-[#B8431F] text-white text-xs font-bold hover:bg-[#9A3818] active:scale-[0.96] transition shadow-xs cursor-pointer min-h-[44px]"
           >
             {t('studyCreateFirstRoom')}
           </button>
@@ -317,13 +318,13 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
             return (
               <div
                 key={room.id}
-                className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4B08C] hover:border-[#D95D39] transition-all shadow-[0_2px_12px_-3px_rgba(133,77,39,0.06)] hover:shadow-md group"
+                className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4B08C] hover:border-[#B8431F] transition shadow-[0_2px_12px_-3px_rgba(133,77,39,0.06)] hover:shadow-md group"
               >
                 <div>
                   {/* 上部バッジ（席数および非公開ロック表示） */}
                   <div className="flex items-center justify-between mb-2">
                     <span className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full bg-[#FAF0E6] border border-[#D4B08C]/60 text-[#3D2314] font-bold font-body">
-                      <Users size={12} className="text-[#D95D39]" />
+                      <Users size={12} className="text-[#B8431F]" />
                       {t('studyDesksOccupied', {
                         current: String(roomMembers.length),
                         max: String(room.max_members || 20),
@@ -340,7 +341,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   </div>
 
                   {/* 部屋タイトル・説明文 */}
-                  <h2 className="text-base font-bold text-[#3D2314] group-hover:text-[#D95D39] transition-colors mb-1 truncate font-heading">
+                  <h2 className="text-base font-bold text-[#3D2314] group-hover:text-[#B8431F] transition-colors mb-1 truncate font-heading">
                     {room.name}
                   </h2>
                   <p className="text-xs text-[#5C3A21] font-medium line-clamp-2 min-h-[34px] leading-relaxed font-body">
@@ -356,7 +357,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                             <div
                               key={m.id || idx}
                               title={m.display_name}
-                              className="relative inline-flex items-center justify-center w-7 h-7 rounded-full border-2 border-[#FFFDF9] bg-[#FAF3EB] text-[#3D2314] text-[10px] font-bold shadow-2xs overflow-hidden flex-shrink-0"
+                              className="relative inline-flex items-center justify-center w-7 h-7 rounded-full border-2 border-[#FFFDF9] bg-[#FAF3EB] text-[#3D2314] text-[11px] font-bold shadow-2xs overflow-hidden flex-shrink-0"
                             >
                               {m.avatar_url ? (
                                 <img
@@ -374,7 +375,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                           {roomMembers.length > 3 && (
                             <div
                               title={`${roomMembers.length - 3} more members`}
-                              className="inline-flex items-center justify-center w-7 h-7 rounded-full border-2 border-[#FFFDF9] bg-[#D95D39] text-white text-[10px] font-bold shadow-2xs flex-shrink-0"
+                              className="inline-flex items-center justify-center w-7 h-7 rounded-full border-2 border-[#FFFDF9] bg-[#B8431F] text-white text-[11px] font-bold shadow-2xs flex-shrink-0"
                             >
                               +{roomMembers.length - 3}
                             </div>
@@ -382,7 +383,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                         </>
                       ) : (
                         <div className="flex items-center gap-1.5 text-xs text-[#854D27]/80 font-body font-medium">
-                          <Coffee size={13} className="text-[#D95D39]" />
+                          <Coffee size={13} className="text-[#B8431F]" />
                           <span>{t('studyEmptyMembers')}</span>
                         </div>
                       )}
@@ -406,7 +407,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                 {/* BGM情報および入室ボタン */}
                 <div className="pt-3 border-t border-[#D4B08C]/40 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1.5 text-xs text-[#5C3A21] font-medium min-w-0 font-body">
-                    <Music size={14} className="text-[#D95D39] flex-shrink-0" />
+                    <Music size={14} className="text-[#B8431F] flex-shrink-0" />
                     <span className="truncate max-w-[100px] sm:max-w-[120px]">
                       {room.current_track_id ? t('studyTrackSelected', { id: room.current_track_id }) : t('studyRoomBgm')}
                     </span>
@@ -422,7 +423,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => handleJoinRoom(room)}
-                    className="px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white text-xs font-bold transition-all shadow-xs cursor-pointer min-h-[44px] flex items-center justify-center font-body focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+                    className="px-4 py-2 rounded-xl bg-[#B8431F] hover:bg-[#9A3818] active:scale-[0.96] text-white text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px] flex items-center justify-center font-body focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
                   >
                     {t('studyJoinRoom')}
                   </button>
@@ -433,14 +434,15 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
         </div>
       )}
 
-      {/* Create Room Modal */}
+      {/* Create Room Modal — 親Modalの scale による containing block を避けるため body へ portal する */}
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {isCreateModalOpen && (
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="create-room-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100001] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -457,7 +459,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
                   aria-label={t('close')}
-                  className="p-1.5 rounded-xl text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                  className="p-1.5 rounded-xl text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                 >
                   <X size={18} />
                 </button>
@@ -474,7 +476,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                     value={newRoomName}
                     onChange={(e) => setNewRoomName(e.target.value)}
                     placeholder={t('studyRoomNamePlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
                   />
                 </div>
 
@@ -487,7 +489,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                     value={newRoomDesc}
                     onChange={(e) => setNewRoomDesc(e.target.value)}
                     placeholder={t('studyRoomDescPlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] resize-none font-body"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] resize-none font-body"
                   />
                 </div>
 
@@ -498,12 +500,12 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => setIsSongPickerOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] hover:border-[#3D2314] active:scale-[0.96] transition-all cursor-pointer font-body min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] hover:border-[#3D2314] active:scale-[0.96] transition cursor-pointer font-body min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
                   >
                     <span className="truncate">
                       {selectedTrackId ? t('studyTrackSelected', { id: selectedTrackId }) : t('studySelectTrack')}
                     </span>
-                    <Music size={14} className="text-[#D95D39] flex-shrink-0 ml-2" />
+                    <Music size={14} className="text-[#B8431F] flex-shrink-0 ml-2" />
                   </button>
                 </div>
 
@@ -513,7 +515,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                     id="isPrivateCheckbox"
                     checked={isPrivate}
                     onChange={(e) => setIsPrivate(e.target.checked)}
-                    className="rounded border-[#D4B08C] text-[#D95D39] focus:ring-0 cursor-pointer w-5 h-5"
+                    className="rounded border-[#D4B08C] text-[#B8431F] focus:ring-0 cursor-pointer w-5 h-5"
                   />
                   <label htmlFor="isPrivateCheckbox" className="text-xs text-[#3D2314] font-medium cursor-pointer font-body">
                     {t('studyPrivateRoomOption')}
@@ -531,7 +533,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
                       placeholder={t('studyEnterPasscode')}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
                     />
                   </div>
                 )}
@@ -540,14 +542,14 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => setIsCreateModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px]"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px]"
                   >
                     {t('cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2 rounded-xl bg-[#D95D39] hover:bg-[#c44e2b] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition-all disabled:opacity-50 cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                    className="px-5 py-2 rounded-xl bg-[#B8431F] hover:bg-[#9A3818] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition disabled:opacity-50 cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                   >
                     {isSubmitting ? t('studyCreatingRoom') : t('createRoom')}
                   </button>
@@ -557,15 +559,17 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           </div>
         )}
       </AnimatePresence>
+      , document.body)}
 
-      {/* Private Room Passcode Dialog */}
+      {/* Private Room Passcode Dialog — 同様に body へ portal */}
+      {typeof document !== 'undefined' && createPortal(
       <AnimatePresence>
         {joiningRoom && (
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="private-room-join-title"
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 z-[100001] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.95, y: 10 }}
@@ -588,7 +592,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   setPasscodeError(false)
                 }}
                 placeholder={t('studyEnterPasscode')}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] focus:outline-none focus:border-[#3D2314] mb-2 font-body min-h-[44px]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] focus:outline-none focus:border-[#3D2314] mb-2 font-body min-h-[44px]"
               />
 
               {passcodeError && (
@@ -599,14 +603,14 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                 <button
                   type="button"
                   onClick={() => setJoiningRoom(null)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px]"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px]"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmPrivateJoin}
-                  className="px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#c44e2b] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition-all cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                  className="px-4 py-2 rounded-xl bg-[#B8431F] hover:bg-[#9A3818] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                 >
                   {t('studyJoinRoom')}
                 </button>
@@ -614,7 +618,8 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
             </motion.div>
           </div>
         )}
-      </AnimatePresence>
+      </AnimatePresence>,
+      document.body)}
 
       {/* Solo Zen Focus Modal */}
       <ZenFocusModal isOpen={isZenSoloOpen} onClose={() => setIsZenSoloOpen(false)} />

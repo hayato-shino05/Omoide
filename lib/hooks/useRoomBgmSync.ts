@@ -4,7 +4,6 @@ import { useEffect, useRef, useCallback } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { getSupabase } from '@/lib/supabase/client'
 import { useStudyRoomStore } from '@/lib/stores/studyRoomStore'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import {
   updateMemberStatus,
   leaveStudyRoom,
@@ -19,6 +18,7 @@ import type {
   StudyRoomMember,
   RoomRepeatMode,
   SongRequest,
+  FocusStatus,
 } from '@/types/study'
 import type { RealtimeChannel } from '@supabase/supabase-js'
 
@@ -57,6 +57,11 @@ export function useRoomBgmSync(roomId: string | null) {
 
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const channelRef = useRef<RealtimeChannel | null>(null)
+  // ハートビートが現在のプレゼンス状態を上書きしないよう保持する
+  const lastPresenceRef = useRef<{ focusStatus: FocusStatus; streakMinutes: number }>({
+    focusStatus: 'focusing',
+    streakMinutes: 0,
+  })
 
   // Audioインスタンスの生成
   useEffect(() => {
@@ -103,32 +108,9 @@ export function useRoomBgmSync(roomId: string | null) {
 
     const cleanId = trackId.includes(':') ? trackId.split(':')[1] : trackId
 
-    // 1. プリセット音源から検索
-    const preset = JAPAN_PRESET_TRACKS.find(
-      (t) =>
-        t.id === cleanId ||
-        t.id === trackId ||
-        t.reference === trackId ||
-        (t.trackId === cleanId && t.provider === 'jamendo')
-    )
-    if (preset) {
-      const track = {
-        id: preset.id || trackId,
-        reference: preset.reference || trackId,
-        name: preset.name,
-        url: preset.audioUrl,
-        duration: preset.duration,
-        artistName: preset.artistName,
-        albumImage: preset.albumImage,
-        lyricsLrc: preset.lyricsLrc,
-      }
-      setCurrentTrack(track)
-      return track
-    }
-
-    // 2. 外部配信サービス（Jamendo, SoundCloud 等）または URL の場合: /api/music/resolve を呼び出し
+    // omoide / soundcloud / 直接URL は /api/music/resolve を呼び出し
     if (
-      trackId.startsWith('jamendo:') ||
+      trackId.startsWith('omoide:') ||
       trackId.startsWith('soundcloud:') ||
       trackId.startsWith('http://') ||
       trackId.startsWith('https://')
@@ -233,7 +215,8 @@ export function useRoomBgmSync(roomId: string | null) {
 
     if (audio.paused) {
       audio.play().catch(() => {
-        // オートプレイ制限のハンドリング
+        // オートプレイ制限: ユーザーのジェスチャー後に再試行できるよう状態だけ残す
+        useStudyRoomStore.getState().setRoomAutoplayBlocked(true)
       })
     }
   }, [])
@@ -442,6 +425,24 @@ export function useRoomBgmSync(roomId: string | null) {
     [broadcastPlayback]
   )
 
+  // 定期リシンク（再生中は15秒ごとに 2秒以上ズレたら補正する）
+  useEffect(() => {
+    if (!roomId) return
+    const resyncInterval = window.setInterval(() => {
+      if (document.hidden) return
+      const audio = audioRef.current
+      if (!audio || audio.paused) return
+      const room = useStudyRoomStore.getState().currentRoom
+      if (room?.current_track_id && room.epoch_started_at && room.playback_state === 'playing') {
+        const track = useStudyRoomStore.getState().currentTrack
+        if (track?.url) {
+          syncPlayback(track.url, room.epoch_started_at, 'playing')
+        }
+      }
+    }, 15000)
+    return () => window.clearInterval(resyncInterval)
+  }, [roomId, syncPlayback])
+
   // 楽曲再生終了時の自動遷移イベントリスナー
   useEffect(() => {
     const audio = audioRef.current
@@ -596,10 +597,17 @@ export function useRoomBgmSync(roomId: string | null) {
       }
     })
 
-    // 定期的なハートビート送信（30秒間隔でDB状態を最新化）
+    // 定期的なハートビート送信（30秒間隔でDB状態を最新化、非表示タブでは送らない）。
+    // focus_status / streak はハードコードせず最後に通知した値を送る（上書き防止）
     const heartbeatInterval = window.setInterval(() => {
+      if (document.hidden) return
       if (roomId && userIdentifier) {
-        updateMemberStatus(roomId, userIdentifier, 'focusing', 0).catch(() => {})
+        updateMemberStatus(
+          roomId,
+          userIdentifier,
+          lastPresenceRef.current.focusStatus,
+          lastPresenceRef.current.streakMinutes,
+        ).catch(() => {})
       }
     }, 30000)
 
@@ -643,6 +651,7 @@ export function useRoomBgmSync(roomId: string | null) {
   // ポモドーロに基づくプレゼンス状態の更新
   const updatePresenceStatus = useCallback(
     async (focusStatus: 'focusing' | 'short_break' | 'long_break' | 'idle', streakMinutes: number) => {
+      lastPresenceRef.current = { focusStatus, streakMinutes }
       const channel = channelRef.current
       if (channel) {
         await channel.track({

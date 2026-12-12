@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useCallback } from 'react'
+import { useMemo, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { usePuzzleGame } from '@/lib/hooks/usePuzzleGame'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -87,7 +87,7 @@ export function PuzzleGame({}: PuzzleGameProps) {
             <button
               type="button"
               onClick={handleStart}
-              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-base cursor-pointer shadow-[4px_4px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-base cursor-pointer shadow-[4px_4px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               {t('gameStart')}
             </button>
@@ -128,7 +128,7 @@ export function PuzzleGame({}: PuzzleGameProps) {
             <button
               type="button"
               onClick={handleStart}
-              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               {t('gameRestart')}
             </button>
@@ -152,7 +152,7 @@ export function PuzzleGame({}: PuzzleGameProps) {
 
           <div
             className="grid grid-cols-3 gap-2.5 p-3.5 bg-[#854D27]/10 border-2 border-[#D4B08C] rounded-xl shadow-[3px_3px_0_#D4B08C]"
-            role="grid"
+            role="group"
             aria-label="スライドパズル盤面"
           >
             {sortedPieces.map((piece) => {
@@ -163,7 +163,6 @@ export function PuzzleGame({}: PuzzleGameProps) {
                 return (
                   <div
                     key={piece.id}
-                    role="gridcell"
                     aria-hidden="true"
                     className="w-full aspect-square min-h-[56px] min-w-[56px] rounded-lg bg-[#D4B08C]/15 border-2 border-dashed border-[#D4B08C]/40"
                   />
@@ -171,7 +170,7 @@ export function PuzzleGame({}: PuzzleGameProps) {
               }
 
               return (
-                <div key={piece.id} role="gridcell" className="w-full flex items-center justify-center">
+                <div key={piece.id} className="w-full flex items-center justify-center">
                   <motion.button
                     type="button"
                     onClick={() => movePiece(piece.id)}

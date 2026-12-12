@@ -66,7 +66,7 @@ function AudioPlayer({ message }: { message: AudioMessage }) {
           type="button"
           onClick={togglePlay}
           aria-label={isPlaying ? (t('pause') || '一時停止') : (t('play') || '再生')}
-          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#854D27] hover:bg-[#D95D39] flex items-center justify-center text-[#FFF9F3] hover:scale-105 transition-all cursor-pointer shadow-[1px_1px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+          className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#854D27] hover:bg-[#B8431F] flex items-center justify-center text-[#FFF9F3] hover:scale-105 transition cursor-pointer shadow-[1px_1px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
         >
           {isPlaying ? (
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -87,7 +87,7 @@ function AudioPlayer({ message }: { message: AudioMessage }) {
 
           <div className="h-2 bg-[#D4B08C]/30 rounded-full overflow-hidden">
             <div
-              className="h-full bg-[#854D27] transition-all duration-100"
+              className="h-full bg-[#854D27] transition-[width] duration-100"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -132,7 +132,7 @@ export default function AudioMessageList({ birthdayPerson }: AudioMessageListPro
   return (
     <div className="bg-[#FFF9F3] rounded-2xl p-6 border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C]">
       <h3 className="text-xl font-bold text-[#854D27] mb-4 flex items-center gap-2">
-        <svg className="w-6 h-6 text-[#D95D39]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-[#B8431F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
         </svg>
         {t('audioWishesCount', { count: messages.length })}
@@ -143,7 +143,7 @@ export default function AudioMessageList({ birthdayPerson }: AudioMessageListPro
           {t('noAudioWishes')}
         </p>
       ) : (
-        <div className="space-y-3 max-h-96 overflow-y-auto pr-2">
+        <div className="space-y-3 max-h-96 overflow-y-auto overscroll-contain pr-2">
           {messages.map((message) => (
             <AudioPlayer key={message.id} message={message} />
           ))}

@@ -1,7 +1,9 @@
 import { NextResponse } from 'next/server'
 import { getSupabase } from '@/lib/supabase/client'
+import { logApiError } from '@/lib/api-logger'
 
-export const dynamic = 'force-dynamic'
+// 楽曲カタログは s-maxage で CDN キャッシュするため force-dynamic は付けない
+export const revalidate = 3600
 
 export async function GET() {
   try {
@@ -13,7 +15,8 @@ export async function GET() {
       .order('id', { ascending: true })
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 })
+      logApiError('music.curated', error)
+      return NextResponse.json({ error: '楽曲を読み込めません' }, { status: 500 })
     }
 
     const tracks = (data || []).map((track) => ({
@@ -40,8 +43,8 @@ export async function GET() {
         },
       }
     )
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Failed to fetch tracks'
-    return NextResponse.json({ error: message }, { status: 500 })
+  } catch (error) {
+    logApiError('music.curated', error)
+    return NextResponse.json({ error: '楽曲を読み込めません' }, { status: 500 })
   }
 }

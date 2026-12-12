@@ -95,7 +95,7 @@ export function BirthdayCake({ candleCount = 5, onAllCandlesBlown }: BirthdayCak
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2 }}
             onClick={handleEnableMic}
-            className="min-h-11 min-w-11 px-6 py-3 bg-[#854D27] hover:bg-[#6D3D1E] active:scale-95 text-[#FFF9F3] border border-[#D4B08C] rounded-full shadow-lg transition-all cursor-pointer font-bold text-sm"
+            className="min-h-11 min-w-11 px-6 py-3 bg-[#854D27] hover:bg-[#6D3D1E] active:scale-95 text-[#FFF9F3] border border-[#D4B08C] rounded-full shadow-lg transition cursor-pointer font-bold text-sm"
           >
             <span
               style={{ color: '#FFF9F3', WebkitTextFillColor: '#FFF9F3' }}
@@ -136,7 +136,7 @@ export function BirthdayCake({ candleCount = 5, onAllCandlesBlown }: BirthdayCak
             transition={{ delay: 0.5, duration: 0.6 }}
             className="text-center"
           >
-            <h3 className="text-3xl font-extrabold text-[#D95D39] tracking-tight">
+            <h3 className="text-3xl font-extrabold text-[#B8431F] tracking-tight">
               {t('congratulations')}
             </h3>
             <p className="mt-2 text-lg text-[#854D27]/90 font-medium">
