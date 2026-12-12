@@ -1,11 +1,7 @@
 import type { LegacySearchTrack } from './types'
 
-const streamUrl = (trackId: string): string =>
-  `https://mp3l.jamendo.com/?trackid=${trackId}&format=mp31&from=app-devsite`
-
-export function getJamendoStreamUrl(trackId: string): string | null {
-  return /^\d{1,12}$/.test(trackId) ? streamUrl(trackId) : null
-}
+// ponytail: mp3l/mp3d.jamendo.com は 2026-12 時点で全 trackid に 404 を返すため廃止。
+// Jamendo の再生は API が返す audio フィールドのみを使う（lib/music/server.ts 参照）。
 
 /**
  * プリセットの静的フォールバック配列

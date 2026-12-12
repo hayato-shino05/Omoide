@@ -2,7 +2,7 @@ import 'server-only'
 
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 import { parseMusicTrackReference } from './reference'
-import { JAPAN_PRESET_TRACKS, getJamendoStreamUrl } from './presets'
+import { JAPAN_PRESET_TRACKS } from './presets'
 import type { MusicAccess, MusicTrackReference, ResolvedTrack, SearchTrack } from './types'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://hvtioiriavbgpavkkuqx.supabase.co'
@@ -262,7 +262,7 @@ function findPresetJamendoTrack(trackId: string) {
 }
 
 function presetToResolved(preset: (typeof JAPAN_PRESET_TRACKS)[number]): ResolvedTrack | null {
-  const streamUrl = preset.audioUrl ?? getJamendoStreamUrl(preset.trackId)
+  const streamUrl = preset.audioUrl
   if (!streamUrl || !streamUrl.startsWith('https://')) return null
   return {
     provider: 'jamendo',
@@ -380,31 +380,18 @@ export async function resolveMusicTrack(value: string): Promise<ResolvedTrack | 
   const preset = findPresetJamendoTrack(reference.trackId)
   if (preset) return presetToResolved(preset)
 
-  const fallbackStream = getJamendoStreamUrl(reference.trackId)
   const payload = await jamendoRequest({ id: reference.trackId, limit: '1' })
   const track = asJamendoTrack(jamendoResults(payload)[0])
   const mapped = track && mapJamendoTrack(track)
 
-  if (mapped) {
-    const streamUrl = (typeof track.audio === 'string' && track.audio.startsWith('https://'))
-      ? track.audio
-      : fallbackStream
-    if (streamUrl) {
-      return { ...mapped, streamUrl }
-    }
-  }
+  // Jamendo の API が返す audio フィールドのみを正規のストリーム源とする
+  // （mp3l/mp3d.jamendo.com の直叩きは 2026-12 時点で 404 のためフォールバックに使わない）
+  const streamUrl = mapped && typeof track.audio === 'string' && track.audio.startsWith('https://')
+    ? track.audio
+    : null
 
-  if (fallbackStream) {
-    return {
-      provider: 'jamendo',
-      trackId: reference.trackId,
-      reference: `jamendo:${reference.trackId}`,
-      access: 'playable',
-      name: `Track ${reference.trackId}`,
-      artistName: 'Jamendo Artist',
-      duration: 0,
-      streamUrl: fallbackStream,
-    }
+  if (mapped && streamUrl) {
+    return { ...mapped, streamUrl }
   }
 
   return null
