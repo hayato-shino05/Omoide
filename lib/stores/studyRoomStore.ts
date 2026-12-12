@@ -17,6 +17,9 @@ export interface StudyRoomStore {
   displayName: string
   roomSessionStartedAt: number | null
   isAmbientMixerOpen: boolean
+  // ルームBGMがオートプレイ制限で止まったか（UIで「再生する」を出すため）
+  roomAutoplayBlocked: boolean
+  setRoomAutoplayBlocked: (blocked: boolean) => void
   personalGoal: string
   isGoalCompleted: boolean
   songRequests: SongRequest[]
@@ -96,6 +99,8 @@ export const useStudyRoomStore = create<StudyRoomStore>()(
       displayName: 'Guest',
       roomSessionStartedAt: null,
       isAmbientMixerOpen: false,
+      roomAutoplayBlocked: false,
+      setRoomAutoplayBlocked: (blocked) => set({ roomAutoplayBlocked: blocked }),
       personalGoal: '',
       isGoalCompleted: false,
       songRequests: [],

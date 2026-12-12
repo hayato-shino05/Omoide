@@ -12,6 +12,16 @@ interface QuizQuestion {
   correctAnswer: number
 }
 
+// Fisher-Yates シャッフル（sort(() => Math.random()-0.5) は偏りが出るため不使用）
+function shuffle<T>(array: T[]): T[] {
+  const result = [...array]
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[result[i], result[j]] = [result[j], result[i]]
+  }
+  return result
+}
+
 interface UseQuizReturn {
   questions: QuizQuestion[]
   currentQuestion: number
@@ -29,19 +39,16 @@ function generateQuestions(birthdays: Birthday[], language: Language = 'ja'): Qu
   if (birthdays.length < 4) return []
 
   const questions: QuizQuestion[] = []
-  const shuffled = [...birthdays].sort(() => Math.random() - 0.5)
+  const shuffled = shuffle(birthdays)
   const months = translate(language, 'months', 'ja').split(',')
 
   // 質問タイプ1: Xの誕生日はいつ？
   for (let i = 0; i < Math.min(3, shuffled.length); i++) {
     const person = shuffled[i]
     const correctMonth = months[person.month - 1]
-    const wrongMonths = months
-      .filter((_, idx) => idx !== person.month - 1)
-      .sort(() => Math.random() - 0.5)
-      .slice(0, 3)
+    const wrongMonths = shuffle(months.filter((_, idx) => idx !== person.month - 1)).slice(0, 3)
 
-    const options = [correctMonth, ...wrongMonths].sort(() => Math.random() - 0.5)
+    const options = shuffle([correctMonth, ...wrongMonths])
     const correctAnswer = options.indexOf(correctMonth)
 
     const question = translate(language, 'quizBirthdayMonthQuestion', 'ja', { name: person.name })
@@ -57,13 +64,11 @@ function generateQuestions(birthdays: Birthday[], language: Language = 'ja'): Qu
   // 質問タイプ2: X月に誕生日があるのは誰？
   for (let i = 0; i < Math.min(2, shuffled.length); i++) {
     const person = shuffled[i]
-    const wrongPeople = shuffled
-      .filter((p) => p.id !== person.id)
-      .sort(() => Math.random() - 0.5)
+    const wrongPeople = shuffle(shuffled.filter((p) => p.id !== person.id))
       .slice(0, 3)
       .map((p) => p.name)
 
-    const options = [person.name, ...wrongPeople].sort(() => Math.random() - 0.5)
+    const options = shuffle([person.name, ...wrongPeople])
     const correctAnswer = options.indexOf(person.name)
 
     const question = translate(language, 'quizWhoHasBirthday', 'ja', { month: months[person.month - 1] })
@@ -76,7 +81,7 @@ function generateQuestions(birthdays: Birthday[], language: Language = 'ja'): Qu
     })
   }
 
-  return questions.sort(() => Math.random() - 0.5).slice(0, 5)
+  return shuffle(questions).slice(0, 5)
 }
 
 export function useQuiz(initialLanguage: Language = 'ja'): UseQuizReturn {

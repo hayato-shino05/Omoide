@@ -39,7 +39,7 @@ function parseInput(formData: FormData): CommunitySubmissionInput | null {
     : parseMusicTrackReference(musicTrackValue)
   if (birthdayPerson === undefined || description === undefined || (musicReference === null && musicTrackValue !== null && musicTrackValue !== '')) return null
   const musicTrackId = musicReference ? toMusicTrackReference(musicReference) : null
-  if (musicTrackId && kind !== 'message') return null
+  // kind='post' でも楽曲添付を許可する（bulletin_posts.music_track_id）
   const fileValue = formData.get('media')
   if (fileValue !== null && (typeof fileValue !== 'object' || typeof (fileValue as Blob).size !== 'number' || typeof (fileValue as File).name !== 'string')) return null
 
