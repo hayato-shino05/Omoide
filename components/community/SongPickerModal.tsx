@@ -6,7 +6,6 @@ import { useMusicPlayer } from '@/lib/hooks/useMusicPlayer'
 import Image from 'next/image'
 import { Icon } from '@/components/ui/Icon'
 import Modal from '@/components/ui/Modal'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import type { LegacySearchTrack, SearchTrack } from '@/lib/music/types'
 import type { TranslationKey } from '@/lib/i18n/types'
 
@@ -37,7 +36,7 @@ const isSafeHttpsUrl = (value: string | undefined): value is string => {
 
 const providerLabel = (provider: Track['provider'], t: (key: TranslationKey) => string): string => {
   if (provider === 'omoide') return '想い出・BGM'
-  return t(provider === 'jamendo' ? 'provider_jamendo' : 'provider_soundcloud')
+  return t('provider_soundcloud')
 }
 
 const licenseLabel = (track: Track, t: (key: TranslationKey) => string): string => {
@@ -132,7 +131,7 @@ export default function SongPickerModal({
   const normalizedQuery = query.trim().toLowerCase()
   const localMatches = useMemo(() => {
     if (!normalizedQuery) return null
-    const pool = curatedTracks ?? JAPAN_PRESET_TRACKS
+    const pool = curatedTracks ?? []
     return pool.filter((track) => {
       const nameMatch = track.name.toLowerCase().includes(normalizedQuery)
       const artistMatch = track.artistName?.toLowerCase().includes(normalizedQuery)
@@ -141,7 +140,7 @@ export default function SongPickerModal({
     })
   }, [normalizedQuery, curatedTracks])
 
-  const tracks: Track[] = results ?? localMatches ?? curatedTracks ?? JAPAN_PRESET_TRACKS
+  const tracks: Track[] = results ?? localMatches ?? curatedTracks ?? []
   const sectionLabel = results !== null || normalizedQuery.length > 0 ? t('searchResultsTitle') : t('presetSongsHint')
   const selectedTrack = tracks.find((track) => track.reference === selected)
   const optionId = (reference: string) => `${listboxId}-option-${reference.replace(/[^a-zA-Z0-9_-]/g, '_')}`
@@ -156,7 +155,7 @@ export default function SongPickerModal({
     stopPreview()
 
     const normalizedTerm = trimmed.toLowerCase()
-    const pool = curatedTracks ?? JAPAN_PRESET_TRACKS
+    const pool = curatedTracks ?? []
     const currentLocalMatches = pool.filter((track) => {
       const nameMatch = track.name.toLowerCase().includes(normalizedTerm)
       const artistMatch = track.artistName?.toLowerCase().includes(normalizedTerm)
@@ -476,11 +475,7 @@ export default function SongPickerModal({
                       </span>
                       {/* メタデータバッジ群 */}
                       <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap mt-1 text-[11px] text-[var(--music-text-muted)]">
-                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-semibold border ${
-                          track.provider === 'jamendo'
-                            ? 'border-amber-600/30 text-amber-800  bg-amber-500/10'
-                            : 'border-orange-500/30 text-orange-800  bg-orange-500/10'
-                        }`}>
+                        <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-semibold border border-orange-500/30 text-orange-800 bg-orange-500/10">
                           {providerLabel(track.provider, t)}
                         </span>
                         <span className="font-mono tabular-nums text-[11px] tracking-tight text-[var(--music-text-muted)] bg-[var(--music-surface)]/60 px-1.5 py-0.5 rounded-md border border-[var(--music-border)]/40">

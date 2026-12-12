@@ -4,7 +4,6 @@ import { useEffect, useRef, useCallback } from 'react'
 import { useShallow } from 'zustand/react/shallow'
 import { getSupabase } from '@/lib/supabase/client'
 import { useStudyRoomStore } from '@/lib/stores/studyRoomStore'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import {
   updateMemberStatus,
   leaveStudyRoom,
@@ -109,32 +108,9 @@ export function useRoomBgmSync(roomId: string | null) {
 
     const cleanId = trackId.includes(':') ? trackId.split(':')[1] : trackId
 
-    // 1. プリセット音源から検索
-    const preset = JAPAN_PRESET_TRACKS.find(
-      (t) =>
-        t.id === cleanId ||
-        t.id === trackId ||
-        t.reference === trackId ||
-        (t.trackId === cleanId && t.provider === 'jamendo')
-    )
-    if (preset) {
-      const track = {
-        id: preset.id || trackId,
-        reference: preset.reference || trackId,
-        name: preset.name,
-        url: preset.audioUrl,
-        duration: preset.duration,
-        artistName: preset.artistName,
-        albumImage: preset.albumImage,
-        lyricsLrc: preset.lyricsLrc,
-      }
-      setCurrentTrack(track)
-      return track
-    }
-
-    // 2. 外部配信サービス（Jamendo, SoundCloud 等）または URL の場合: /api/music/resolve を呼び出し
+    // omoide / soundcloud / 直接URL は /api/music/resolve を呼び出し
     if (
-      trackId.startsWith('jamendo:') ||
+      trackId.startsWith('omoide:') ||
       trackId.startsWith('soundcloud:') ||
       trackId.startsWith('http://') ||
       trackId.startsWith('https://')

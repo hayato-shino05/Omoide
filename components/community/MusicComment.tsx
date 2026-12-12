@@ -96,11 +96,9 @@ export function MusicComment({ trackReference }: MusicCommentProps) {
   const accessMessage = resolvedTrack?.access === 'blocked' || resolvedTrack?.access === 'unavailable' ? t('soundLoadError') : null
   const isPlaying = state.kind === 'ready' && state.isPlaying
   const provider = resolvedTrack?.provider ?? trackReference.split(':', 1)[0]
-  const providerLabel = provider === 'jamendo'
-    ? t('provider_jamendo')
-    : provider === 'soundcloud'
-      ? t('provider_soundcloud')
-      : t('music')
+  const providerLabel = provider === 'soundcloud'
+    ? t('provider_soundcloud')
+    : t('music')
   const buttonLabel = isBusy ? t('loading') : isPlaying ? t('pause') : t('play')
 
   return (

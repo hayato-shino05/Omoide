@@ -11,7 +11,6 @@ import { useAmbientSoundStore } from '@/lib/stores/ambientSoundStore'
 import { Icon } from '@/components/ui/Icon'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useToast } from '@/components/ui/Toast'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import { DeskPresenceList } from './DeskPresenceList'
 import { SilentCheerOverlay } from './SilentCheerOverlay'
 import { leaveStudyRoom, updateMemberStatus } from '@/lib/study/client'
@@ -250,19 +249,10 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
       setIsSongPickerOpen(false)
     } else {
       // メンバーによる楽曲リクエスト送信
-      const cleanId = reference.includes(':') ? reference.split(':')[1] : reference
-      const preset = JAPAN_PRESET_TRACKS.find(
-        (t) =>
-          t.id === cleanId ||
-          t.id === reference ||
-          t.reference === reference ||
-          (t.trackId === cleanId && t.provider === 'jamendo')
-      )
       const trackPayload = {
         id: reference,
-        name: preset?.name || 'Requested Track',
-        artistName: preset?.artistName || 'Unknown Artist',
-        albumImage: preset?.albumImage,
+        name: 'Requested Track',
+        artistName: 'Unknown Artist',
       }
       if (requestSongAction) {
         const success = await requestSongAction(trackPayload)

@@ -4,8 +4,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { Icon } from '@/components/ui/Icon'
 import { parseMusicTrackReference } from '@/lib/music/reference'
-import type { LegacySearchTrack, SearchTrack } from '@/lib/music/types'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
+import type { SearchTrack } from '@/lib/music/types'
 
 interface SelectedMusicTrackRowProps {
   value?: string
@@ -23,9 +22,6 @@ const formatDuration = (seconds: number): string => {
   return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`
 }
 
-const findTrack = (reference: string): LegacySearchTrack | SearchTrack | undefined =>
-  JAPAN_PRESET_TRACKS.find((track) => track.reference === reference)
-
 const isSafeHttpsUrl = (value: unknown): value is string => {
   if (typeof value !== 'string') return false
   try {
@@ -38,16 +34,15 @@ const isSafeHttpsUrl = (value: unknown): value is string => {
 const isSearchTrack = (value: unknown): value is SearchTrack => {
   if (!value || typeof value !== 'object') return false
   const track = value as Record<string, unknown>
-  return typeof track.reference === 'string' && (track.provider === 'jamendo' || track.provider === 'soundcloud' || track.provider === 'omoide') && typeof track.trackId === 'string' && typeof track.name === 'string' && typeof track.artistName === 'string' && typeof track.duration === 'number' && (track.access === undefined || ['playable', 'preview', 'blocked', 'unavailable'].includes(String(track.access)))
+  return typeof track.reference === 'string' && (track.provider === 'soundcloud' || track.provider === 'omoide') && typeof track.trackId === 'string' && typeof track.name === 'string' && typeof track.artistName === 'string' && typeof track.duration === 'number' && (track.access === undefined || ['playable', 'preview', 'blocked', 'unavailable'].includes(String(track.access)))
 }
 
 export function SelectedMusicTrackRow({ value, onChange, onOpenPicker }: SelectedMusicTrackRowProps) {
   const { t } = useLanguage()
-  const preset = value ? findTrack(value) : undefined
   const [resolvedById, setResolvedById] = useState<Record<string, ResolveState>>({})
   const [artworkFailedFor, setArtworkFailedFor] = useState<string | null>(null)
   const resolved = value ? resolvedById[value] : undefined
-  const canResolve = !!value && !preset && !!parseMusicTrackReference(value)
+  const canResolve = !!value && !!parseMusicTrackReference(value)
   const isLoading = canResolve && (!resolved || resolved.status === 'loading')
 
   const resolve = useCallback((reference: string) => {
@@ -63,13 +58,13 @@ export function SelectedMusicTrackRow({ value, onChange, onOpenPicker }: Selecte
   }, [])
 
   useEffect(() => {
-    if (!value || preset || !parseMusicTrackReference(value) || resolvedById[value]) return
+    if (!value || !parseMusicTrackReference(value) || resolvedById[value]) return
     const reference = value
     const task = window.setTimeout(() => resolve(reference), 0)
     return () => window.clearTimeout(task)
-  }, [preset, resolve, resolvedById, value])
+  }, [resolve, resolvedById, value])
 
-  const track = preset ?? (resolved?.status === 'ready' ? resolved.track : undefined)
+  const track = resolved?.status === 'ready' ? resolved.track : undefined
   const retry = () => value && resolve(value)
   const accessMessage = track?.access === 'blocked' || track?.access === 'unavailable' ? t('soundLoadError') : null
 
@@ -105,7 +100,7 @@ export function SelectedMusicTrackRow({ value, onChange, onOpenPicker }: Selecte
           <span className="mt-0.5 block truncate text-sm text-[var(--music-text-muted)]">{track.artistName || t('music')}</span>
           <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[var(--music-text-muted)]">
             <span className="rounded-full border border-[var(--music-border)] px-2 py-0.5">
-              {track.provider === 'omoide' ? 'Omoide' : track.provider === 'jamendo' ? t('provider_jamendo') : t('provider_soundcloud')}
+              {track.provider === 'omoide' ? 'Omoide' : t('provider_soundcloud')}
             </span>
             <span className="tabular-nums">{formatDuration(track.duration)}</span>
           </div>

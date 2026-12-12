@@ -1,7 +1,6 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import { useMusicStore } from '@/lib/stores/musicStore'
 import { useOptionalLanguage } from '@/lib/i18n/LanguageContext'
 import { translate, DEFAULT_LOCALE } from '@/lib/i18n/resolveLocale'
@@ -17,17 +16,6 @@ export interface Track {
   artistName?: string
   lyricsLrc?: string
 }
-
-const DEFAULT_TRACKS: Track[] = JAPAN_PRESET_TRACKS.map((track) => ({
-  id: track.id,
-  name: track.name,
-  url: track.audioUrl,
-  duration: track.duration,
-  category: track.artistName || 'Birthday',
-  reference: track.reference,
-  albumImage: track.albumImage,
-  artistName: track.artistName,
-}))
 
 export type RepeatMode = 'off' | 'all' | 'one'
 
@@ -69,7 +57,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
   const language = useOptionalLanguage()
   const playbackErrorMessage = translate(language?.language ?? DEFAULT_LOCALE, 'soundPlaybackError', DEFAULT_LOCALE)
   const loadErrorMessage = translate(language?.language ?? DEFAULT_LOCALE, 'soundLoadError', DEFAULT_LOCALE)
-  const [tracks, setTracks] = useState<Track[]>(customTracks || DEFAULT_TRACKS)
+  const [tracks, setTracks] = useState<Track[]>(customTracks || [])
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
   const [volume, setVolumeState] = useState(0.5)
@@ -118,38 +106,23 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
         setRepeatMode(stored.repeatMode)
       }
       if (stored.savedTrack) {
-        // 過去のバグで先行自動保存された Jamendo プリセット曲はフォールバックとみなし、ユーザー明示選択と扱わない
-        const isPresetFallback =
-          Boolean(JAPAN_PRESET_TRACKS[0] && (
-            (stored.savedTrack.reference && stored.savedTrack.reference === JAPAN_PRESET_TRACKS[0].reference) ||
-            (stored.savedTrack.id && stored.savedTrack.id === JAPAN_PRESET_TRACKS[0].id)
-          ))
-        if (!isPresetFallback) {
-          userSelectedTrackRef.current = true
-          const foundIdx = tracksRef.current.findIndex(
-            (t) => (stored.savedTrack!.id && t.id === stored.savedTrack!.id) || (stored.savedTrack!.reference && t.reference === stored.savedTrack!.reference)
-          )
-          if (foundIdx >= 0) {
-            setCurrentTrackIndex(foundIdx)
-          } else {
-            setTracks([stored.savedTrack, ...tracksRef.current])
-            setCurrentTrackIndex(0)
-          }
+        userSelectedTrackRef.current = true
+        const foundIdx = tracksRef.current.findIndex(
+          (t) => (stored.savedTrack!.id && t.id === stored.savedTrack!.id) || (stored.savedTrack!.reference && t.reference === stored.savedTrack!.reference)
+        )
+        if (foundIdx >= 0) {
+          setCurrentTrackIndex(foundIdx)
+        } else {
+          setTracks([stored.savedTrack, ...tracksRef.current])
+          setCurrentTrackIndex(0)
         }
       } else if (stored.lastTrackId || stored.lastTrackReference) {
-        const isPresetFallback =
-          Boolean(JAPAN_PRESET_TRACKS[0] && (
-            (stored.lastTrackReference && stored.lastTrackReference === JAPAN_PRESET_TRACKS[0].reference) ||
-            (stored.lastTrackId && stored.lastTrackId === JAPAN_PRESET_TRACKS[0].id)
-          ))
-        if (!isPresetFallback) {
-          userSelectedTrackRef.current = true
-          const foundIdx = tracksRef.current.findIndex(
-            (t) => (stored.lastTrackId && t.id === stored.lastTrackId) || (stored.lastTrackReference && t.reference === stored.lastTrackReference)
-          )
-          if (foundIdx >= 0) {
-            setCurrentTrackIndex(foundIdx)
-          }
+        userSelectedTrackRef.current = true
+        const foundIdx = tracksRef.current.findIndex(
+          (t) => (stored.lastTrackId && t.id === stored.lastTrackId) || (stored.lastTrackReference && t.reference === stored.lastTrackReference)
+        )
+        if (foundIdx >= 0) {
+          setCurrentTrackIndex(foundIdx)
         }
       }
       if (typeof stored.savedTime === 'number' && stored.savedTime > 0) {

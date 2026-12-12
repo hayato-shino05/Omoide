@@ -2,21 +2,20 @@ import { describe, it, expect } from 'vitest'
 
 describe('Database SQL Constraint Regex Validation', () => {
   // Regex used in messages, post_replies, create_community_submission, create_birthday_reply
-  const MUSIC_TRACK_ID_REGEX = /^(?:jamendo:|omoide:)?[0-9]{1,12}$|^soundcloud:[0-9]{1,20}$/
+  const MUSIC_TRACK_ID_REGEX = /^(?:omoide:)?[0-9]{1,12}$|^soundcloud:[0-9]{1,20}$/
 
   describe('MUSIC_TRACK_ID_REGEX', () => {
-    it('should match bare numeric Jamendo track IDs (up to 12 digits)', () => {
+    it('should match bare numeric omoide track IDs (up to 12 digits)', () => {
       expect(MUSIC_TRACK_ID_REGEX.test('1')).toBe(true)
       expect(MUSIC_TRACK_ID_REGEX.test('123456')).toBe(true)
       expect(MUSIC_TRACK_ID_REGEX.test('123456789012')).toBe(true)
-      // > 12 digits should fail for Jamendo
+      // > 12 digits should fail
       expect(MUSIC_TRACK_ID_REGEX.test('1234567890123')).toBe(false)
     })
 
-    it('should match jamendo: prefix track IDs', () => {
-      expect(MUSIC_TRACK_ID_REGEX.test('jamendo:1')).toBe(true)
-      expect(MUSIC_TRACK_ID_REGEX.test('jamendo:123456')).toBe(true)
-      expect(MUSIC_TRACK_ID_REGEX.test('jamendo:123456789012')).toBe(true)
+    it('should reject removed jamendo: prefix', () => {
+      expect(MUSIC_TRACK_ID_REGEX.test('jamendo:1')).toBe(false)
+      expect(MUSIC_TRACK_ID_REGEX.test('jamendo:123456')).toBe(false)
     })
 
     it('should match omoide: prefix track IDs for Supabase curated tracks', () => {
@@ -36,8 +35,7 @@ describe('Database SQL Constraint Regex Validation', () => {
       expect(MUSIC_TRACK_ID_REGEX.test('')).toBe(false)
       expect(MUSIC_TRACK_ID_REGEX.test('spotify:123')).toBe(false)
       expect(MUSIC_TRACK_ID_REGEX.test('omoide:abc')).toBe(false)
-      expect(MUSIC_TRACK_ID_REGEX.test('jamendo:xyz')).toBe(false)
-      expect(MUSIC_TRACK_ID_REGEX.test('soundcloud:test')).toBe(false)
+            expect(MUSIC_TRACK_ID_REGEX.test('soundcloud:test')).toBe(false)
       expect(MUSIC_TRACK_ID_REGEX.test('omoide:')).toBe(false)
       expect(MUSIC_TRACK_ID_REGEX.test('omoide:1; DROP TABLE messages;')).toBe(false)
     })

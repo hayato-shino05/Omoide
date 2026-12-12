@@ -66,10 +66,10 @@ export function MobileBottomDock() {
   const progressMax = duration > 0 ? duration : currentTrack?.duration ?? 0
   const progressPercent = progressMax > 0 ? Math.min(100, (currentTime / progressMax) * 100) : 0
   const volumePercent = Math.min(100, Math.max(0, volume * 100))
-  const currentReference = currentTrack?.reference ?? (currentTrack ? `jamendo:${currentTrack.id}` : '')
+  const currentReference = currentTrack?.reference ?? (currentTrack ? `omoide:${currentTrack.id}` : '')
 
   const handleConfirmTrack = (reference: string) => {
-    const existingTrack = tracks.find((track) => track.reference === reference || `jamendo:${track.id}` === reference)
+    const existingTrack = tracks.find((track) => track.reference === reference || `omoide:${track.id}` === reference)
     if (existingTrack) {
       selectTrack(existingTrack.id)
       setIsPickerOpen(false)

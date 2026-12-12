@@ -80,7 +80,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
   }, [playbackError, t, toast])
 
   const handleConfirmTrack = useCallback((reference: string) => {
-    const existingTrack = tracks.find((track) => track.reference === reference || `jamendo:${track.id}` === reference)
+    const existingTrack = tracks.find((track) => track.reference === reference || `omoide:${track.id}` === reference)
     if (existingTrack) {
       selectTrack(existingTrack.id)
       setIsPickerOpen(false)
@@ -104,7 +104,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
     setIsMuted(true)
   }, [isMuted, volume, lastAudibleVolume, setVolume])
 
-  const currentReference = currentTrack?.reference ?? (currentTrack ? `jamendo:${currentTrack.id}` : '')
+  const currentReference = currentTrack?.reference ?? (currentTrack ? `omoide:${currentTrack.id}` : '')
   const progressMax = duration > 0 ? duration : currentTrack?.duration ?? 0
   const artworkUrl = currentTrack && 'albumImage' in currentTrack && typeof currentTrack.albumImage === 'string'
     ? currentTrack.albumImage

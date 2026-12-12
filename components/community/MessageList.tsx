@@ -122,8 +122,7 @@ function monogramFor(name: string): string {
 }
 
 function providerLabel(provider: string, t: (key: TranslationKey) => string): string {
-  if (provider === 'jamendo') return t('provider_jamendo')
-  if (provider === 'soundcloud') return t('provider_soundcloud')
+    if (provider === 'soundcloud') return t('provider_soundcloud')
   return provider
 }
 
