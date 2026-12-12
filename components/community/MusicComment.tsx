@@ -127,11 +127,11 @@ export function MusicComment({ trackReference }: MusicCommentProps) {
           <div className="min-w-0 flex-1">
             <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2 text-xs font-semibold leading-6 text-[var(--music-accent)]">
               <Icon name="Music" size={14} aria-hidden="true" />
-              <span className="truncate rounded-full border border-[var(--music-border)] bg-[var(--music-surface-elevated)] px-2.5 py-0.5 text-[0.72rem] font-semibold text-[var(--music-text-muted)]">
+              <span className="truncate rounded-full border border-[var(--music-border)] bg-[var(--music-surface-elevated)] px-2.5 py-0.5 text-xs font-semibold text-[var(--music-text-muted)]">
                 {providerLabel}
               </span>
               {resolvedTrack && (
-                <span className="truncate text-[0.72rem] font-normal text-[var(--music-text-muted)]" aria-live="polite">
+                <span className="truncate text-xs font-normal text-[var(--music-text-muted)]" aria-live="polite">
                   {isPlaying ? t('play') : t('soundReady')}
                 </span>
               )}

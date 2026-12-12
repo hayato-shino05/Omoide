@@ -184,7 +184,7 @@ export default function PostPickerModal({
       title={
         <span className="inline-flex items-center gap-2.5">
           <span
-            className="w-8 h-8 rounded-lg bg-orange-500/15 text-[#D95D39] flex items-center justify-center border border-orange-600/20"
+            className="w-8 h-8 rounded-lg bg-orange-500/15 text-[#B8431F] flex items-center justify-center border border-orange-600/20"
             aria-hidden="true"
           >
             <Icon name="ClipboardList" size={18} useSvg />
@@ -231,14 +231,14 @@ export default function PostPickerModal({
                   setActiveIndex(-1)
                 }}
                 placeholder={t('postSearchPlaceholder')}
-                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[#D4B08C] bg-[#FFF9F3] text-[#2C1810] placeholder:text-[#854D27]/50 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39] text-sm transition duration-150 shadow-2xs hover:border-[#D95D39]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
+                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[#D4B08C] bg-[#FFF9F3] text-[#2C1810] placeholder:text-[#854D27]/50 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#B8431F] text-sm transition duration-150 shadow-2xs hover:border-[#B8431F]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
                 aria-controls={listboxId}
               />
               {query.length > 0 && (
                 <button
                   type="button"
                   onClick={handleClearQuery}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#854D27]/60 hover:text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#854D27]/60 hover:text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#B8431F]"
                   aria-label={t('clear')}
                 >
                   <Icon name="X" size={16} useSvg />
@@ -264,12 +264,12 @@ export default function PostPickerModal({
               }}
               className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
                 categoryFilter === 'all'
-                  ? 'bg-[#FFF9F3] text-[#D95D39] shadow-2xs border border-[#D4B08C]'
+                  ? 'bg-[#FFF9F3] text-[#B8431F] shadow-2xs border border-[#D4B08C]'
                   : 'text-[#854D27]/80 hover:text-[#854D27] hover:bg-white/40'
               }`}
             >
               <span>{t('allCategories')}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-orange-100/70 text-[#854D27]">
+              <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-orange-100/70 text-[#854D27]">
                 {counts.all}
               </span>
             </button>
@@ -291,7 +291,7 @@ export default function PostPickerModal({
             >
               <Icon name="Cake" size={13} className="text-pink-600" />
               <span>{t('birthdayCategory')}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-pink-100 text-pink-700">
+              <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-pink-100 text-pink-700">
                 {counts.thread}
               </span>
             </button>
@@ -313,7 +313,7 @@ export default function PostPickerModal({
             >
               <Icon name="ClipboardList" size={13} className="text-blue-600" />
               <span>{t('bulletinCategory')}</span>
-              <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-blue-100 text-blue-700">
+              <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-blue-100 text-blue-700">
                 {counts.post}
               </span>
             </button>
@@ -326,7 +326,7 @@ export default function PostPickerModal({
           id={listboxId}
           role="list"
           aria-label={t('selectPostTitle')}
-          className="flex-1 min-h-[240px] sm:min-h-[360px] max-h-[48vh] sm:max-h-[54vh] overflow-y-auto rounded-2xl border border-[#D4B08C]/60 bg-[#FFFDFB] p-2 sm:p-2.5 space-y-2 shadow-inner"
+          className="flex-1 min-h-[240px] sm:min-h-[360px] max-h-[48vh] sm:max-h-[54vh] overflow-y-auto overscroll-contain rounded-2xl border border-[#D4B08C]/60 bg-[#FFFDFB] p-2 sm:p-2.5 space-y-2 shadow-inner"
         >
           {/* ローディング表示 */}
           {isLoading && (
@@ -385,7 +385,7 @@ export default function PostPickerModal({
                   <button
                     id={optionId(item.id)}
                     type="button"
-                    className="flex items-start gap-3 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D95D39] rounded-lg p-0.5"
+                    className="flex items-start gap-3 min-w-0 flex-1 text-left cursor-pointer focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-[#B8431F] rounded-lg p-0.5"
                     onClick={() => setSelectedId(String(item.id))}
                     onKeyDown={(e) => handleOptionKeyDown(e, index)}
                     aria-label={`${isThread ? t('postTypeThread') : t('postTypeBulletin')}: ${displayName}`}
@@ -425,7 +425,7 @@ export default function PostPickerModal({
                       <div className="flex items-center gap-2 flex-wrap">
                         {/* 種別バッジ */}
                         <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-bold border ${
                             isThread
                               ? 'bg-pink-50 border-pink-200 text-pink-700'
                               : 'bg-blue-50 border-blue-200 text-blue-700'
@@ -444,7 +444,7 @@ export default function PostPickerModal({
 
                         {/* 選択済みバッジ */}
                         {isSelected && (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#D95D39] text-white shadow-2xs ml-auto">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#B8431F] text-white shadow-2xs ml-auto">
                             <Icon name="CircleCheck" size={12} useSvg aria-hidden="true" />
                             <span>{t('postSelected')}</span>
                           </span>
@@ -453,7 +453,7 @@ export default function PostPickerModal({
 
                       {/* 対象者／投稿者名 */}
                       <div className="mt-1 flex items-baseline gap-1.5 truncate">
-                        <strong className="text-sm font-bold text-[#2C1810] truncate group-hover/item:text-[#D95D39] transition-colors">
+                        <strong className="text-sm font-bold text-[#2C1810] truncate group-hover/item:text-[#B8431F] transition-colors">
                           {displayName}
                         </strong>
                         {item.sender && item.sender !== displayName && (
@@ -476,8 +476,8 @@ export default function PostPickerModal({
                     onClick={() => setSelectedId(String(item.id))}
                     className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center cursor-pointer transition duration-150 shrink-0 self-center ${
                       isSelected
-                        ? 'bg-[#D95D39] text-white shadow-xs'
-                        : 'border border-[#D4B08C]/60 bg-white text-[#854D27]/40 hover:text-[#D95D39] hover:border-[#D95D39] hover:bg-orange-50'
+                        ? 'bg-[#B8431F] text-white shadow-xs'
+                        : 'border border-[#D4B08C]/60 bg-white text-[#854D27]/40 hover:text-[#B8431F] hover:border-[#B8431F] hover:bg-orange-50'
                     }`}
                     aria-label={isSelected ? t('postSelected') : t('selectPostTitle')}
                   >
@@ -494,7 +494,7 @@ export default function PostPickerModal({
           {/* 検索0件時のEmpty State */}
           {!isLoading && filteredPosts.length === 0 && (
             <div className="p-8 text-center flex flex-col items-center justify-center gap-3 text-[#854D27]/70 min-h-[220px]">
-              <div className="w-14 h-14 rounded-2xl bg-orange-100/60 border border-[#D4B08C]/40 flex items-center justify-center text-[#D95D39] shadow-2xs">
+              <div className="w-14 h-14 rounded-2xl bg-orange-100/60 border border-[#D4B08C]/40 flex items-center justify-center text-[#B8431F] shadow-2xs">
                 <Icon name="Search" size={24} useSvg aria-hidden="true" />
               </div>
               <div className="space-y-1 max-w-sm">
@@ -507,7 +507,7 @@ export default function PostPickerModal({
                 <button
                   type="button"
                   onClick={handleClearQuery}
-                  className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#D4B08C] bg-white text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+                  className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#D4B08C] bg-white text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B8431F]"
                 >
                   {t('clear')}
                 </button>
@@ -522,8 +522,8 @@ export default function PostPickerModal({
             {selectedPost ? (
               <span className="inline-flex items-center gap-1.5 truncate">
                 <span className="w-2 h-2 rounded-full bg-[#D95D39] flex-shrink-0" aria-hidden="true" />
-                <span className="text-[#854D27]/70">{t('replyTargetPost', { name: '' }).replace(/さんへ返信|To /g, '')}:</span>
-                <strong className="text-[#D95D39] font-bold truncate">
+                <span className="text-[#854D27]/70">{t('replyTargetLabel')}:</span>
+                <strong className="text-[#B8431F] font-bold truncate">
                   {selectedPost.birthdayPerson || selectedPost.sender}
                 </strong>
               </span>
@@ -536,7 +536,7 @@ export default function PostPickerModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4B08C] bg-transparent text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4B08C] bg-transparent text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#B8431F]"
             >
               {t('cancel')}
             </button>
@@ -544,7 +544,7 @@ export default function PostPickerModal({
               type="button"
               onClick={handleConfirm}
               disabled={!selectedPost}
-              className="min-h-[44px] px-6 py-2 rounded-xl bg-[#D95D39] text-white text-xs font-bold shadow-xs hover:shadow-sm hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+              className="min-h-[44px] px-6 py-2 rounded-xl bg-[#B8431F] text-white text-xs font-bold shadow-xs hover:shadow-sm hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#B8431F]"
             >
               {t('confirm')}
             </button>

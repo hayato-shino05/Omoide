@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Icon } from '@/components/ui/Icon'
 import { Post } from '@/lib/hooks/usePosts'
+import { MusicComment } from './MusicComment'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 
 interface BulletinPostProps {
@@ -128,7 +129,7 @@ export default function BulletinPost({ post, onLike, onReply }: BulletinPostProp
           <p style={{ fontWeight: 700, color: '#854D27', margin: 0, fontSize: '0.95rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
             {post.sender}
           </p>
-          <p style={{ fontSize: '0.75rem', color: '#854D27', opacity: 0.7, margin: '2px 0 0 0' }}>
+          <p style={{ fontSize: '0.75rem', color: '#854D27', margin: '2px 0 0 0' }}>
             {formatDate(post.created_at)}
           </p>
         </div>
@@ -170,6 +171,12 @@ export default function BulletinPost({ post, onLike, onReply }: BulletinPostProp
         </div>
       )}
 
+      {post.music_track_id && (
+        <div style={{ marginBottom: '14px' }} onClick={(e) => e.stopPropagation()}>
+          <MusicComment trackReference={post.music_track_id} />
+        </div>
+      )}
+
       <div
         style={{
           display: 'flex',
@@ -190,20 +197,20 @@ export default function BulletinPost({ post, onLike, onReply }: BulletinPostProp
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            background: liked ? 'rgba(217, 93, 57, 0.12)' : 'transparent',
+            background: liked ? 'rgba(184, 67, 31, 0.12)' : 'transparent',
             border: '1.5px solid',
-            borderColor: liked ? '#D95D39' : '#D4B08C',
+            borderColor: liked ? '#B8431F' : '#D4B08C',
             borderRadius: '20px',
             minHeight: '44px',
             padding: '8px 14px',
             cursor: liked ? 'default' : 'pointer',
-            color: liked ? '#D95D39' : '#854D27',
+            color: liked ? '#B8431F' : '#854D27',
             fontSize: '0.85rem',
             fontWeight: 600,
             transition: 'all 0.2s',
           }}
         >
-          <Icon name="Heart" size={18} style={{ color: liked ? '#D95D39' : '#854D27' }} />
+          <Icon name="Heart" size={18} style={{ color: liked ? '#B8431F' : '#854D27' }} />
           <span>{localLikes}</span>
         </button>
 

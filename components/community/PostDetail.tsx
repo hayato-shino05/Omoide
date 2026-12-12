@@ -91,13 +91,15 @@ export default function PostDetail({ post, onBack, onLike }: PostDetailProps) {
           musicTrackId: hasMusic ? musicTrackId : null,
         }),
       })
-      const payload = (await response.json().catch(() => null)) as { data?: Reply; error?: string } | null
+      const payload = (await response.json().catch(() => null)) as { data?: { reply?: Reply } | Reply; error?: string } | null
       if (!response.ok) {
         setSubmitError(payload?.error ?? t('sendMessageFailed'))
         return
       }
-      if (payload?.data) {
-        setReplies(prev => [...prev, payload.data as Reply])
+      // RPC は jsonb_build_object('reply', ...) を返すため data.reply が実体
+      const created = payload?.data && 'reply' in payload.data ? payload.data.reply : (payload?.data as Reply | undefined)
+      if (created) {
+        setReplies(prev => [...prev, created])
       }
       // 名前を共有ストレージへ保存する
       localStorage.setItem('birthday_user_name', sender)
@@ -161,8 +163,8 @@ export default function PostDetail({ post, onBack, onLike }: PostDetailProps) {
         <span>{t('back')}</span>
       </button>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto lg:flex-row lg:overflow-hidden">
-        <div className="min-w-0 flex-1 overflow-visible lg:overflow-y-auto">
+      <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain lg:flex-row lg:overflow-hidden">
+        <div className="min-w-0 flex-1 overflow-visible lg:overflow-y-auto overscroll-contain">
           <article className="border border-[var(--music-border)] border-t-4 border-t-[var(--music-accent)] bg-[var(--music-surface)] p-5">
             <header className="mb-5 flex items-center gap-3">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-[var(--music-accent)] font-serif text-lg font-semibold text-[var(--music-surface)]">
@@ -212,7 +214,7 @@ export default function PostDetail({ post, onBack, onLike }: PostDetailProps) {
             {t('replies')} ({replies.length})
           </h2>
 
-          <div className="mb-4 min-h-0 flex-1 overflow-y-auto">
+          <div className="mb-4 min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {loading ? (
               <p role="status" aria-live="polite" className="py-6 text-center text-sm text-[var(--music-text-muted)]">{t('loading')}</p>
             ) : replies.length === 0 ? (

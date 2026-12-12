@@ -11,6 +11,7 @@ export interface ChatMessage {
   message: string
   created_at: string
   pending?: boolean
+  failed?: boolean
 }
 
 export function appendRealtimeChatMessage(
@@ -115,8 +116,16 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
   useEffect(() => {
     mountedRef.current = true
     const fallbackTimers = fallbackTimersRef.current
+
+    // Escape で閉じる（フォーカスは開いた元のボタンへ uiStore 側で復元される）
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+    document.addEventListener('keydown', handleEscape)
+
     return () => {
       mountedRef.current = false
+      document.removeEventListener('keydown', handleEscape)
       for (const [messageId, timer] of fallbackTimers) {
         clearTimeout(timer)
         const current = messagesRef.current.find((message) => message.id === messageId)
@@ -126,6 +135,7 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
         fallbackTimers.delete(messageId)
       }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   useEffect(() => {
@@ -222,10 +232,27 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
     }
   }, [isJoined, loadMessages])
 
-  // 最新メッセージへ自動スクロールする（描画フレームに合わせてスムーズに実行）
+  // 最新メッセージへ自動スクロールする。
+  // ユーザーが上にスクロールして過去を読んでいる間はスクロールを奪わない。
+  // prefers-reduced-motion では smooth を使わない。
+  const chatContentRef = useRef<HTMLDivElement>(null)
+  const isNearBottomRef = useRef(true)
   useEffect(() => {
+    const el = chatContentRef.current
+    if (!el) return
+    const onScroll = () => {
+      isNearBottomRef.current = el.scrollHeight - el.scrollTop - el.clientHeight < 120
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [isJoined, isMinimized])
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!isNearBottomRef.current) return
     const frameId = requestAnimationFrame(() => {
-      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+      messagesEndRef.current?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })
     })
     return () => cancelAnimationFrame(frameId)
   }, [messages])
@@ -239,7 +266,11 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
   }
 
   const handleSend = async () => {
-    const trimmedMessage = newMessage.trim()
+    await sendChatMessage(newMessage)
+  }
+
+  const sendChatMessage = async (text: string) => {
+    const trimmedMessage = text.trim()
     if (!trimmedMessage || loading) return
 
     const messageData: ChatMessage = {
@@ -282,13 +313,13 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
         return
       }
 
+      // 送信失敗は「送信済み」と誤認させず、失敗状態 + やり直しを残す
       const fallbackTimer = setTimeout(() => {
         fallbackTimersRef.current.delete(messageData.id)
         const current = messagesRef.current.find((item) => item.id === messageData.id)
         if (!current || !current.pending) return
 
-        const fallbackMessage = { ...messageData, pending: false }
-        persistFallbackChatMessage(fallbackMessage)
+        const fallbackMessage = { ...messageData, pending: false, failed: true }
         messagesRef.current = messagesRef.current.map((item) => item.id === messageData.id ? fallbackMessage : item)
         if (mountedRef.current) {
           setMessages((prev) => prev.map((item) => item.id === messageData.id ? fallbackMessage : item))
@@ -298,6 +329,13 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
     } finally {
       if (mountedRef.current) setLoading(false)
     }
+  }
+
+  // 失敗したメッセージの再送信（古い失敗カードを消してから再送）
+  const handleRetry = (msg: ChatMessage) => {
+    if (!msg.failed) return
+    setMessages((prev) => prev.filter((item) => item.id !== msg.id))
+    void sendChatMessage(msg.message)
   }
 
   const formatTime = (dateStr: string) => {
@@ -310,13 +348,14 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
   // 参加画面
   if (!isJoined) {
     return (
-      <div className="chat-modal show" role="dialog" aria-modal="true" aria-label={t('groupChat')}>
+      // フローティングウィンドウなので aria-modal は付けない（背景は操作可能なまま）
+      <div className="chat-modal show" role="region" aria-label={t('groupChat')}>
         <div className="chat-header">
           <h3 className="chat-title">{t('groupChat')}</h3>
           <div className="chat-controls">
             <button
               type="button"
-              className="chat-btn focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+              className="chat-btn focus-visible:ring-2 focus-visible:ring-[#FFF9F3] outline-none"
               style={{ minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               onClick={onClose}
               aria-label={t('close')}
@@ -341,14 +380,14 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
                   handleJoin()
                 }
               }}
-              className="chat-message-input focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+              className="chat-message-input focus-visible:ring-2 focus-visible:ring-[#0B7285] outline-none"
               style={{ marginBottom: '15px', width: '100%', minHeight: '44px' }}
             />
             <button
               type="button"
               onClick={handleJoin}
               disabled={!userName.trim()}
-              className="chat-send-btn focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+              className="chat-send-btn focus-visible:ring-2 focus-visible:ring-[#FFF9F3] outline-none"
               style={{ width: '100%', minHeight: '44px', opacity: userName.trim() ? 1 : 0.5 }}
             >
               {t('joinChat')}
@@ -366,7 +405,7 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
         <div className="chat-controls">
           <button
             type="button"
-            className="chat-btn chat-minimize focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="chat-btn chat-minimize focus-visible:ring-2 focus-visible:ring-[#FFF9F3] outline-none"
             style={{ minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
             onClick={() => setIsMinimized(!isMinimized)}
             aria-label={isMinimized ? t('expandChat') : t('minimizeChat')}
@@ -376,7 +415,7 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
           </button>
           <button
             type="button"
-            className="chat-btn focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="chat-btn focus-visible:ring-2 focus-visible:ring-[#FFF9F3] outline-none"
             style={{ minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
             onClick={onClose}
             aria-label={t('close')}
@@ -388,9 +427,9 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
 
       {!isMinimized && (
         <>
-          <div className="chat-content" tabIndex={0} aria-label={t('groupChat')}>
+          <div ref={chatContentRef} className="chat-content" tabIndex={0} aria-label={t('groupChat')}>
             {messages.length === 0 ? (
-              <p style={{ textAlign: 'center', opacity: 0.6 }}>
+              <p style={{ textAlign: 'center', color: 'var(--community-text)' }}>
                 {t('startConversation')}
               </p>
             ) : (
@@ -399,11 +438,24 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
                 return (
                   <div
                     key={msg.id}
-                    className={`chat-message ${isMe ? 'chat-message--sender' : 'chat-message--receiver'}`}
+                    className={`chat-message ${isMe ? 'chat-message--sender' : 'chat-message--receiver'} ${msg.failed ? 'chat-message--failed' : ''}`}
                   >
                     <div className="chat-message__sender">{msg.sender}</div>
                     {msg.message}
-                    <div className="chat-message__time">{formatTime(msg.created_at)}</div>
+                    <div className="chat-message__time" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                      {msg.pending && <span role="status">{t('sending')}</span>}
+                      {msg.failed && (
+                        <button
+                          type="button"
+                          onClick={() => handleRetry(msg)}
+                          className="underline font-bold cursor-pointer min-h-[28px] px-1 focus-visible:ring-2 focus-visible:ring-[#FFF9F3] outline-none rounded"
+                          aria-label={t('retry')}
+                        >
+                          {t('retry')}
+                        </button>
+                      )}
+                      {formatTime(msg.created_at)}
+                    </div>
                   </div>
                 )
               })
@@ -423,14 +475,15 @@ export function ChatRoom({ onClose }: ChatRoomProps) {
                 }
               }}
               placeholder={t('typeMessage')}
-              className="chat-message-input focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+              maxLength={1000}
+              className="chat-message-input focus-visible:ring-2 focus-visible:ring-[#0B7285] outline-none"
               style={{ minHeight: '44px' }}
             />
             <button
               type="button"
               onClick={handleSend}
               disabled={!newMessage.trim() || loading}
-              className="chat-send-btn focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+              className="chat-send-btn focus-visible:ring-2 focus-visible:ring-[#FFF9F3] outline-none"
               style={{ minWidth: '44px', minHeight: '44px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               aria-label={t('sendMessage')}
             >

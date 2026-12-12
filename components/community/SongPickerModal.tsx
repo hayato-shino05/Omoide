@@ -292,7 +292,7 @@ export default function SongPickerModal({
             <input
               ref={searchInputRef}
               id={`${listboxId}-input`}
-              className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[var(--music-border)] bg-[var(--music-surface-elevated)] text-[var(--music-text)] placeholder:text-[var(--music-text-muted)] outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] text-sm transition duration-150 shadow-2xs hover:border-[var(--music-accent)]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
+              className="w-full text-base sm:text-sm min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[var(--music-border)] bg-[var(--music-surface-elevated)] text-[var(--music-text)] placeholder:text-[var(--music-text-muted)] outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] transition duration-150 shadow-2xs hover:border-[var(--music-accent)]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
               type="search"
               value={query}
               maxLength={100}
@@ -361,7 +361,7 @@ export default function SongPickerModal({
           id={listboxId}
           role="list"
           aria-label={t('selectSong')}
-          className="flex-1 min-h-[220px] sm:min-h-[380px] max-h-[46vh] sm:max-h-[55vh] overflow-y-auto rounded-2xl border border-[var(--music-border)]/70 bg-[var(--music-surface-elevated)] p-1.5 sm:p-2 space-y-1.5 shadow-inner omoide-music-scrollbar"
+          className="flex-1 min-h-[220px] sm:min-h-[380px] max-h-[46vh] sm:max-h-[55vh] overflow-y-auto overscroll-contain rounded-2xl border border-[var(--music-border)]/70 bg-[var(--music-surface-elevated)] p-1.5 sm:p-2 space-y-1.5 shadow-inner omoide-music-scrollbar"
         >
           {isLoading && (
             <div role="status" aria-live="polite" className="p-4 space-y-3">
@@ -465,7 +465,7 @@ export default function SongPickerModal({
                           {track.name}
                         </strong>
                         {isSelected && (
-                          <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--music-accent)] text-white shadow-2xs flex-shrink-0">
+                          <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-full text-[11px] font-bold bg-[var(--music-accent)] text-white shadow-2xs flex-shrink-0">
                             <Icon name="CheckCircle2" size={12} useSvg aria-hidden="true" />
                             <span>{t('songSelected')}</span>
                           </span>
@@ -476,17 +476,17 @@ export default function SongPickerModal({
                       </span>
                       {/* メタデータバッジ群 */}
                       <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap mt-1 text-[11px] text-[var(--music-text-muted)]">
-                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${
+                        <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[11px] font-semibold border ${
                           track.provider === 'jamendo'
                             ? 'border-amber-600/30 text-amber-800  bg-amber-500/10'
                             : 'border-orange-500/30 text-orange-800  bg-orange-500/10'
                         }`}>
                           {providerLabel(track.provider, t)}
                         </span>
-                        <span className="font-mono tabular-nums text-[10px] tracking-tight text-[var(--music-text-muted)] bg-[var(--music-surface)]/60 px-1.5 py-0.5 rounded-md border border-[var(--music-border)]/40">
+                        <span className="font-mono tabular-nums text-[11px] tracking-tight text-[var(--music-text-muted)] bg-[var(--music-surface)]/60 px-1.5 py-0.5 rounded-md border border-[var(--music-border)]/40">
                           {formatDuration(track.duration)}
                         </span>
-                        <span className="text-[10px] text-[var(--music-text-muted)]/80 truncate max-w-[140px] sm:max-w-none hidden sm:inline">
+                        <span className="text-[11px] text-[var(--music-text-muted)]/80 truncate max-w-[140px] sm:max-w-none hidden sm:inline">
                           {licenseLabel(track, t)}
                         </span>
                       </div>

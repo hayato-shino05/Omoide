@@ -63,7 +63,7 @@ export default function AudioRecorder({ birthdayPerson, onRecorded }: AudioRecor
   return (
     <div className="bg-[#FFF9F3] rounded-2xl p-6 border-2 border-[#D4B08C] shadow-[4px_4px_0_#D4B08C] text-[#2C1810]">
       <h3 className="text-xl font-bold text-[#854D27] mb-4 flex items-center gap-2">
-        <svg className="w-6 h-6 text-[#D95D39]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg className="w-6 h-6 text-[#B8431F]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
         </svg>
         {t('recordAudioMessage')}
@@ -124,7 +124,7 @@ export default function AudioRecorder({ birthdayPerson, onRecorded }: AudioRecor
           <button
             type="button"
             onClick={startRecording}
-            className="min-h-[44px] px-6 py-3 bg-[#D95D39] hover:bg-[#C24E2B] text-[#FFF9F3] rounded-full font-bold transition flex items-center gap-2 cursor-pointer shadow-[2px_2px_0_#854D27] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="min-h-[44px] px-6 py-3 bg-[#B8431F] hover:bg-[#9A3818] text-[#FFF9F3] rounded-full font-bold transition flex items-center gap-2 cursor-pointer shadow-[2px_2px_0_#854D27] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="6" />

@@ -70,7 +70,7 @@ export function GiftSelector({ onClose, birthdayPerson }: GiftSelectorProps) {
         {/* ヘッダー */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
           <h2 style={{ color: '#854D27', fontFamily: 'var(--font-heading)', margin: 0, fontSize: '1.4rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Icon name="Gift" size={24} style={{ color: '#D95D39' }} />
+            <Icon name="Gift" size={24} style={{ color: '#B8431F' }} />
             {t('sendVirtualGift')}
           </h2>
           <button

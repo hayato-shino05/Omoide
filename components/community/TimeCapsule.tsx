@@ -532,7 +532,7 @@ export function TimeCapsule() {
                 className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D4B08C] bg-white px-3 py-2 font-mono text-xs text-[#854D27]"
               />
             </label>
-            <p className="text-[10px] text-[#854D27]/70">{t('timeCapsuleAccessCodeHint')}</p>
+            <p className="text-[11px] text-[#854D27]/70">{t('timeCapsuleAccessCodeHint')}</p>
             {accessError && <p className="text-xs text-red-600">{accessError}</p>}
             <button type="submit" disabled={isAccessing} className="w-full min-h-[44px] rounded-xl bg-[#854D27] hover:bg-[#6D3D1E] py-2 text-xs font-bold text-[#FFF9F3] disabled:opacity-50 cursor-pointer shadow-[2px_2px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none transition-colors">
               {t('timeCapsuleRedeemAction')}
@@ -571,7 +571,7 @@ export function TimeCapsule() {
                   {exportError && <span>{exportError}</span>}
                 </div>
               )}
-              <div className="space-y-4 max-h-[55vh] overflow-y-auto pr-1">
+              <div className="space-y-4 max-h-[55vh] overflow-y-auto overscroll-contain pr-1">
               {capsules.map((capsule) => (
                 <div
                   key={capsule.id}
@@ -586,7 +586,7 @@ export function TimeCapsule() {
                       <Icon name={capsule.isUnlocked ? 'Folder' : 'Clock'} size={15} /> {capsule.sender}
                       {capsule.recipient ? ` ➔ ${capsule.recipient}` : ''}
                     </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#854D27] text-[#FFF9F3]">
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#854D27] text-[#FFF9F3]">
                       {capsule.isUnlocked
                         ? t('capsuleUnlocked')
                         : t('timeCapsuleSealed', { date: parseLocalDate(capsule.unlockDate).toLocaleDateString(language === 'ja' ? 'ja-JP' : 'en-US') })}
@@ -677,7 +677,7 @@ export function TimeCapsule() {
                 <button
                   type="button"
                   onClick={() => void handleCopyAccessCode(inviteAccess.accessCode)}
-                  className="min-h-[44px] min-w-[44px] rounded-lg border border-[#D4B08C] px-2 text-[10px] font-bold text-[#854D27] hover:bg-[#854D27]/5 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] rounded-lg border border-[#D4B08C] px-2 text-[11px] font-bold text-[#854D27] hover:bg-[#854D27]/5 cursor-pointer"
                   aria-label={`${t('copyLink')} ${t('timeCapsuleAccessCodeLabel')}`}
                 >
                   {copiedAccessCode === inviteAccess.accessCode ? t('copied') : t('copyLink')}
@@ -698,7 +698,7 @@ export function TimeCapsule() {
               value={sender}
               onChange={(e) => setSender(e.target.value)}
               placeholder={t('yourName')}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#D4B08C] text-base sm:text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
             />
           </div>
 
