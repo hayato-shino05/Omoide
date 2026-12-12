@@ -11,7 +11,7 @@ interface BirthdayCalendarProps {
 }
 
 export function BirthdayCalendar({}: BirthdayCalendarProps) {
-  const { data: birthdays = [] } = useBirthdays()
+  const { data: birthdays = [], isLoading: birthdaysLoading } = useBirthdays()
   const { language, t } = useLanguage()
   const [selectedMonth, setSelectedMonth] = useState(() => new Date().getMonth())
   const shouldReduceMotion = useReducedMotion()
@@ -98,7 +98,11 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
         aria-live="polite"
         aria-label={`${currentMonthLabel}の誕生日一覧`}
       >
-        {birthdaysInMonth.length === 0 ? (
+        {birthdaysLoading ? (
+          <div className="p-8 bg-[#FFF9F3] border-2 border-[#D4B08C] rounded-xl text-center" role="status">
+            <p className="text-sm font-medium text-[#854D27]">{t('loading')}</p>
+          </div>
+        ) : birthdaysInMonth.length === 0 ? (
           <div className="p-8 bg-[#FFF9F3] border-2 border-dashed border-[#D4B08C] rounded-xl text-center">
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#854D27]/10 text-[#854D27] mb-3">
               <Icon name="Calendar" size={24} aria-hidden="true" />
@@ -122,7 +126,7 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
                   <span className="text-base sm:text-lg font-bold font-heading leading-tight">
                     {birthday.day}
                   </span>
-                  <span className="text-[10px] opacity-80 leading-none">日</span>
+                  <span className="text-[11px] opacity-80 leading-none">日</span>
                 </div>
 
                 {/* 名前とメッセージ */}

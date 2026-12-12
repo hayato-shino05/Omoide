@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useCallback } from 'react'
+import { useMemo, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { usePuzzleGame } from '@/lib/hooks/usePuzzleGame'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -152,7 +152,7 @@ export function PuzzleGame({}: PuzzleGameProps) {
 
           <div
             className="grid grid-cols-3 gap-2.5 p-3.5 bg-[#854D27]/10 border-2 border-[#D4B08C] rounded-xl shadow-[3px_3px_0_#D4B08C]"
-            role="grid"
+            role="group"
             aria-label="スライドパズル盤面"
           >
             {sortedPieces.map((piece) => {
@@ -163,7 +163,6 @@ export function PuzzleGame({}: PuzzleGameProps) {
                 return (
                   <div
                     key={piece.id}
-                    role="gridcell"
                     aria-hidden="true"
                     className="w-full aspect-square min-h-[56px] min-w-[56px] rounded-lg bg-[#D4B08C]/15 border-2 border-dashed border-[#D4B08C]/40"
                   />
@@ -171,7 +170,7 @@ export function PuzzleGame({}: PuzzleGameProps) {
               }
 
               return (
-                <div key={piece.id} role="gridcell" className="w-full flex items-center justify-center">
+                <div key={piece.id} className="w-full flex items-center justify-center">
                   <motion.button
                     type="button"
                     onClick={() => movePiece(piece.id)}

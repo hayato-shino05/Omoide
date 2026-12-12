@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useMemo, useCallback } from 'react'
+import React, { useMemo, useCallback, useEffect, useRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useQuiz } from '@/lib/hooks/useQuiz'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -25,8 +25,16 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
     startQuiz,
   } = useQuiz(language)
 
-  const { data: birthdays = [] } = useBirthdays()
+  const { data: birthdays = [], isLoading: birthdaysLoading } = useBirthdays()
   const shouldReduceMotion = useReducedMotion()
+  const nextButtonRef = useRef<HTMLButtonElement>(null)
+
+  // 回答後は選択肢が disabled になるため、フォーカスを「次の質問」ボタンへ移す
+  useEffect(() => {
+    if (selectedAnswer !== null) {
+      nextButtonRef.current?.focus()
+    }
+  }, [selectedAnswer])
 
   const question = questions[currentQuestion]
   const totalQuestions = questions.length || 5
@@ -70,7 +78,11 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
             {t('quizInstructions')}
           </p>
 
-          {birthdays.length < 4 ? (
+          {birthdaysLoading ? (
+            <div className="p-4 bg-[#F3E5D8]/50 border-2 border-[#D4B08C]/60 rounded-lg text-[#854D27] text-sm mb-4" role="status">
+              {t('loading')}
+            </div>
+          ) : birthdays.length < 4 ? (
             <div className="p-4 bg-[#FFEBEE] border-2 border-[#EF9A9A] rounded-lg text-[#C62828] text-sm mb-4 flex items-center justify-center gap-2">
               <Icon name="CircleAlert" size={18} className="shrink-0" />
               <span>{t('quizMinimumPlayers')}</span>
@@ -239,6 +251,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
             className="mt-5"
           >
             <button
+              ref={nextButtonRef}
               type="button"
               onClick={nextQuestion}
               className="w-full min-h-[44px] px-6 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm sm:text-base cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"

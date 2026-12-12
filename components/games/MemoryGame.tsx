@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useMemo, useCallback } from 'react'
+import { useState, useMemo, useCallback } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { useMemoryGame } from '@/lib/hooks/useMemoryGame'
 import { useMemoryDecks, type MemoryDeck } from '@/lib/hooks/useMemoryDecks'
@@ -225,11 +225,11 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
 
           <div
             className="grid grid-cols-4 gap-2 sm:gap-3 p-3 bg-[#F3E5D8]/40 border-2 border-[#D4B08C] rounded-xl shadow-[3px_3px_0_#D4B08C]"
-            role="grid"
+            role="group"
             aria-label="記憶ゲームのカードグリッド"
           >
             {cards.map((card, index) => (
-              <div key={card.id} role="gridcell" className="w-full flex items-center justify-center">
+              <div key={card.id} className="w-full flex items-center justify-center">
                 <MemoryCard
                   index={index}
                   emoji={card.emoji}

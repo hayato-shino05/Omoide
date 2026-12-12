@@ -107,7 +107,7 @@ describe('Games Components Suite', () => {
       fireEvent.click(startBtn)
 
       // カードグリッドが表示される
-      expect(screen.getByRole('grid')).toBeInTheDocument()
+      expect(screen.getByRole('group', { name: /カードグリッド/i })).toBeInTheDocument()
       const cards = screen.getAllByRole('button', { name: /カード/i })
       expect(cards.length).toBe(16)
     })
@@ -124,7 +124,7 @@ describe('Games Components Suite', () => {
       const startBtn = screen.getByRole('button', { name: /スタート|Start/i })
       fireEvent.click(startBtn)
 
-      expect(screen.getByRole('grid')).toBeInTheDocument()
+      expect(screen.getByRole('group', { name: /スライドパズル盤面/i })).toBeInTheDocument()
       const pieceButtons = screen.getAllByRole('button', { name: /ピース/i })
       expect(pieceButtons.length).toBe(8) // 1〜8のピース (9番目は空スロット)
 
