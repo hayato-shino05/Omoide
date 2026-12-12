@@ -87,11 +87,11 @@ function PomodoroSettingsDialog({
       aria-labelledby="pomodoro-settings-title"
       className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm transition-colors duration-200"
     >
-      <div className="relative w-full max-w-md p-5 sm:p-7 rounded-2xl bg-[#FFF9F3] border-3 border-[#D4B08C] text-[#854D27] shadow-[8px_8px_0_#D4B08C] max-h-[90vh] overflow-y-auto">
+      <div className="relative w-full max-w-md p-5 sm:p-7 rounded-2xl bg-[#FFF9F3] border-3 border-[#D4B08C] text-[#854D27] shadow-[8px_8px_0_#D4B08C] max-h-[90vh] overflow-y-auto overscroll-contain">
         {/* ヘッダー */}
         <div className="flex items-center justify-between pb-3 border-b-2 border-[#D4B08C]/40 mb-5">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#D95D39] shadow-xs">
+            <div className="p-2 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#B8431F] shadow-xs">
               <Sliders size={18} />
             </div>
             <div>
@@ -117,7 +117,7 @@ function PomodoroSettingsDialog({
         {/* プリセット選択 */}
         <div className="mb-5">
           <div className="text-xs font-bold text-[#854D27]/80 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-            <Sparkles size={13} className="text-[#D95D39]" />
+            <Sparkles size={13} className="text-[#B8431F]" />
             <span>{t('studyPomodoroPresets')}</span>
           </div>
 
@@ -135,7 +135,7 @@ function PomodoroSettingsDialog({
                   onClick={() => handleApplyPreset(preset.focus, preset.short_break, preset.long_break)}
                   className={`p-2.5 sm:p-3 rounded-xl text-left border-2 transition cursor-pointer text-xs font-body min-h-[44px] ${
                     isSelected
-                      ? 'bg-[#D95D39] text-white border-[#854D27] shadow-[2px_2px_0_#854D27]'
+                      ? 'bg-[#B8431F] text-white border-[#854D27] shadow-[2px_2px_0_#854D27]'
                       : 'bg-white text-[#854D27] border-[#D4B08C] hover:bg-[#FAF3EB] shadow-xs'
                   }`}
                 >
@@ -158,7 +158,7 @@ function PomodoroSettingsDialog({
           {/* 集中時間 */}
           <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D4B08C] shadow-xs">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="p-1.5 rounded-lg bg-[#FAF0E6] text-[#D95D39]">
+              <div className="p-1.5 rounded-lg bg-[#FAF0E6] text-[#B8431F]">
                 <BookOpen size={16} />
               </div>
               <span className="text-xs font-bold text-[#854D27] truncate">
@@ -296,7 +296,7 @@ function PomodoroSettingsDialog({
           <button
             type="button"
             onClick={handleSave}
-            className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-[#D95D39] hover:bg-[#C24E2B] text-white border-2 border-[#854D27] shadow-[2px_2px_0_#854D27] active:scale-95 transition cursor-pointer min-h-[44px]"
+            className="flex items-center gap-1.5 px-5 py-2 rounded-xl text-xs font-bold bg-[#B8431F] hover:bg-[#9A3818] text-white border-2 border-[#854D27] shadow-[2px_2px_0_#854D27] active:scale-95 transition cursor-pointer min-h-[44px]"
           >
             <Check size={16} />
             <span>{t('studyPomodoroSave')}</span>

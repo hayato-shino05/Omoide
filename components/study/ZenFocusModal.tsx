@@ -268,7 +268,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
           >
             <X size={18} className="text-rose-400" />
             <span className="tracking-wider">{t('studyCloseZen')}</span>
-            <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/10 text-[10px] text-[#D4B08C] font-mono border border-white/10">
+            <kbd className="hidden sm:inline-block ml-1 px-1.5 py-0.5 rounded bg-white/10 text-[11px] text-[#D4B08C] font-mono border border-white/10">
               Esc
             </kbd>
           </button>
@@ -305,7 +305,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
             <button
               type="button"
               onClick={() => setIsGoalCompleted(!isGoalCompleted)}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-white/60 hover:text-[#D95D39] transition-colors cursor-pointer"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full text-white/60 hover:text-[#B8431F] transition-colors cursor-pointer"
               title="Toggle goal completed"
               aria-label="Toggle goal completed"
               aria-pressed={isGoalCompleted}
@@ -364,7 +364,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
             type="button"
             onClick={pomodoro.isRunning ? pomodoro.pause : pomodoro.start}
             aria-label={pomodoro.isRunning ? t('studyPomodoroPause') : t('studyPomodoroStart')}
-            className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#D95D39] hover:bg-[#C24E2B] text-white shadow-md active:scale-[0.96] transition cursor-pointer focus-visible:ring-2 focus-visible:ring-white/50"
+            className="flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-[#B8431F] hover:bg-[#9A3818] text-white shadow-md active:scale-[0.96] transition cursor-pointer focus-visible:ring-2 focus-visible:ring-white/50"
           >
             {pomodoro.isRunning ? <Pause size={18} /> : <Play size={18} className="ml-0.5" />}
           </button>
@@ -432,7 +432,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
                 role="dialog"
                 aria-modal="false"
                 aria-label={t('studyAmbientTheme')}
-                className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 max-h-72 overflow-y-auto p-2 rounded-2xl bg-stone-950/95 backdrop-blur-2xl border border-[#D4B08C]/40 shadow-2xl z-30 space-y-1"
+                className="absolute bottom-full mb-3 left-1/2 -translate-x-1/2 w-64 max-h-72 overflow-y-auto overscroll-contain p-2 rounded-2xl bg-stone-950/95 backdrop-blur-2xl border border-[#D4B08C]/40 shadow-2xl z-30 space-y-1"
                 onMouseEnter={() => {
                   isInteractingRef.current = true
                   if (idleTimerRef.current) clearTimeout(idleTimerRef.current)
@@ -440,7 +440,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
               >
                 <div className="text-[11px] text-[#D4B08C] px-3 py-1.5 font-bold border-b border-white/10 flex items-center justify-between">
                   <span>{t('studyAmbientTheme')}</span>
-                  <Sparkles size={12} className="text-[#D95D39]" />
+                  <Sparkles size={12} className="text-[#B8431F]" />
                 </div>
 
                 {/* 自動 / グローバルテーマ */}
@@ -452,7 +452,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
                   }}
                   className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-between cursor-pointer min-h-[40px] ${
                     zenTheme === 'auto'
-                      ? 'bg-[#D95D39] text-white shadow-xs'
+                      ? 'bg-[#B8431F] text-white shadow-xs'
                       : 'text-white/80 hover:bg-white/10 hover:text-white'
                   }`}
                 >
@@ -476,7 +476,7 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
                       }}
                       className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition flex items-center justify-between cursor-pointer min-h-[40px] ${
                         isSelected
-                          ? 'bg-[#D95D39] text-white shadow-xs'
+                          ? 'bg-[#B8431F] text-white shadow-xs'
                           : 'text-white/80 hover:bg-white/10 hover:text-white'
                       }`}
                     >
@@ -509,9 +509,9 @@ export const ZenFocusModal = React.memo(function ZenFocusModal({ isOpen, onClose
             aria-label={t('studyAmbientSounds')}
             className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full hover:bg-white/15 text-white/80 hover:text-white active:scale-[0.96] transition relative cursor-pointer focus-visible:ring-2 focus-visible:ring-white/50"
           >
-            <Sliders size={17} className={activeAmbientCount > 0 ? 'text-[#D95D39]' : ''} />
+            <Sliders size={17} className={activeAmbientCount > 0 ? 'text-[#B8431F]' : ''} />
             {activeAmbientCount > 0 && (
-              <span className="absolute 1.5 -top-0.5 right-1 w-4 h-4 rounded-full bg-[#D95D39] text-white text-[10px] font-mono font-bold flex items-center justify-center">
+              <span className="absolute 1.5 -top-0.5 right-1 w-4 h-4 rounded-full bg-[#B8431F] text-white text-[11px] font-mono font-bold flex items-center justify-center">
                 {activeAmbientCount}
               </span>
             )}

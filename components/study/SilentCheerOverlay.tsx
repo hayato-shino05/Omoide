@@ -22,13 +22,13 @@ const CheerIcon = React.memo(function CheerIcon({ type }: { type: CheerType }) {
       )
     case 'fire':
       return (
-        <div className="p-2.5 rounded-2xl bg-[#FFF9F3] border-2 border-[#D95D39] text-[#D95D39] shadow-[3px_3px_0_#D95D39]">
+        <div className="p-2.5 rounded-2xl bg-[#FFF9F3] border-2 border-[#D95D39] text-[#B8431F] shadow-[3px_3px_0_#D95D39]">
           <Flame size={22} />
         </div>
       )
     case 'sparkle':
       return (
-        <div className="p-2.5 rounded-2xl bg-[#FFF9F3] border-2 border-[#D4B08C] text-[#D95D39] shadow-[3px_3px_0_#D4B08C]">
+        <div className="p-2.5 rounded-2xl bg-[#FFF9F3] border-2 border-[#D4B08C] text-[#B8431F] shadow-[3px_3px_0_#D4B08C]">
           <Sparkles size={22} />
         </div>
       )

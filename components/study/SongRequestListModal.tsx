@@ -96,7 +96,7 @@ export const SongRequestListModal = React.memo(function SongRequestListModal() {
           </div>
 
           {/* リクエスト一覧 */}
-          <div className="mt-4 max-h-80 overflow-y-auto pr-1 space-y-2.5">
+          <div className="mt-4 max-h-80 overflow-y-auto overscroll-contain pr-1 space-y-2.5">
             {songRequests.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-10 text-center">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-stone-800/50 text-stone-500 mb-3">

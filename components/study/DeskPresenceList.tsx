@@ -82,7 +82,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 pb-3.5 border-b border-[#D4B08C]/40">
         {/* 机一覧ヘッダー・総集中時間統計 */}
         <div className="flex items-center gap-2.5">
-          <div className="p-2.5 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#D95D39] shadow-2xs">
+          <div className="p-2.5 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#B8431F] shadow-2xs">
             <HeartHandshake size={18} />
           </div>
           <div>
@@ -104,7 +104,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
           {isEditingGoal ? (
             <form onSubmit={handleSaveGoal} className="flex items-center gap-1.5 flex-1 sm:flex-initial">
               <div className="relative flex-1 sm:w-64">
-                <Target size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#D95D39]" />
+                <Target size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-[#B8431F]" />
                 <input
                   type="text"
                   value={goalInput}
@@ -116,7 +116,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
               </div>
               <button
                 type="submit"
-                className="px-3 py-1.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white text-xs font-bold font-body transition active:scale-95 shadow-2xs cursor-pointer min-h-[38px]"
+                className="px-3 py-1.5 rounded-xl bg-[#B8431F] hover:bg-[#9A3818] text-white text-xs font-bold font-body transition active:scale-95 shadow-2xs cursor-pointer min-h-[38px]"
               >
                 {t('studySetGoal')}
               </button>
@@ -127,12 +127,12 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
                 type="button"
                 onClick={toggleGoalCompleted}
                 title={isGoalCompleted ? t('studyGoalDone') : t('studySessionGoal')}
-                className="text-[#D95D39] hover:text-[#2E7D6F] transition-colors cursor-pointer"
+                className="text-[#B8431F] hover:text-[#2E7D6F] transition-colors cursor-pointer"
               >
                 {isGoalCompleted ? (
                   <CheckCircle2 size={16} className="text-[#2E7D6F]" />
                 ) : (
-                  <Circle size={16} className="text-[#D95D39]" />
+                  <Circle size={16} className="text-[#B8431F]" />
                 )}
               </button>
               <span
@@ -155,14 +155,14 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
             aria-label={t('studyCheerCoffee')}
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] text-[#3D2314] border border-[#D4B08C] active:scale-95 transition text-xs font-bold cursor-pointer shadow-2xs font-body min-h-[38px]"
           >
-            <Coffee size={14} className="text-[#D95D39]" />
+            <Coffee size={14} className="text-[#B8431F]" />
             <span className="text-xs font-medium">{t('studyCheerCoffee')}</span>
           </button>
         </div>
       </div>
 
       {/* 2. 参加者の勉強机グリッド */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 max-h-80 overflow-y-auto pr-1 scrollbar-thin">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4 max-h-80 overflow-y-auto overscroll-contain pr-1 scrollbar-thin">
         {members.map((member) => {
           const isMe = member.user_identifier === userIdentifier
           const isRoomHost = currentRoom && currentRoom.host_id === member.user_identifier
@@ -230,7 +230,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
                     {member.display_name}
                   </span>
                   {isMe && (
-                    <span className="px-1.5 py-0.5 rounded text-[10px] bg-[#D95D39] text-white font-bold flex-shrink-0 font-body">
+                    <span className="px-1.5 py-0.5 rounded text-[11px] bg-[#B8431F] text-white font-bold flex-shrink-0 font-body">
                       {t('studyYou')}
                     </span>
                   )}
@@ -242,7 +242,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
                     size={12}
                     className={
                       isFocusing
-                        ? 'text-[#D95D39] animate-pulse flex-shrink-0'
+                        ? 'text-[#B8431F] animate-pulse flex-shrink-0'
                         : 'text-[#5C3A21] flex-shrink-0'
                     }
                   />
@@ -254,14 +254,14 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
                 {/* 自身の机に表示するセッション目標バッジ */}
                 {isMe && personalGoal && (
                   <div
-                    className={`mt-1.5 px-2 py-0.5 rounded-md text-[10px] font-body font-medium truncate border flex items-center justify-center gap-1 ${
+                    className={`mt-1.5 px-2 py-0.5 rounded-md text-[11px] font-body font-medium truncate border flex items-center justify-center gap-1 ${
                       isGoalCompleted
                         ? 'bg-emerald-50 text-[#2E7D6F] border-emerald-200 line-through'
                         : 'bg-[#FAF0E6] text-[#3D2314] border-[#D4B08C]/60'
                     }`}
                     title={personalGoal}
                   >
-                    <Target size={10} className={isGoalCompleted ? 'text-[#2E7D6F]' : 'text-[#D95D39]'} />
+                    <Target size={10} className={isGoalCompleted ? 'text-[#2E7D6F]' : 'text-[#B8431F]'} />
                     <span className="truncate max-w-[100px]">{personalGoal}</span>
                   </div>
                 )}

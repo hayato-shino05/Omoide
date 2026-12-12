@@ -93,7 +93,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
             {/* Header */}
             <div className="flex items-center justify-between pb-3 border-b border-[#D4B08C]/60 mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#D95D39]">
+                <div className="p-2 rounded-xl bg-[#FAF0E6] border border-[#D4B08C] text-[#B8431F]">
                   <Sliders size={18} />
                 </div>
                 <h2 id="ambient-mixer-title" className="text-base font-bold text-[#854D27] font-heading">
@@ -133,7 +133,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
             <div className="mb-4 p-3.5 rounded-xl bg-white border border-[#D4B08C] shadow-2xs">
               <div className="flex items-center justify-between text-xs text-[#854D27] mb-2 font-body">
                 <span className="font-bold flex items-center gap-1.5">
-                  <Volume2 size={14} className="text-[#D95D39]" />
+                  <Volume2 size={14} className="text-[#B8431F]" />
                   {t('studyMasterVolume')}
                 </span>
                 <span className="font-mono tabular-nums text-[#854D27] font-bold">
@@ -201,7 +201,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
                 onClick={togglePlaying}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold active:scale-[0.96] transition shadow-xs cursor-pointer font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isPlaying
-                    ? 'bg-[#D95D39] hover:bg-[#c44e2b] text-white'
+                    ? 'bg-[#B8431F] hover:bg-[#9A3818] text-white'
                     : 'bg-[#FFF9F3] text-[#854D27] hover:bg-[#FAF0E6] border border-[#D4B08C]'
                 }`}
               >
