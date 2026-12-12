@@ -2,6 +2,36 @@
 
 このプロジェクトの変更履歴は [Keep a Changelog](https://keepachangelog.com/ja/1.1.0/) の形式に沿い、バージョンは [Semantic Versioning](https://semver.org/lang/ja/) に従います。
 
+## [Unreleased] - 2026-12-12
+
+### Security
+
+- 匿名ロールによる `music_tracks` への INSERT と `cleanup_stale_study_rooms()` の実行権限、未使用バケットへの匿名 INSERT ポリシーを廃止
+- `study_rooms.passcode` を平文から bcrypt ハッシュへ移行し、検証を service_role 専用 RPC `verify_study_room_passcode` に集約
+- 本番環境で Supabase の環境変数（URL / service role key）が欠けている場合、fail-closed で例外を投げるよう変更。study 系 API のモックフォールバックは本番では 503 で拒否
+- `next.config.ts` に HSTS・`X-Frame-Options`・`X-Content-Type-Options` などのセキュリティヘッダーを追加
+- API の catch で握りつぶしていたエラーを `lib/api-logger.ts` の構造化ログへ記録し、クライアントには内部メッセージを返さないよう変更
+- `study/playback` の署名鍵としてハードコードされていた定数を廃止し、ホストトークンなしでは署名しないよう変更
+
+### Fixed
+
+- `useMusicPlayer` の `timeupdate` を 250ms に間引き、`Toast` の context 参照を `useMemo` で安定化し、同一再生エラーのトースト重複による無限ループ（Maximum update depth exceeded）を解消
+- `audio.src` に `encodeURI()` を適用し、空白を含む R2 ファイル名の楽曲も再生できるように修正
+- 再生エラー文言を i18n キー（`soundPlaybackError` / `soundLoadError`）に統一し、英語ハードコードを廃止
+- モーダルの Escape をスタック最上位のみに限定し、フォーカスリングを統一
+- 勉強部屋のダイアログを portal 化し、BGM 同期のハートビートと自動再生ブロック検知を修正
+- ゲーム・クイズに読み込み状態と正しい ARIA ロールを追加し、クイズのシャッフル偏りを解消
+
+### Changed
+
+- Jamendo プロバイダを全面廃止。楽曲ソースは Supabase `music_tracks`（Cloudflare R2 配信）と SoundCloud のみに集約し、`jamendo:` 参照は DB 拘束レベルでも拒否
+- 歌詞ドロワーと音楽プレイヤーを単一カードに統合し、「歌詞」タブをカード上端に浮動配置。楽曲ピッカーモーダルとプレイヤーのデザインを music トークンで統一し、再生中のみ回転するレコード盤（`VinylArtwork`）を追加
+- ダークモードを全廃し、常にライトテーマで描画
+- クライアントから参照のない API ルート 6 系統（`messages` / `gifts` / `media` / `audio` / `video` / `upload`、43→32 ルート）と未使用 hooks・コンポーネントを削除
+- 背景動画 6 本を約 170MB から約 6MB へ圧縮し、読み込みをアイドル時まで遅延
+- タブ非表示時に Sparkles / Fireflies / TimeCapsule / ルーム BGM 同期のタイマーを停止
+- `app/api/music/curated` に `revalidate = 3600` を設定し CDN キャッシュを有効化
+
 ## [1.1.0] - 2026-09-21
 
 ### Added

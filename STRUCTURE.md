@@ -74,7 +74,7 @@ app/
     │   ├── route.ts        # GET, POST（バーチャルギフト）
     │   └── [id]/route.ts   # GET（単件取得）
     │
-    ├── music/              # 厳選楽曲（Cloudflare R2 + Supabase / Jamendo / SoundCloud）
+    ├── music/              # 厳選楽曲（Cloudflare R2 + Supabase / SoundCloud）
     │   ├── curated/route.ts # GET（Supabase + R2 キュレーション楽曲一覧・歌詞・並び順取得）
     │   ├── search/route.ts  # GET（キーワード検索）
     │   └── resolve/route.ts # GET（provider:trackId → 再生 URL を解決）
@@ -234,7 +234,6 @@ Three.js WebGL を活用したリッチな 3D インタラクティブ体験を�
 | `PostDetail.tsx` | 返信を含む投稿詳細 |
 | `ContributorPromptButtons.tsx` | 投稿内容の提案ボタン群（メッセージ / 投稿フォーム用） |
 | `TimeCapsule.tsx` | 未来の指定日に届くタイムカプセル（手紙・写真・音声封入） |
-| `KeepsakeExportModal.tsx` | 想い出ポラロイド・記念メッセージカードの Retina 2x 高解像度 PNG エクスポートモーダル |
 
 **メディアメッセージ**
 
@@ -347,22 +346,17 @@ Three.js WebGL を活用したリッチな 3D インタラクティブ体験を�
 | `useBirthdayCheck.ts` | 今日が誕生日かどうかのチェック |
 | `useNextBirthday.ts` | 次の誕生日情報を取得 |
 | `useMessages.ts` | メッセージ一覧の管理 |
-| `useRealtimeMessages.ts` | Realtime メッセージ購読 |
 | `usePosts.ts` | 掲示板投稿 + 返信の取得 |
 | `useGifts.ts` | バーチャルギフトの取得・送信 |
 | `useMediaFiles.ts` | メディアファイル管理 |
-| `useUserName.ts` | ローカルストレージに保存したユーザー名の管理 |
 | `useDailyFortunes.ts` | Postgres おみくじ運勢データの取得とオフライン静的フォールバック |
-| `useBirthdayQuiz.ts` | Postgres クイズデータ（`birthday_quizzes` & `quiz_questions`）の動的取得とフォールバック |
 | `useMemoryDecks.ts` | Postgres 神経衰弱デッキ（`memory_card_decks`）の取得とフォールバック |
-| `useFestivalPacks.ts` | 13 祝祭日・季節テーマパック（`festival_packs`）の動的フェッチとフォールバック |
 
 **メディア系 Hooks**
 
 | Hook | 説明 |
 |------|------|
 | `useMusicPlayer.tsx` | 音楽プレーヤーの状態管理（Context Provider）。再生制御に加え `/api/music/resolve` 経由の楽曲プレビューに対応 |
-| `useSlideshow.ts` | スライドショー制御 |
 | `useVideoMessages.ts` | 動画メッセージ管理 |
 | `useAudioMessages.ts` | 音声メッセージ管理 |
 | `useVideoRecorder.ts` | 動画録画ロジック |
@@ -391,9 +385,6 @@ Three.js WebGL を活用したリッチな 3D インタラクティブ体験を�
 |------|------|
 | `useTheme.ts` | テーマ状態の管理・検出 |
 | `useMediaQuery.ts` | レスポンシブブレークポイント判定 |
-| `useSwipeGesture.ts` | スワイプジェスチャー検出 |
-| `useKeyboardShortcuts.ts` | キーボードショートカット |
-| `useUserName.ts` | ユーザー名の保持 |
 
 ---
 
@@ -408,7 +399,6 @@ Zustand を使ったグローバル状態管理レイヤーです。必要に応
 | `musicStore.ts` | 音楽プレーヤー設定の永続化（音量 / リピート / シャッフル）。再生状態そのものは `useMusicPlayer` が管理 |
 | `studyRoomStore.ts` | 勉強部屋のルーム情報、メンバー一覧、楽曲キュー、リクエスト一覧、ホスト状態 |
 | `ambientSoundStore.ts` | 個人環境音ミキサーのチャンネル音量（雨・カフェ・風鈴・暖炉）およびマスター音量 |
-| `gameStore.ts` | ゲームスコアやハイスコア管理 |
 | `uiStore.ts` | モーダル / トーストなど UI 状態 |
 | `index.ts` | 各ストアのエクスポート集約 |
 
@@ -452,19 +442,8 @@ React コンテキストや外部ライブラリのプロバイダをまとめ�
 | `types.ts` | 祝祭日パック・ルール関連の型定義 |
 | `validation.ts` | 祝祭日パック JSON スキーマ検証 |
 | `evaluator.ts` | 祝祭日の発生判定ロジック |
-| `parity.ts` | ロケール間のパリティ（有効性 / 内容）チェック |
+| `server.ts` | 祝祭日パックのサーバー側取得 |
 | `legacyAdapter.ts` | 旧フォーマットの祝祭日データを変換するアダプタ |
-
----
-
-### Reminders（`/lib/reminders/`）
-
-リマインダー配信ロジックです。
-
-| File | 説明 |
-|------|------|
-| `engine.ts` | リマインダー判定エンジン |
-| `durable.ts` | 永続化対応のリマインダースケジューラ |
 
 ---
 
@@ -485,12 +464,10 @@ React コンテキストや外部ライブラリのプロバイダをまとめ�
 | `/lib/export/` | 記念カード画像エクスポート。`keepsakeExporter.ts`（HTML5 Canvas / Retina 2x 高解像度 PNG 生成） |
 | `/lib/games/` | ゲームデータサーバー処理。`server.ts`（Postgres クイズ & 神経衰弱デッキ取得） |
 | `/lib/supabase/` | Supabase クライアントとクエリ関連ユーティリティ |
-| `/lib/music/` | 厳選楽曲（Cloudflare R2 + Supabase / Jamendo / SoundCloud）。`types.ts`（provider / reference / TrackLyrics 型）、`reference.ts`（`provider:trackId` の parse / serialize）、`lyrics.ts`（LRC タイムスタンプ解析・リアルタイム同期歌詞ヘルパー）、`presets.ts`（Jamendo プリセット）、`server.ts`（server-only の検索・解決） |
+| `/lib/music/` | 厳選楽曲（Cloudflare R2 + Supabase / SoundCloud）。`types.ts`（provider / reference 型）、`reference.ts`（`provider:trackId` の parse / serialize）、`lyrics.ts`（LRC タイムスタンプ解析・リアルタイム同期歌詞ヘルパー）、`server.ts`（server-only の検索・解決） |
 | `/lib/community/` | コミュニティ投稿のサーバー側処理。`server.ts`（投稿 + メディア + 楽曲）、`reply.ts`（誕生日スレッド返信） |
 | `/lib/birthday/` | 誕生日スレッド生成。`date.ts`（営業日 / タイムゾーン）、`thread.ts`（スレッド検索・生成・カバー選択） |
-| `/lib/animations/` | `variants.ts` による Framer Motion 用バリアント定義 |
-| `/lib/utils/` | 汎用ユーティリティ関数（`birthday.ts`, `media.ts`, `theme.ts`, `videoThumbnail.ts`） |
-| `/lib/validations/` | Zod を使ったバリデーションスキーマ |
+| `/lib/utils/` | 汎用ユーティリティ関数（`birthday.ts`, `media.ts`, `theme.ts`） |
 
 ---
 
@@ -498,7 +475,7 @@ React コンテキストや外部ライブラリのプロバイダをまとめ�
 
 | File | 説明 |
 |------|------|
-| `healthcheck.ts` | 稼働確認用エンドポイントのヘルパー |
+| `api-logger.ts` | API エラーの構造化ログ（内部情報をクライアントへ返さない） |
 | `share.ts` | Web Share API フォールバックを含むシェアヘルパー |
 | `time-capsule-client.ts` | クライアントからタイムカプセル API を呼び出すヘルパー |
 | `omikujiHistory.ts` | おみくじ履歴の永続化ヘルパー |
@@ -528,7 +505,7 @@ React コンテキストや外部ライブラリのプロバイダをまとめ�
 | File | 説明 |
 |------|------|
 | `themes.ts` | 季節・イベントごとのテーマ設定（色・背景・エフェクトなど） |
-| `music.ts` | デフォルト楽曲リスト（`lib/music/presets.ts` の Jamendo プリセットを整形）と ID 検索ヘルパー |
+| `music.ts` | デフォルト楽曲リスト（現在は空配列。キュレーションは Supabase `music_tracks` + R2 から取得）と ID 検索ヘルパー |
 
 ---
 
@@ -583,7 +560,6 @@ Vitest ベースの単体・統合テストと、E2E（Playwright）以外の検
 |------|------|
 | `BirthdayFeatures.test.tsx` | 誕生日機能（ケーキ・カウントダウン・バースデーメッセージ・ヒーロー） |
 | `GamesComponents.test.tsx` | ゲームコンポーネント（神経衰弱・パズル・バースデークイズ・バースデーカレンダー） |
-| `KeepsakeExportModal.test.tsx` | 想い出ポラロイド・記念メッセージカードの Retina 高解像度 PNG エクスポートモーダル |
 | `MessageForm.test.tsx` | メッセージ入力フォーム（バリデーション・楽曲添付・送信制御） |
 | `OmikujiModal.test.tsx` | 3D 想い出みくじモーダル（筒シェイク・運勢表示・ラッキーアイテム・保存） |
 | `PostPickerModal.test.tsx` | 掲示板スレッド選択モーダル（検索・ページネーション・選択イベント） |
@@ -636,7 +612,7 @@ CLI から実行する Node スクリプト群です。対応するテストは 
 | `collect-festival-snapshot.mjs` | 祝祭日カタログのスナップショット収集 |
 | `compare-festival-catalogs.mjs` | 祝祭日カタログの差分比較 |
 | `generate-data-manifest.mjs` | `data/generated/` のマニフェスト再生成 |
-| `local-healthcheck-mock.mjs` | CI の Supabase read-only 検証（psql attestation）をローカルで再現するモック |
+| `local-healthcheck-mock.mjs` | CI の Supabase 検証をローカルで再現するモック |
 
 ---
 
