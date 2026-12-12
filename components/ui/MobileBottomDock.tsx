@@ -8,8 +8,9 @@ import { useUIStore } from '@/lib/stores/uiStore'
 import { useMusicPlayer } from '@/lib/hooks/useMusicPlayer'
 import { useToast } from '@/components/ui/Toast'
 import { buildLineShareUrl } from '@/lib/share'
-import { Disc3, LoaderCircle, Mic, Music, Pause, Play, Search, SkipBack, SkipForward, Volume1, Volume2, VolumeX } from 'lucide-react'
+import { LoaderCircle, Mic, Pause, Play, Search, SkipBack, SkipForward, Volume1, Volume2, VolumeX } from 'lucide-react'
 import { Icon } from './Icon'
+import { VinylArtwork } from './VinylArtwork'
 
 const SongPickerModal = dynamic(() => import('@/components/community/SongPickerModal'), { ssr: false })
 const LyricsDrawer = dynamic(() => import('@/components/ui/LyricsDrawer'), { ssr: false })
@@ -237,16 +238,14 @@ export function MobileBottomDock() {
               aria-expanded={showMusicList}
               aria-controls={musicListId}
             >
-              <div
-                className="relative flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-950/10 bg-amber-50/50 text-[#D95D39] shadow-inner"
-              >
-                {currentTrack && 'albumImage' in currentTrack && typeof currentTrack.albumImage === 'string' ? (
-                  <img src={currentTrack.albumImage} alt="" className="w-full h-full object-cover" />
-                ) : isPlaying ? (
-                  <Disc3 className="h-6 w-6 motion-safe:animate-[spin_8s_linear_infinite]" aria-hidden="true" />
-                ) : (
-                  <Music className="h-5 w-5 opacity-80" aria-hidden="true" />
-                )}
+              <div className="flex h-11 w-11 mr-3 flex-shrink-0 items-center">
+                <VinylArtwork
+                  className="h-11 w-11"
+                  artworkUrl={currentTrack && 'albumImage' in currentTrack && typeof currentTrack.albumImage === 'string' ? currentTrack.albumImage : null}
+                  isPlaying={isPlaying}
+                  artworkFailed={false}
+                  onArtworkError={() => {}}
+                />
                 {isPlaying && (
                   <div className="absolute inset-x-0 bottom-0.5 flex items-end justify-center gap-0.5 h-2 px-1" aria-hidden="true">
                     <span className="w-0.5 bg-[#D95D39] rounded-full animate-soundbar-1" />

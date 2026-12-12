@@ -19,6 +19,8 @@ interface ModalProps {
   centered?: boolean
   scrollBehavior?: 'inside' | 'outside'
   variant?: 'default' | 'music'
+  titleClassName?: string
+  descriptionClassName?: string
   initialFocusRef?: RefObject<HTMLElement | null>
 }
 
@@ -49,6 +51,8 @@ export default function Modal({
   centered = true,
   scrollBehavior = 'inside',
   variant = 'default',
+  titleClassName,
+  descriptionClassName,
   initialFocusRef,
 }: ModalProps) {
   const { t } = useLanguage()
@@ -202,7 +206,7 @@ export default function Modal({
           ref={modalRef}
           style={{
             background: variant === 'music' ? '#FFFFFF' : '#FFF9F3',
-            border: variant === 'music' ? '2px solid #D4B08C' : '3px solid #D4B08C',
+            border: variant === 'music' ? '2px solid var(--music-border)/70' : '3px solid #D4B08C',
             borderRadius: '16px',
             boxShadow: variant === 'music' ? '0 12px 30px rgba(133, 77, 39, 0.18)' : '8px 8px 0 #D4B08C',
             maxHeight: '92dvh',
@@ -224,13 +228,13 @@ export default function Modal({
           {/* ヘッダー */}
           {(title || showCloseButton) && (
             <div 
-              className="p-3.5 sm:p-5 flex justify-between items-center border-b-2 border-[#D4B08C]"
+              className={`p-3.5 sm:p-5 flex justify-between items-center border-b-2 ${variant === 'music' ? 'border-[var(--music-border)]/50' : 'border-[#D4B08C]'}`}
             >
               <div className="min-w-0">
                 {title && (
                   <h2
                     id="modal-title"
-                    className="m-0 text-[1.35rem] font-bold text-[#854D27] font-heading text-wrap-balance"
+                    className={`m-0 text-[1.35rem] font-bold text-wrap-balance ${variant === 'music' ? 'font-body text-[var(--music-text)]' : 'font-heading text-[#854D27]'} ${titleClassName ?? ''}`}
                   >
                     {title}
                   </h2>
@@ -238,7 +242,7 @@ export default function Modal({
                 {description && (
                   <p
                     id="modal-description"
-                    className="mt-1 text-[0.85rem] text-[#854D27]/70"
+                    className={`mt-1 text-[0.85rem] ${variant === 'music' ? 'text-[var(--music-text-muted)] font-body' : 'text-[#854D27]/70'} ${descriptionClassName ?? ''}`}
                   >
                     {description}
                   </p>
@@ -247,10 +251,14 @@ export default function Modal({
               {showCloseButton && (
                 <button
                   onClick={onClose}
-                  className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer text-[#854D27] hover:bg-[#F3E5D8] active:scale-[0.96] transition rounded-lg focus-visible:ring-2 focus-visible:ring-[#854D27] motion-reduce:active:scale-100"
+                  className={`p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer active:scale-[0.96] transition rounded-lg focus-visible:ring-2 motion-reduce:active:scale-100 ${
+                    variant === 'music'
+                      ? 'text-[var(--music-text-muted)] hover:bg-[var(--music-surface)] hover:text-[var(--music-text)] focus-visible:ring-[var(--music-accent)]'
+                      : 'text-[#854D27] hover:bg-[#F3E5D8] focus-visible:ring-[#854D27]'
+                  }`}
                   aria-label={t('close')}
                 >
-                  <Icon name="X" size={22} className="text-[#854D27]" aria-hidden="true" />
+                  <Icon name="X" size={22} className={variant === 'music' ? 'text-[var(--music-text-muted)]' : 'text-[#854D27]'} aria-hidden="true" />
                 </button>
               )}
             </div>

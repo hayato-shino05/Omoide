@@ -358,6 +358,7 @@
   "slide",
   "slideshow",
   "songClear",
+  "songEmptyHint",
   "songNotFound",
   "songSearchButton",
   "songSearchFailed",

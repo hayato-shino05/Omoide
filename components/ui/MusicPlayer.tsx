@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback, useRef, type KeyboardEvent } f
 import dynamic from 'next/dynamic'
 import {
   Music,
-  Disc3,
   Play,
   Pause,
   SkipBack,
@@ -20,6 +19,7 @@ import {
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useMusicPlayer } from '@/lib/hooks/useMusicPlayer'
 import { useToast } from '@/components/ui/Toast'
+import { VinylArtwork } from '@/components/ui/VinylArtwork'
 
 const SongPickerModal = dynamic(() => import('@/components/community/SongPickerModal'), { ssr: false })
 const LyricsDrawer = dynamic(() => import('@/components/ui/LyricsDrawer'), { ssr: false })
@@ -153,23 +153,13 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
 
         {/* 左ゾーン: アートワーク ＋ 音波インジケーター ＋ 楽曲情報 */}
         <div className="flex items-center gap-3.5 min-w-0 flex-1 basis-64 max-w-xs lg:max-w-sm">
-          <div
-            className="relative w-14 h-14 flex-shrink-0 rounded-xl overflow-hidden border border-amber-950/10 bg-amber-50/50 flex items-center justify-center text-[#D95D39] shadow-inner"
-            aria-hidden="true"
-          >
-            {isSafeHttpsUrl(artworkUrl) && artworkFailedFor !== currentTrack?.id ? (
-              <img
-                src={artworkUrl}
-                alt=""
-                className="h-full w-full object-cover"
-                onError={() => setArtworkFailedFor(currentTrack?.id ?? null)}
-              />
-            ) : isPlaying ? (
-              <Disc3 className="w-7 h-7 text-[#D95D39] motion-safe:animate-[spin_8s_linear_infinite]" />
-            ) : (
-              <Music className="w-6 h-6 text-[#D95D39]/80" />
-            )}
-          </div>
+          <VinylArtwork
+            className="w-14 h-14 mr-4"
+            artworkUrl={isSafeHttpsUrl(artworkUrl) && artworkFailedFor !== currentTrack?.id ? artworkUrl : null}
+            isPlaying={isPlaying}
+            artworkFailed={artworkFailedFor === currentTrack?.id}
+            onArtworkError={() => setArtworkFailedFor(currentTrack?.id ?? null)}
+          />
 
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
@@ -365,7 +355,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
             aria-label={t('selectMusic')}
             className="min-h-[44px] px-4 py-2 inline-flex items-center gap-2 rounded-xl bg-amber-50/60 border border-amber-950/15 text-xs font-semibold text-slate-800 hover:bg-[#D95D39]/10 hover:border-[#D95D39]/40 hover:text-[#D95D39] active:scale-[0.96] cursor-pointer transition shadow-xs disabled:opacity-60 disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden whitespace-nowrap"
           >
-            <Disc3 className="w-4 h-4 text-[#D95D39] shrink-0" aria-hidden="true" />
+            <Music className="w-4 h-4 text-[#D95D39] shrink-0" aria-hidden="true" />
             <span>{isCommitting ? t('loading') : t('selectMusic')}</span>
           </button>
         </div>

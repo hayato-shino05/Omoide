@@ -107,6 +107,11 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
 }
 
+/* 音楽系モーダルなど、見出しを本文書体で統一したい面では font-body を付ける */
+:is(h1, h2, h3, h4, h5, h6).font-body {
+  font-family: var(--font-body);
+}
+
 h1 {
   font-size: var(--text-3xl);
   color: var(--theme-primary);
@@ -825,6 +830,26 @@ body.theme-bunka {
   /* カウントダウンカードの極小画面用余白調整 */
   .countdown-card-wrapper {
     margin-top: -10px !important;
+  }
+}
+
+/* ===== レコード盤回転アニメーション ===== */
+@keyframes omoide-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: omoide-vinyl-spin 2.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl-spin {
+    animation: none !important;
   }
 }
 

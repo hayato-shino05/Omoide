@@ -346,6 +346,7 @@
     "slide": "スライド {index}",
     "slideshow": "スライドショー",
     "songClear": "曲をクリア",
+    "songEmptyHint": "別のキーワードを試すか、検索をクリアしてください。",
     "songNotFound": "曲が見つかりません",
     "songSearchButton": "検索",
     "songSearchFailed": "曲の検索に失敗しました。もう一度お試しください。",

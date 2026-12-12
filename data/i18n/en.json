@@ -346,6 +346,7 @@
     "slide": "Slide {index}",
     "slideshow": "Slideshow",
     "songClear": "Clear song",
+    "songEmptyHint": "Try another keyword or clear the search.",
     "songNotFound": "No songs found",
     "songSearchButton": "Search",
     "songSearchFailed": "Failed to search songs. Please try again.",
