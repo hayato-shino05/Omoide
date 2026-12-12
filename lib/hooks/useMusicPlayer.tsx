@@ -3,6 +3,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
 import { useMusicStore } from '@/lib/stores/musicStore'
+import { useOptionalLanguage } from '@/lib/i18n/LanguageContext'
+import { translate, DEFAULT_LOCALE } from '@/lib/i18n/resolveLocale'
 
 export interface Track {
   id: string
@@ -64,6 +66,9 @@ export interface UseMusicPlayerReturn {
 const MusicPlayerContext = createContext<UseMusicPlayerReturn | undefined>(undefined)
 
 function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
+  const language = useOptionalLanguage()
+  const playbackErrorMessage = translate(language?.language ?? DEFAULT_LOCALE, 'soundPlaybackError', DEFAULT_LOCALE)
+  const loadErrorMessage = translate(language?.language ?? DEFAULT_LOCALE, 'soundLoadError', DEFAULT_LOCALE)
   const [tracks, setTracks] = useState<Track[]>(customTracks || DEFAULT_TRACKS)
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -371,7 +376,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
     const handleError = () => {
       setIsPlaying(false)
       setIsLoading(false)
-      setPlaybackError('Unable to play this track.')
+      setPlaybackError(playbackErrorMessage)
     }
 
     audio.addEventListener('timeupdate', handleTimeUpdate)
@@ -394,7 +399,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       audio.src = ''
       audioRef.current = null
     }
-  }, [])
+  }, [playbackErrorMessage])
 
   useEffect(() => {
     const audio = audioRef.current
@@ -422,10 +427,10 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
         if (sourceGenerationRef.current !== sourceGeneration || playbackRequestRef.current !== playbackRequest || audioRef.current !== audio) return
         setIsPlaying(false)
         setIsLoading(false)
-        setPlaybackError('Unable to play this track.')
+        setPlaybackError(playbackErrorMessage)
       })
     }
-  }, [currentTrackIndex, currentTrack])
+  }, [currentTrackIndex, currentTrack, playbackErrorMessage])
 
   const play = useCallback(() => {
     const audio = audioRef.current
@@ -442,9 +447,9 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       if (sourceGenerationRef.current !== sourceGeneration || playbackRequestRef.current !== playbackRequest || audioRef.current !== audio) return
       setIsPlaying(false)
       setIsLoading(false)
-      setPlaybackError('Unable to play this track.')
+      setPlaybackError(playbackErrorMessage)
     })
-  }, [currentTrack])
+  }, [currentTrack, playbackErrorMessage])
 
   const pause = useCallback(() => {
     playbackRequestRef.current += 1
@@ -639,12 +644,12 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       previewReferenceRef.current = null
       setIsPlaying(false)
       setIsLoading(false)
-      setPlaybackError(error instanceof Error ? error.message : 'Unable to play this preview.')
+      setPlaybackError(error instanceof Error && error.message ? error.message : playbackErrorMessage)
     } finally {
       window.clearTimeout(timeoutId)
       if (previewAbortRef.current === controller) previewAbortRef.current = null
     }
-  }, [])
+  }, [playbackErrorMessage])
 
   const commitReference = useCallback(async (reference: string): Promise<boolean> => {
     const normalizedReference = reference.trim()
@@ -675,7 +680,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
         typeof resolved.streamUrl !== 'string' ||
         !resolved.streamUrl.startsWith('https://')
       ) {
-        throw new Error('Unable to load this track.')
+        throw new Error(loadErrorMessage)
       }
 
       const nextTrack: Track = {
@@ -717,7 +722,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
           if (sourceGenerationRef.current !== sourceGeneration || playbackRequestRef.current !== playbackRequest) return
           setIsPlaying(false)
           setIsLoading(false)
-          setPlaybackError('Unable to play this track.')
+          setPlaybackError(playbackErrorMessage)
         })
       } else {
         setIsPlaying(true)
@@ -725,14 +730,14 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
       return true
     } catch (error) {
       if (!controller.signal.aborted) {
-        setPlaybackError(error instanceof Error ? error.message : 'Unable to load this track.')
+        setPlaybackError(error instanceof Error && error.message ? error.message : loadErrorMessage)
       }
       return false
     } finally {
       window.clearTimeout(timeoutId)
       setIsLoading(false)
     }
-  }, [])
+  }, [loadErrorMessage, playbackErrorMessage])
 
   const retry = useCallback(() => {
     if (!currentTrack) return
