@@ -20,15 +20,20 @@ export function isOfflineFallbackAllowed(): boolean {
 
 /**
  * サーバーサイドでSupabase接続環境変数が設定されているか判定
+ * 本番ではサービスロールキーまで必須（anon キーだけでは fail-closed にならない）
  */
 export function isServerSupabaseConfigured(): boolean {
   const { url, serviceRoleKey, anonKey } = getServerConfig()
-  return Boolean(url && (serviceRoleKey || anonKey) && url !== 'https://placeholder.supabase.co')
+  const hasUrl = Boolean(url && url !== 'https://placeholder.supabase.co')
+  if (process.env.NODE_ENV === 'production') {
+    return Boolean(hasUrl && serviceRoleKey)
+  }
+  return Boolean(hasUrl && (serviceRoleKey || anonKey))
 }
 
 /**
  * サーバーサイド専用の特権・保護されたSupabaseクライアントを取得
- * SERVICE_ROLE_KEYが利用可能な場合はそれを優先し、未設定時はANON_KEYをフォールバックとして使用
+ * SERVICE_ROLE_KEYが利用可能な場合はそれを優先し、開発ではANON_KEYをフォールバックとして使用
  */
 export function getServiceSupabase(): SupabaseClient {
   if (serviceClientInstance) {
@@ -37,9 +42,15 @@ export function getServiceSupabase(): SupabaseClient {
 
   const { url, serviceRoleKey, anonKey } = getServerConfig()
 
-  // 本番で URL 未設定のままプレースホルダへ接続すると、原因の分からないネットワークエラーになるため早期に失敗させる
-  if (process.env.NODE_ENV === 'production' && (!url || url === 'https://placeholder.supabase.co')) {
-    throw new Error('Supabase のサーバー設定が不足しています: NEXT_PUBLIC_SUPABASE_URL が必要です')
+  // 本番で設定が欠けているままプレースホルダへ接続すると、原因の分からないネットワークエラーや
+  // anon 権限での部分動作になるため、早期に明確な例外で失敗させる
+  if (process.env.NODE_ENV === 'production') {
+    if (!url || url === 'https://placeholder.supabase.co') {
+      throw new Error('Supabase のサーバー設定が不足しています: NEXT_PUBLIC_SUPABASE_URL が必要です')
+    }
+    if (!serviceRoleKey) {
+      throw new Error('Supabase のサーバー設定が不足しています: SUPABASE_SERVICE_ROLE_KEY が必要です')
+    }
   }
 
   const effectiveUrl = url || 'https://placeholder.supabase.co'
