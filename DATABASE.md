@@ -75,7 +75,7 @@ migration の適用後に `supabase/seed.sql`（または `database/seed.sql`）
 
 `post_replies.post_id` は `bulletin_posts.id` を参照し、親投稿を削除すると返信も削除されます。`time_capsule_access_codes.capsule_id` は `time_capsules.id` を参照し、親カプセルを削除するとコード行も削除されます。`bulletin_posts.likes` は `0` 以上を `CHECK` 制約で強制し、直接の `UPDATE` を許可せず `increment_bulletin_post_likes` 経由でのみ加算します。
 
-楽曲参照（`messages.music_track_id`, `post_replies.music_track_id`）は `<provider>:<trackId>` 形式の文字列です。provider は `jamendo`、`soundcloud`、または `omoide` で、それぞれ正規の保存形式は `jamendo:<id>` / `soundcloud:<id>` / `omoide:<id>` です。
+楽曲参照（`messages.music_track_id`, `post_replies.music_track_id`、`bulletin_posts.music_track_id`）は `<provider>:<trackId>` 形式の文字列です。provider は `soundcloud` または `omoide` で、正規の保存形式は `soundcloud:<id>` / `omoide:<id>`（Jamendo プロバイダは廃止済み）です。裸の数値 ID は `omoide:<id>` として解釈されます。
 
 ---
 

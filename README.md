@@ -20,28 +20,23 @@
   <img src="https://img.shields.io/badge/%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4-Vercel-black?logo=vercel" alt="Vercel デプロイ">
 </p>
 
-## 目次
-
-1. [概要](#概要)
-2. [主な機能](#主な機能)
-3. [このプロジェクトでできること](#このプロジェクトでできること)
-4. [技術スタック](#技術スタック)
-5. [動作環境](#動作環境)
-6. [使い方](#使い方)
-7. [デプロイ](#デプロイ)
-8. [セキュリティ](#セキュリティ)
-9. [プロジェクト構成](#プロジェクト構成)
-10. [npm スクリプト](#npm-スクリプト)
-11. [関連ドキュメント](#関連ドキュメント)
-12. [コントリビューション](#コントリビューション)
-13. [ライセンス](#ライセンス)
-
 ## 概要
 
 `Omoide`（スローガン：**Omoide Bako / 想い出箱**）は、大切な人の誕生日や記念日を「覚える」「祝う」「記録する」「分かち合う」ためのインタラクティブな Web アプリケーションです。
 
 <p align="center">
   <img src="./public/images/banners/banner_option_1_ghibli.jpg" alt="Omoide Bako Concept Illustration" width="100%">
+</p>
+
+## スクリーンショット
+
+|     |     |
+| --- | --- |
+| ![ホーム画面（デスクトップ）](./assets/screenshots/readme-home-desktop-1536.png) | ![リアルタイム歌詞ドロワー（デスクトップ）](./assets/screenshots/readme-home-lyrics-desktop-1536.png) |
+| **ホーム画面** | **リアルタイム歌詞** |
+
+<p align="center">
+  <img src="./assets/screenshots/readme-home-mobile-390.png" alt="ホーム画面（モバイル）" width="220">
 </p>
 
 誕生日カウントダウンや 2D/3D ケーキのろうそく吹き消し、Three.js による 3D おみくじ筒の回転・抽選演出、写真・動画アルバム、リアルタイムチャット、メッセージボード（寄せ書き）、フォトブース、タイムカプセル、ミニゲーム、そして日本の 13 の季節・祝祭日に合わせたテーマ演出を 1 つの温かい空間にまとめています。家族・友人・チームのためのオンライン記念日共有スペースとして活用できます。
@@ -57,7 +52,7 @@
 | `Timer` | リアルタイムカウントダウン | Supabase の誕生日データをもとに、次の誕生日や記念日までの残り時間を表示します。 |
 | `Cake` | インタラクティブケーキ | 2D/3D ケーキとマイク入力によるロウソク吹き消し演出に対応します。 |
 | `Scroll` | 3D 想い出みくじ & 日替わり運勢 | Three.js による 360 度回転・シェイク物理演算対応の 3D おみくじ筒。大吉〜半吉の 12 段階判定、祝詠（和歌・俳句）、縁・健・志・祝の 4 大運勢、ラッキーカラー・アイテム・幸運数を表示し、毎日の結果をローカルに記録します。 |
-| `Music` | ミュージックプレイヤー / リアルタイム歌詞 / 楽曲検索 | Cloudflare R2 および Supabase から配信されるキュレーション楽曲の再生、SoundCloud / Jamendo の楽曲検索（`/api/music/search`）とストリーム解決（`/api/music/resolve`）に対応します。LRC 形式のリアルタイム同期歌詞ドロワー（`LyricsDrawer`）、シャッフル（🔀）・リピート（🔁 全曲/1曲/オフ）再生、進行状況フィル付きシークバー、音量調整、および F5 リロード後も再生位置と楽曲を保持する状態永続化（Zustand + `localStorage`）を備えています。 |
+| `Music` | ミュージックプレイヤー / リアルタイム歌詞 / 楽曲検索 | Cloudflare R2 および Supabase から配信されるキュレーション楽曲の再生、SoundCloud の楽曲検索（`/api/music/search`）とストリーム解決（`/api/music/resolve`）に対応します。LRC 形式のリアルタイム同期歌詞ドロワー（`LyricsDrawer`）、シャッフル（🔀）・リピート（🔁 全曲/1曲/オフ）再生、進行状況フィル付きシークバー、音量調整、および F5 リロード後も再生位置と楽曲を保持する状態永続化（Zustand + `localStorage`）を備えています。 |
 
 ### メディア・思い出機能
 
@@ -156,7 +151,7 @@
 | Supabase Storage | メディアファイル保存 |
 | Supabase Realtime | リアルタイム購読 |
 | Next.js API Routes | API 境界 |
-| Jamendo API / SoundCloud API | 楽曲検索とストリーム解決（`lib/music/server.ts`） |
+| SoundCloud API | 楽曲検索とストリーム解決（`lib/music/server.ts`） |
 | Vercel Analytics | Web 解析 |
 | Vercel | ホスティング |
 
@@ -199,7 +194,6 @@ cp .env.example .env.local
 | 変数名 | 用途 |
 |--------|------|
 | `BIRTHDAY_SCHEDULER_SECRET` | バースデースレッド定期生成の認証。`POST /api/internal/birthday-scheduler` がリクエストヘッダー `x-birthday-scheduler-secret` と突き合わせます。デプロイ先と GitHub Actions に同じ値を設定してください。 |
-| `JAMENDO_CLIENT_ID` | Jamendo API のクライアント ID。楽曲検索に使います。未設定時は Jamendo 検索のみ無効で、プリセット再生には影響しません。 |
 | `SOUNDCLOUD_CLIENT_ID`, `SOUNDCLOUD_CLIENT_SECRET` | SoundCloud API の OAuth client credentials。SoundCloud の楽曲検索・ストリーム解決に使います。 |
 
 > サーバーサイド変数はクライアントバンドルに含めないでください。`.env.example` はプレースホルダー値のみ記載しています。実値は Vercel の環境変数や GitHub Actions の secret で管理します。

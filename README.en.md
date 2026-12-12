@@ -20,28 +20,23 @@
   <img src="https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel" alt="Deploy on Vercel">
 </p>
 
-## INDEX
-
-1. [ABOUT](#about)
-2. [FEATURES](#features)
-3. [VALUE](#value)
-4. [TECH STACK](#tech-stack)
-5. [ENVIRONMENT](#environment)
-6. [HOW TO USE](#how-to-use)
-7. [DEPLOY](#deploy)
-8. [SECURITY](#security)
-9. [PROJECT STRUCTURE](#project-structure)
-10. [NPM SCRIPTS](#npm-scripts)
-11. [DOCUMENTS](#documents)
-12. [CONTRIBUTING](#contributing)
-13. [LICENSE](#license)
-
 ## ABOUT
 
 `Omoide` (Slogan: **Omoide Bako**) is an interactive Web application for remembering, celebrating, documenting, and sharing birthdays and anniversaries.
 
 <p align="center">
   <img src="./public/images/banners/banner_option_1_ghibli.jpg" alt="Omoide Bako Concept Illustration" width="100%">
+</p>
+
+## SCREENSHOTS
+
+|     |     |
+| --- | --- |
+| ![Home screen (desktop)](./assets/screenshots/readme-home-desktop-1536.png) | ![Live lyrics drawer (desktop)](./assets/screenshots/readme-home-lyrics-desktop-1536.png) |
+| **Home screen** | **Live lyrics** |
+
+<p align="center">
+  <img src="./assets/screenshots/readme-home-mobile-390.png" alt="Home screen (mobile)" width="220">
 </p>
 
 Beyond birthday countdowns and 2D/3D cake candle-blowing, it brings together a Three.js interactive 3D Omikuji fortune cylinder, photo & video albums, real-time group chat, a message bulletin board, photo booth, digital time capsule, mini-games, and 13 dynamic seasonal & festival themes into a single warm and inviting space. It is designed to serve as a shared celebration sanctuary for families, friends, teams, or communities.
@@ -58,7 +53,7 @@ Beyond birthday countdowns and 2D/3D cake candle-blowing, it brings together a T
 | `Timer` | Real-time countdown | Shows the remaining time until the next birthday or milestone using Supabase data. |
 | `Cake` | Interactive cake | 2D/3D cake with microphone-enabled candle blowing interaction. |
 | `Scroll` | 3D Omikuji Fortune (Three.js) | Interactive 3D Japanese Omikuji cylinder with 360-degree orbit, haptic shake physics, bamboo stick reveal, Waka/Haiku poems, 4 life categories (Bond, Health, Wish, Blessing), and lucky items. |
-| `Music` | Music player, live lyrics, and song picker | Stream curated high-quality celebration music hosted on Cloudflare R2 + Supabase, or search across SoundCloud and Jamendo (`/api/music/search`, `/api/music/resolve`). Features a live synchronized LRC lyrics drawer (`LyricsDrawer`), playback controls (Shuffle 🔀, Repeat modes 🔁 all/one/off, custom progress-fill seekbar, volume control), and state persistence across page reloads (Zustand + `localStorage`). |
+| `Music` | Music player, live lyrics, and song picker | Stream curated high-quality celebration music hosted on Cloudflare R2 + Supabase, or search across SoundCloud (`/api/music/search`, `/api/music/resolve`). Features a live synchronized LRC lyrics drawer (`LyricsDrawer`), playback controls (Shuffle 🔀, Repeat modes 🔁 all/one/off, custom progress-fill seekbar, volume control), and state persistence across page reloads (Zustand + `localStorage`). |
 | `PartyPopper` | Visual effects | Displays confetti, fireworks, balloons, and seasonal particle effects. |
 
 ### MEDIA & KEEPSAKES
@@ -158,7 +153,7 @@ Beyond birthday countdowns and 2D/3D cake candle-blowing, it brings together a T
 | Supabase Storage | Media asset storage |
 | Supabase Realtime | Real-time messaging subscription |
 | Next.js API Routes | Serverless backend endpoints |
-| Jamendo API / SoundCloud API | Music search and stream resolution (`lib/music/server.ts`) |
+| SoundCloud API | Music search and stream resolution (`lib/music/server.ts`) |
 | Vercel Analytics | Web analytics |
 | Vercel | Hosting platform |
 
@@ -194,7 +189,6 @@ Among the variables in `.env.example`, `NEXT_PUBLIC_*` variables are public and 
 | Variable | Purpose |
 |----------|---------|
 | `BIRTHDAY_SCHEDULER_SECRET` | Shared secret for the daily birthday-thread scheduler. `POST /api/internal/birthday-scheduler` compares the request header `x-birthday-scheduler-secret` against this value. Set the same value in the deployment environment and GitHub Actions. |
-| `JAMENDO_CLIENT_ID` | Jamendo API client ID used for music search. When unset, only Jamendo search is disabled; the curated presets still play. |
 | `SOUNDCLOUD_CLIENT_ID`, `SOUNDCLOUD_CLIENT_SECRET` | SoundCloud OAuth client credentials used to search and resolve SoundCloud streams. |
 
 > Do not put server-only variables into the client bundle. `.env.example` only contains placeholder values; store real values in Vercel environment variables or GitHub Actions secrets.
