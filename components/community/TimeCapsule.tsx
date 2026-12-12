@@ -529,7 +529,7 @@ export function TimeCapsule() {
                 value={accessCodeInput}
                 onChange={(event) => setAccessCodeInput(event.target.value)}
                 placeholder="123 456"
-                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D4B08C] bg-white px-3 py-2 font-mono text-xs text-[#854D27]"
+                className="mt-1 min-h-[44px] w-full rounded-xl border border-[#D4B08C] bg-[#FFFDF9] px-3 py-2 font-mono text-xs text-[#854D27]"
               />
             </label>
             <p className="text-[11px] text-[#854D27]/70">{t('timeCapsuleAccessCodeHint')}</p>
@@ -671,7 +671,7 @@ export function TimeCapsule() {
               <p className="font-bold">{t('timeCapsuleInviteTitle')}</p>
               <p>{t('timeCapsuleInviteDescription')}</p>
               <div className="flex items-center gap-2">
-                <code className="min-w-0 flex-1 rounded-lg bg-white px-2 py-1 font-mono text-[11px] select-all">
+                <code className="min-w-0 flex-1 rounded-lg bg-[#FFFDF9] px-2 py-1 font-mono text-[11px] select-all">
                   {inviteAccess.accessCode}
                 </code>
                 <button
@@ -698,7 +698,7 @@ export function TimeCapsule() {
               value={sender}
               onChange={(e) => setSender(e.target.value)}
               placeholder={t('yourName')}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#D4B08C] text-base sm:text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-base sm:text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
             />
           </div>
 
@@ -713,7 +713,7 @@ export function TimeCapsule() {
               value={recipient}
               onChange={(e) => setRecipient(e.target.value)}
               placeholder={t('recipientExamplePlaceholder')}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
             />
           </div>
 
@@ -729,7 +729,7 @@ export function TimeCapsule() {
               value={unlockDate}
               min={formatLocalDate(new Date())}
               onChange={(e) => setUnlockDate(e.target.value)}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
             />
           </div>
 
@@ -745,7 +745,7 @@ export function TimeCapsule() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder={t('capsuleMessagePlaceholder')}
-              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
+              className="w-full min-h-[44px] px-3 py-2 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#854D27] focus:outline-none focus:ring-2 focus:ring-[#854D27]"
             />
           </div>
 

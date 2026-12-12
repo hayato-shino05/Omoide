@@ -121,7 +121,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
                     key={preset.id}
                     type="button"
                     onClick={() => applyPreset(preset.id)}
-                    className="px-3 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] border border-[#D4B08C] hover:border-[#854D27] text-xs text-[#854D27] transition text-center truncate font-semibold cursor-pointer shadow-2xs font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                    className="px-3 py-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF0E6] active:scale-[0.96] border border-[#D4B08C] hover:border-[#854D27] text-xs text-[#854D27] transition text-center truncate font-semibold cursor-pointer shadow-2xs font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                   >
                     {preset.name}
                   </button>
@@ -130,7 +130,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
             </div>
 
             {/* Master Volume Slider */}
-            <div className="mb-4 p-3.5 rounded-xl bg-white border border-[#D4B08C] shadow-2xs">
+            <div className="mb-4 p-3.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] shadow-2xs">
               <div className="flex items-center justify-between text-xs text-[#854D27] mb-2 font-body">
                 <span className="font-bold flex items-center gap-1.5">
                   <Volume2 size={14} className="text-[#B8431F]" />

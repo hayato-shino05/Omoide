@@ -308,7 +308,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
             {/* 4大運勢カテゴリ（縁・健・志・祝） */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 mb-5">
               {/* 1. 縁（絆・人間関係） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Heart" size={14} />
                   <span>{t('omikujiBondLabel')}</span>
@@ -319,7 +319,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
               </div>
 
               {/* 2. 健（健康・心身） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Sparkles" size={14} />
                   <span>{t('omikujiHealthLabel')}</span>
@@ -330,7 +330,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
               </div>
 
               {/* 3. 志（願い事・目標） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Star" size={14} />
                   <span>{t('omikujiWishLabel')}</span>
@@ -341,7 +341,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
               </div>
 
               {/* 4. 祝（誕生日の祝福） */}
-              <div className="bg-white/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
+              <div className="bg-[#FFFDF9]/80 border border-[#D4B08C]/60 rounded-xl p-3 shadow-xs">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-[#854D27] mb-1">
                   <Icon name="Cake" size={14} />
                   <span>{t('omikujiBlessingLabel')}</span>

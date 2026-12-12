@@ -108,7 +108,7 @@ function PomodoroSettingsDialog({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white hover:bg-[#FAF3EB] border border-[#D4B08C] text-[#854D27] transition cursor-pointer shadow-xs active:scale-95"
+            className="w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-[#FFFDF9] hover:bg-[#FAF3EB] border border-[#D4B08C] text-[#854D27] transition cursor-pointer shadow-xs active:scale-95"
           >
             <X size={18} />
           </button>
@@ -136,7 +136,7 @@ function PomodoroSettingsDialog({
                   className={`p-2.5 sm:p-3 rounded-xl text-left border-2 transition cursor-pointer text-xs font-body min-h-[44px] ${
                     isSelected
                       ? 'bg-[#B8431F] text-white border-[#854D27] shadow-[2px_2px_0_#854D27]'
-                      : 'bg-white text-[#854D27] border-[#D4B08C] hover:bg-[#FAF3EB] shadow-xs'
+                      : 'bg-[#FFFDF9] text-[#854D27] border-[#D4B08C] hover:bg-[#FAF3EB] shadow-xs'
                   }`}
                 >
                   <div className="font-bold truncate">{t(preset.nameKey)}</div>
@@ -156,7 +156,7 @@ function PomodoroSettingsDialog({
           </div>
 
           {/* 集中時間 */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D4B08C] shadow-xs">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] shadow-xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="p-1.5 rounded-lg bg-[#FAF0E6] text-[#B8431F]">
                 <BookOpen size={16} />
@@ -198,7 +198,7 @@ function PomodoroSettingsDialog({
           </div>
 
           {/* ひと息（短い休憩） */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D4B08C] shadow-xs">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] shadow-xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="p-1.5 rounded-lg bg-[#FAF0E6] text-[#2E7D6F]">
                 <Coffee size={16} />
@@ -240,7 +240,7 @@ function PomodoroSettingsDialog({
           </div>
 
           {/* 休息（長い休憩） */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-white border border-[#D4B08C] shadow-xs">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] shadow-xs">
             <div className="flex items-center gap-2 min-w-0">
               <div className="p-1.5 rounded-lg bg-[#FAF0E6] text-[#4A6572]">
                 <Sparkles size={16} />

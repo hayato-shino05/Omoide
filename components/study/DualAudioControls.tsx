@@ -59,7 +59,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-[#D4B08C] text-[#3D2314] shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4B08C] text-[#3D2314] shadow-2xs">
         {/* チャンネル1: 部屋BGM */}
         <div className="flex items-center gap-3 min-w-[220px] flex-1">
           {/* レコード盤アイコン */}

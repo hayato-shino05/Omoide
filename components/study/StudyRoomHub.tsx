@@ -262,7 +262,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsZenSoloOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] text-xs font-bold transition shadow-2xs cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF0E6] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] text-xs font-bold transition shadow-2xs cursor-pointer min-h-[44px]"
           >
             <Maximize2 size={15} className="text-[#B8431F]" />
             <span>{t('studySoloZen')}</span>
@@ -279,7 +279,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={t('studySearchPlaceholder')}
-            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border-2 border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] shadow-inner transition-colors font-body min-h-[44px]"
+            className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-[#FFFDF9] border-2 border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] shadow-inner transition-colors font-body min-h-[44px]"
           />
         </div>
 
@@ -288,7 +288,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           onClick={loadRooms}
           title={t('studyRefreshRooms')}
           aria-label={t('studyRefreshRooms')}
-          className="p-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] border-2 border-[#D4B08C] text-[#3D2314] transition shadow-xs active:scale-[0.96] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+          className="p-2.5 rounded-xl bg-[#FFFDF9] hover:bg-[#FAF0E6] border-2 border-[#D4B08C] text-[#3D2314] transition shadow-xs active:scale-[0.96] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
         >
           <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} />
         </button>
@@ -476,7 +476,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                     value={newRoomName}
                     onChange={(e) => setNewRoomName(e.target.value)}
                     placeholder={t('studyRoomNamePlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
                   />
                 </div>
 
@@ -489,7 +489,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                     value={newRoomDesc}
                     onChange={(e) => setNewRoomDesc(e.target.value)}
                     placeholder={t('studyRoomDescPlaceholder')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] resize-none font-body"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] resize-none font-body"
                   />
                 </div>
 
@@ -500,7 +500,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => setIsSongPickerOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] hover:border-[#3D2314] active:scale-[0.96] transition cursor-pointer font-body min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] hover:border-[#3D2314] active:scale-[0.96] transition cursor-pointer font-body min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
                   >
                     <span className="truncate">
                       {selectedTrackId ? t('studyTrackSelected', { id: selectedTrackId }) : t('studySelectTrack')}
@@ -533,7 +533,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
                       placeholder={t('studyEnterPasscode')}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] placeholder-[#854D27]/40 focus:outline-none focus:ring-2 focus:ring-[#854D27]/30 focus:border-[#3D2314] font-body min-h-[44px]"
                     />
                   </div>
                 )}
@@ -592,7 +592,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   setPasscodeError(false)
                 }}
                 placeholder={t('studyEnterPasscode')}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] focus:outline-none focus:border-[#3D2314] mb-2 font-body min-h-[44px]"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#FFFDF9] border border-[#D4B08C] text-xs text-[#3D2314] focus:outline-none focus:border-[#3D2314] mb-2 font-body min-h-[44px]"
               />
 
               {passcodeError && (

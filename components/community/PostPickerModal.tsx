@@ -477,7 +477,7 @@ export default function PostPickerModal({
                     className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center cursor-pointer transition duration-150 shrink-0 self-center ${
                       isSelected
                         ? 'bg-[#B8431F] text-white shadow-xs'
-                        : 'border border-[#D4B08C]/60 bg-white text-[#854D27]/40 hover:text-[#B8431F] hover:border-[#B8431F] hover:bg-orange-50'
+                        : 'border border-[#D4B08C]/60 bg-[#FFFDF9] text-[#854D27]/40 hover:text-[#B8431F] hover:border-[#B8431F] hover:bg-orange-50'
                     }`}
                     aria-label={isSelected ? t('postSelected') : t('selectPostTitle')}
                   >
@@ -507,7 +507,7 @@ export default function PostPickerModal({
                 <button
                   type="button"
                   onClick={handleClearQuery}
-                  className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#D4B08C] bg-white text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B8431F]"
+                  className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#D4B08C] bg-[#FFFDF9] text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#B8431F]"
                 >
                   {t('clear')}
                 </button>

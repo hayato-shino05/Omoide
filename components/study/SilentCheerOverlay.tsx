@@ -113,7 +113,7 @@ export const SilentCheerOverlay = React.memo(function SilentCheerOverlay() {
             className="absolute left-1/2 flex flex-col items-center -translate-x-1/2"
           >
             <CheerIcon type={cheer.cheer_type} />
-            <span className="mt-2 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white text-[#854D27] border-2 border-[#D4B08C] shadow-[2px_2px_0_#D4B08C] select-none whitespace-nowrap">
+            <span className="mt-2 px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#FFFDF9] text-[#854D27] border-2 border-[#D4B08C] shadow-[2px_2px_0_#D4B08C] select-none whitespace-nowrap">
               {cheer.sender_name}
             </span>
           </motion.div>

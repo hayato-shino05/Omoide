@@ -110,7 +110,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
                   value={goalInput}
                   onChange={(e) => setGoalInput(e.target.value)}
                   placeholder={t('studyGoalPlaceholder')}
-                  className="w-full pl-8 pr-3 py-1.5 text-xs font-body font-medium text-[#3D2314] bg-white border border-[#D4B08C] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D95D39]/40 min-h-[38px] placeholder:text-[#854D27]/40"
+                  className="w-full pl-8 pr-3 py-1.5 text-xs font-body font-medium text-[#3D2314] bg-[#FFFDF9] border border-[#D4B08C] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#D95D39]/40 min-h-[38px] placeholder:text-[#854D27]/40"
                   maxLength={60}
                 />
               </div>
@@ -174,7 +174,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
               className={`relative flex flex-col items-center justify-center p-3.5 rounded-2xl border transition text-center group ${
                 isMe
                   ? 'bg-[#FAF3EB] border-[#D95D39] shadow-[0_2px_10px_-2px_rgba(217,93,57,0.15)]'
-                  : 'bg-white border-[#D4B08C]/70 hover:bg-[#FAF6F0] hover:border-[#D4B08C] shadow-2xs'
+                  : 'bg-[#FFFDF9] border-[#D4B08C]/70 hover:bg-[#FAF6F0] hover:border-[#D4B08C] shadow-2xs'
               }`}
             >
               {/* Host Crown Badge */}

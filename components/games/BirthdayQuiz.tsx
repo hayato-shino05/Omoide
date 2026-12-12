@@ -201,7 +201,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
             const isCorrect = index === question.correctAnswer
             const showResult = selectedAnswer !== null
 
-            let stateClasses = 'bg-white/80 text-[#2C1810] border-[#D4B08C] hover:bg-white hover:border-[#854D27]'
+            let stateClasses = 'bg-white/80 text-[#2C1810] border-[#D4B08C] hover:bg-[#FFFDF9] hover:border-[#854D27]'
             let iconElement = null
 
             if (showResult) {

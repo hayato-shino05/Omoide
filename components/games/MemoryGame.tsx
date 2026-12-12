@@ -124,7 +124,7 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
                         ${
                           isSelected
                             ? 'bg-[#854D27] text-[#FFF9F3] border-[#854D27] shadow-[2px_2px_0_#D4B08C]'
-                            : 'bg-white/80 text-[#854D27] border-[#D4B08C] hover:bg-white'
+                            : 'bg-white/80 text-[#854D27] border-[#D4B08C] hover:bg-[#FFFDF9]'
                         }
                       `}
                     >
@@ -200,7 +200,7 @@ export function MemoryGame({ onClose }: MemoryGameProps) {
             <button
               type="button"
               onClick={resetGame}
-              className="min-h-[44px] px-6 py-3 bg-white text-[#854D27] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:bg-[#FFF9F3] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-6 py-3 bg-[#FFFDF9] text-[#854D27] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:bg-[#FFF9F3] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               テーマ変更
             </button>

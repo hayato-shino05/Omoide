@@ -96,7 +96,7 @@ export function PhotoGallery({ filterTag }: PhotoGalleryProps) {
               className={`min-h-11 px-4 py-2 font-bold text-xs sm:text-sm tracking-wide rounded-md border-2 transition cursor-pointer shadow-xs ${
                 filter === type
                   ? 'bg-[#854D27] text-[#FFF9F3] border-[#854D27] shadow-sm'
-                  : 'bg-[#FFF9F3] text-[#854D27] border-[#D4B08C] hover:bg-white'
+                  : 'bg-[#FFF9F3] text-[#854D27] border-[#D4B08C] hover:bg-[#FFFDF9]'
               }`}
             >
               {type === 'all'

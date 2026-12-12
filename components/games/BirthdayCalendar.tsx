@@ -172,7 +172,7 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
                       ? 'bg-[#854D27] text-[#FFF9F3] border-[#854D27] shadow-[2px_2px_0_#D4B08C]'
                       : count > 0
                       ? 'bg-[#F3E5D8]/60 text-[#854D27] border-[#D4B08C] hover:bg-[#F3E5D8]'
-                      : 'bg-white/80 text-[#854D27]/80 border-[#D4B08C]/60 hover:bg-white'
+                      : 'bg-white/80 text-[#854D27]/80 border-[#D4B08C]/60 hover:bg-[#FFFDF9]'
                   }
                 `}
               >

@@ -215,7 +215,7 @@ export default function VideoRecorder({ birthdayPerson, onRecorded }: VideoRecor
             value={sender}
             onChange={(e) => setSender(e.target.value)}
             placeholder={t('yourName')}
-            className="w-full min-h-[44px] px-4 py-2 bg-white border-2 border-[#D4B08C] rounded-xl text-[#2C1810] placeholder-[#854D27]/50 focus:outline-none focus:ring-2 focus:ring-[#854D27] text-sm"
+            className="w-full min-h-[44px] px-4 py-2 bg-[#FFFDF9] border-2 border-[#D4B08C] rounded-xl text-[#2C1810] placeholder-[#854D27]/50 focus:outline-none focus:ring-2 focus:ring-[#854D27] text-sm"
           />
           {uploadError && (
             <p role="alert" className="text-red-700 text-sm font-medium">{uploadError}</p>

@@ -97,7 +97,7 @@ export function PomodoroRing({
           className={`flex items-center gap-1.5 p-1.5 rounded-full transition-colors ${
             isZen
               ? 'bg-stone-950/70 backdrop-blur-md border border-[#D4B08C]/35 shadow-lg'
-              : 'bg-white border-2 border-[#D4B08C] shadow-2xs'
+              : 'bg-[#FFFDF9] border-2 border-[#D4B08C] shadow-2xs'
           }`}
         >
           <button
@@ -154,7 +154,7 @@ export function PomodoroRing({
             onClick={onOpenSettings}
             aria-label={t('studyPomodoroSettings')}
             title={t('studyPomodoroSettings')}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition cursor-pointer"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-[#FFFDF9] hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition cursor-pointer"
           >
             <Sliders size={17} />
           </button>
@@ -239,7 +239,7 @@ export function PomodoroRing({
             type="button"
             onClick={onReset}
             aria-label={t('studyPomodoroReset')}
-            className="flex items-center justify-center w-11 h-11 rounded-full bg-white hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition cursor-pointer"
+            className="flex items-center justify-center w-11 h-11 rounded-full bg-[#FFFDF9] hover:bg-[#FAF3EB] text-[#3D2314] border-2 border-[#D4B08C] shadow-2xs active:scale-95 transition cursor-pointer"
           >
             <RotateCcw size={16} />
           </button>
