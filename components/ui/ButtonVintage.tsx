@@ -43,7 +43,7 @@ export const ButtonVintage = forwardRef<HTMLButtonElement, ButtonVintageProps>(
           shadow-[4px_4px_0_#D4B08C] hover:shadow-[5px_5px_0_#D4B08C] active:shadow-[1px_1px_0_#D4B08C]
           hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:scale-[0.96]
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF9F3]
-          transition-all duration-150 ease-out cursor-pointer select-none
+          transition duration-150 ease-out cursor-pointer select-none
           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none
           ${variantClasses[variant]}
           ${sizeClasses[size]}

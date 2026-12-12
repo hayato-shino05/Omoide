@@ -2,36 +2,13 @@
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import dynamic from 'next/dynamic'
-import {
-  Radio,
-  LogOut,
-  Share2,
-  Check,
-  Maximize2,
-  Lock,
-  Minus,
-  Disc3,
-  Volume2,
-  VolumeX,
-  Sliders,
-  Music,
-  Clock,
-  Play,
-  Pause,
-  RotateCcw,
-  SlidersHorizontal,
-  Shuffle,
-  SkipBack,
-  SkipForward,
-  Repeat,
-  Repeat1,
-  ListMusic,
-} from 'lucide-react'
+import { Radio, LogOut, Maximize2, Lock, Minus, Disc3, Volume2, VolumeX, Sliders, Music, Clock, Play, Pause, RotateCcw, SlidersHorizontal, Shuffle, SkipBack, SkipForward, Repeat, Repeat1, ListMusic } from 'lucide-react'
 import { useShallow } from 'zustand/react/shallow'
 import { useStudyRoomStore } from '@/lib/stores/studyRoomStore'
 import { useUIStore } from '@/lib/stores/uiStore'
 import { usePomodoro } from '@/lib/hooks/usePomodoro'
 import { useAmbientSoundStore } from '@/lib/stores/ambientSoundStore'
+import { Icon } from '@/components/ui/Icon'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useToast } from '@/components/ui/Toast'
 import { JAPAN_PRESET_TRACKS } from '@/lib/music/presets'
@@ -149,14 +126,18 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
     }
   }, [currentRoom?.host_id, userIdentifier, toast, t])
 
-  const changeRoomTrack = changeRoomTrackAction || (async () => {})
-  const sendSilentCheer = sendSilentCheerAction || (() => {})
-  const updatePresenceStatus = updatePresenceStatusAction || (async () => {})
-  const toggleShuffle = toggleRoomShuffleAction || (async () => {})
-  const cycleRepeat = cycleRoomRepeatModeAction || (async () => {})
-  const nextTrack = nextRoomTrackAction || (async () => {})
-  const prevTrack = prevRoomTrackAction || (async () => {})
-  const updatePlaybackState = updatePlaybackStateAction || (async () => {})
+  // コールバック依存を毎レンダーで作り直さないよう、フォールバックを安定参照にする
+  const noopAsync = useCallback(async () => {}, [])
+  const noop = useCallback(() => {}, [])
+
+  const changeRoomTrack = changeRoomTrackAction || noopAsync
+  const sendSilentCheer = sendSilentCheerAction || noop
+  const updatePresenceStatus = updatePresenceStatusAction || noopAsync
+  const toggleShuffle = toggleRoomShuffleAction || noopAsync
+  const cycleRepeat = cycleRoomRepeatModeAction || noopAsync
+  const nextTrack = nextRoomTrackAction || noopAsync
+  const prevTrack = prevRoomTrackAction || noopAsync
+  const updatePlaybackState = updatePlaybackStateAction || noopAsync
 
   // ホスト限定アクションの実行ラッパー（非ホスト時はトーストで案内）
   const handleHostAction = useCallback((action: () => void | Promise<void>) => {
@@ -348,7 +329,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
             onClick={() => setIsZenOpen(true)}
             aria-label={t('studyZenMode')}
             title={t('studyZenMode')}
-            className="flex items-center gap-1.5 px-3.5 sm:px-4 h-11 min-h-[44px] rounded-xl text-xs font-bold bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white border-2 border-[#854D27] shadow-[2px_2px_0_#854D27] transition-all cursor-pointer font-body focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+            className="flex items-center gap-1.5 px-3.5 sm:px-4 h-11 min-h-[44px] rounded-xl text-xs font-bold bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white border-2 border-[#854D27] shadow-[2px_2px_0_#854D27] transition cursor-pointer font-body focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
           >
             <Maximize2 size={15} />
             <span className="hidden sm:inline">{t('studyZenMode')}</span>
@@ -360,9 +341,9 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
             onClick={handleCopyLink}
             title={t('studyCopyInviteLink')}
             aria-label={t('studyCopyInviteLink')}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] transition-all shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] transition shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
           >
-            {isCopied ? <Check size={17} className="text-[#2E7D6F]" /> : <Share2 size={17} />}
+            <Icon name={isCopied ? 'CheckCircle2' : 'Share2'} size={17} className={isCopied ? 'text-[#2E7D6F]' : undefined} aria-hidden="true" />
           </button>
 
           {/* 最小化ボタン（BGMを維持したまま他の画面へ） */}
@@ -371,7 +352,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
             onClick={() => closeModal()}
             title={t('studyMinimizeRoom')}
             aria-label={t('studyMinimizeRoom')}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] transition-all shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] transition shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
           >
             <Minus size={18} />
           </button>
@@ -382,7 +363,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
             onClick={handleLeave}
             title={t('studyLeaveRoom')}
             aria-label={t('studyLeaveRoom')}
-            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-[0.96] text-rose-800 border border-rose-300 transition-all shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400"
+            className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-rose-50 hover:bg-rose-100 active:scale-[0.96] text-rose-800 border border-rose-300 transition shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-rose-400"
           >
             <LogOut size={17} />
           </button>
@@ -421,7 +402,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                     type="button"
                     onClick={() => setSongRequestModalOpen(true)}
                     aria-label={t('studySongRequests', { count: songRequests.length })}
-                    className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all font-body min-h-[38px] bg-white hover:bg-[#FAF0E6] text-[#5C3A21] border-[#D4B08C] shadow-2xs active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                    className="relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition font-body min-h-[38px] bg-white hover:bg-[#FAF0E6] text-[#5C3A21] border-[#D4B08C] shadow-2xs active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                   >
                     <ListMusic size={14} className="text-[#D95D39]" />
                     <span>{t('studySongRequests', { count: songRequests.length })}</span>
@@ -441,7 +422,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                       setIsSongPickerOpen(true)
                     }}
                     aria-label={t('studyRequestSong')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all font-body min-h-[38px] bg-[#2E7D6F] hover:bg-[#25665B] text-white border-[#1B4D44] shadow-2xs active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2E7D6F]/40"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition font-body min-h-[38px] bg-[#2E7D6F] hover:bg-[#25665B] text-white border-[#1B4D44] shadow-2xs active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#2E7D6F]/40"
                   >
                     <Music size={13} />
                     <span>{t('studyRequestSong')}</span>
@@ -457,7 +438,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                       setIsSongPickerOpen(true)
                     }}
                     aria-label={t('studyChangeSong')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all font-body min-h-[38px] bg-[#D95D39] hover:bg-[#C24E2B] text-white border-[#854D27] shadow-2xs active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition font-body min-h-[38px] bg-[#D95D39] hover:bg-[#C24E2B] text-white border-[#854D27] shadow-2xs active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                   >
                     <Music size={13} />
                     <span>{t('studyChangeSong')}</span>
@@ -542,7 +523,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                 }
                 aria-label={t('studyShuffle')}
                 aria-pressed={isRoomShuffle}
-                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border transition-all shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border transition shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isRoomShuffle
                     ? 'bg-[#D95D39] text-white border-[#854D27]'
                     : 'bg-white text-[#5C3A21] hover:bg-[#FAF0E6] border-[#D4B08C]'
@@ -562,7 +543,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                 disabled={!isHost}
                 title={!isHost ? t('studyHostOnlyTooltip') : t('studyPreviousTrack')}
                 aria-label={t('studyPreviousTrack')}
-                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] transition-all shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] transition shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isHost
                     ? 'active:scale-[0.96] cursor-pointer'
                     : 'opacity-60 cursor-not-allowed'
@@ -584,7 +565,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                     : t('play')
                 }
                 aria-label={isRoomPlaying ? t('pause') : t('play')}
-                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white border border-[#854D27] transition-all shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white border border-[#854D27] transition shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isHost
                     ? 'active:scale-[0.96] cursor-pointer'
                     : 'opacity-60 cursor-not-allowed'
@@ -600,7 +581,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                 disabled={!isHost}
                 title={!isHost ? t('studyHostOnlyTooltip') : t('studyNextTrack')}
                 aria-label={t('studyNextTrack')}
-                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] transition-all shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] transition shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isHost
                     ? 'active:scale-[0.96] cursor-pointer'
                     : 'opacity-60 cursor-not-allowed'
@@ -625,7 +606,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                 }
                 aria-label={t('repeat')}
                 aria-pressed={roomRepeatMode !== 'off'}
-                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border transition-all shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center justify-center w-11 h-11 min-w-[44px] min-h-[44px] rounded-xl border transition shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   roomRepeatMode !== 'off'
                     ? 'bg-[#2E7D6F] text-white border-[#1B4D44]'
                     : 'bg-white text-[#5C3A21] hover:bg-[#FAF0E6] border-[#D4B08C]'
@@ -648,7 +629,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
                 type="button"
                 onClick={() => setIsSoloMode(!isSoloMode)}
                 aria-label={isSoloMode ? t('unmute') : t('studySoloMuteRoom')}
-                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer active:scale-[0.96] font-body min-h-[44px] shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer active:scale-[0.96] font-body min-h-[44px] shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isSoloMode
                     ? 'bg-amber-100 text-amber-950 border-amber-300'
                     : 'bg-white hover:bg-[#FAF0E6] text-[#3D2314] border-[#D4B08C]'
@@ -681,7 +662,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               type="button"
               onClick={() => setAmbientMixerOpen(true)}
               aria-label={t('studyAmbientSounds')}
-              className={`flex items-center justify-between w-full px-3.5 py-2 rounded-xl text-xs font-bold border transition-all active:scale-[0.96] cursor-pointer font-body min-h-[44px] shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+              className={`flex items-center justify-between w-full px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-[0.96] cursor-pointer font-body min-h-[44px] shadow-2xs focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                 activeAmbientCount > 0 && isAmbientPlaying
                   ? 'bg-emerald-50 text-[#2E7D6F] border-[#2E7D6F]'
                   : 'bg-white text-[#3D2314] hover:bg-[#FAF0E6] border-[#D4B08C]'
@@ -706,7 +687,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               <button
                 type="button"
                 onClick={() => switchPomodoroMode('focus')}
-                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-body min-h-[38px] text-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer font-body min-h-[38px] text-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   mode === 'focus'
                     ? 'bg-[#D95D39] text-white shadow-xs'
                     : 'text-[#5C3A21] hover:bg-white/80'
@@ -717,7 +698,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               <button
                 type="button"
                 onClick={() => switchPomodoroMode('short_break')}
-                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-body min-h-[38px] text-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer font-body min-h-[38px] text-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   mode === 'short_break'
                     ? 'bg-[#2E7D6F] text-white shadow-xs'
                     : 'text-[#5C3A21] hover:bg-white/80'
@@ -728,7 +709,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               <button
                 type="button"
                 onClick={() => switchPomodoroMode('long_break')}
-                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer font-body min-h-[38px] text-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer font-body min-h-[38px] text-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   mode === 'long_break'
                     ? 'bg-[#4A6572] text-white shadow-xs'
                     : 'text-[#5C3A21] hover:bg-white/80'
@@ -759,7 +740,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               type="button"
               onClick={isPomodoroRunning ? pausePomodoro : startPomodoro}
               aria-label={isPomodoroRunning ? t('studyPomodoroPause') : t('studyPomodoroStart')}
-              className="flex-1 flex items-center justify-center gap-2 h-11 min-h-[44px] rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white font-bold text-xs shadow-xs active:scale-[0.96] transition-all cursor-pointer font-body focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+              className="flex-1 flex items-center justify-center gap-2 h-11 min-h-[44px] rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white font-bold text-xs shadow-xs active:scale-[0.96] transition cursor-pointer font-body focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
             >
               {isPomodoroRunning ? <Pause size={17} /> : <Play size={17} className="ml-0.5" />}
               <span>{isPomodoroRunning ? t('studyPomodoroPause') : t('studyPomodoroStart')}</span>
@@ -770,7 +751,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               onClick={resetPomodoro}
               aria-label={t('studyPomodoroReset')}
               title={t('studyPomodoroReset')}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] active:scale-[0.96] transition-all shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] active:scale-[0.96] transition shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
             >
               <RotateCcw size={17} />
             </button>
@@ -780,7 +761,7 @@ export const StudyRoomView = React.memo(function StudyRoomView({ roomId, onLeave
               onClick={() => setIsPomodoroSettingsOpen(true)}
               aria-label={t('studyPomodoroSettings')}
               title={t('studyPomodoroSettings')}
-              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] active:scale-[0.96] transition-all shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+              className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-white hover:bg-[#FAF0E6] text-[#3D2314] border border-[#D4B08C] active:scale-[0.96] transition shadow-2xs cursor-pointer focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
             >
               <SlidersHorizontal size={17} />
             </button>

@@ -27,7 +27,7 @@ export function BlowButton({ onClick, disabled, allCandlesBlown }: BlowButtonPro
       whileTap={{ scale: 0.96 }}
       onClick={onClick}
       disabled={disabled}
-      className="relative min-h-12 px-8 py-3.5 bg-gradient-to-r from-[#D95D39] via-[#C64C28] to-[#854D27] hover:brightness-110 text-lg sm:text-xl font-bold rounded-full shadow-xl border-2 border-[#D4B08C]/80 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition-all"
+      className="relative min-h-12 px-8 py-3.5 bg-gradient-to-r from-[#D95D39] via-[#C64C28] to-[#854D27] hover:brightness-110 text-lg sm:text-xl font-bold rounded-full shadow-xl border-2 border-[#D4B08C]/80 overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition"
     >
       {/* 和紙の風をイメージした光沢エフェクト */}
       <motion.div

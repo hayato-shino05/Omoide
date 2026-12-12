@@ -94,7 +94,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
               onClick={() => setIsSoloMode(!isSoloMode)}
               title={isSoloMode ? t('studyRoomBgm') : t('studySoloMuteRoom')}
               aria-label={isSoloMode ? t('studyRoomBgm') : t('studySoloMuteRoom')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
                 isSoloMode
                   ? 'bg-[#FAF0E6] text-[#D95D39] border border-[#D95D39]'
                   : 'bg-[#FFF9F3] text-[#3D2314] hover:bg-[#FAF0E6] border border-[#D4B08C]'
@@ -126,7 +126,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
               <button
                 type="button"
                 onClick={() => setIsSongPickerOpen(true)}
-                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D95D39] hover:bg-[#C24E2B] text-white active:scale-95 transition-all shadow-2xs cursor-pointer font-body min-h-[44px]"
+                className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#D95D39] hover:bg-[#C24E2B] text-white active:scale-95 transition shadow-2xs cursor-pointer font-body min-h-[44px]"
               >
                 {t('studyChangeSong')}
               </button>
@@ -140,7 +140,7 @@ export const DualAudioControls = React.memo(function DualAudioControls({ onHostC
             type="button"
             onClick={() => setIsMixerOpen(true)}
             aria-label={t('studyAmbientSounds')}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition-all active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border transition active:scale-95 shadow-2xs cursor-pointer font-body min-h-[44px] ${
               activeAmbientCount > 0 && isAmbientPlaying
                 ? 'bg-[#EBF7F2] text-[#2E7D6F] border-[#2E7D6F]'
                 : 'bg-[#FFF9F3] text-[#3D2314] hover:bg-[#FAF0E6] border border-[#D4B08C]'

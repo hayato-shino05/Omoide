@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createBirthdayReply } from '@/lib/community/reply'
 import { parseMusicTrackReference, toMusicTrackReference } from '@/lib/music/reference'
+import { logApiError } from '@/lib/api-logger'
 
 function parseText(value: unknown, maxLength: number): string | null {
   if (typeof value !== 'string') return null
@@ -20,7 +21,9 @@ export async function POST(request: NextRequest) {
   let body: unknown
   try {
     body = await request.json()
-  } catch {
+  } catch (error) {
+
+    logApiError('community.reply', error)
     return NextResponse.json({ error: '投稿内容が無効です' }, { status: 400 })
   }
   if (!body || typeof body !== 'object') return NextResponse.json({ error: '投稿内容が無効です' }, { status: 400 })
@@ -49,7 +52,9 @@ export async function POST(request: NextRequest) {
   try {
     const data = await createBirthdayReply({ postId, sender, content, musicTrackId })
     return NextResponse.json({ data }, { status: 201 })
-  } catch {
+  } catch (error) {
+
+    logApiError('community.reply', error)
     return NextResponse.json({ error: '返信を送信できません' }, { status: 500 })
   }
 }

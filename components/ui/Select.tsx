@@ -37,8 +37,8 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(
             id={selectId}
             disabled={disabled}
             className={`
-              w-full px-4 py-2.5 bg-white/10 dark:bg-stone-900/70 border rounded-xl text-white font-body min-h-[44px]
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] dark:focus-visible:ring-[#D4B08C] focus-visible:border-[#854D27]
+              w-full px-4 py-2.5 bg-white/10  border rounded-xl text-white font-body min-h-[44px]
+              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]  focus-visible:border-[#854D27]
               transition-colors duration-150 appearance-none cursor-pointer pr-10
               disabled:opacity-50 disabled:cursor-not-allowed
               ${error ? 'border-rose-400 focus-visible:ring-rose-400/25 focus-visible:border-rose-400' : 'border-[#D4B08C]/60 hover:border-[#D4B08C]'}

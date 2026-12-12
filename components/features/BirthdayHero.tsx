@@ -26,7 +26,7 @@ export function BirthdayHero({ person }: BirthdayHeroProps) {
         initial={false}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2, duration: 0.6 }}
-        className="text-5xl md:text-7xl font-extrabold text-center text-[#D95D39] dark:text-[#E76F51] tracking-tight"
+        className="text-5xl md:text-7xl font-extrabold text-center text-[#D95D39] tracking-tight"
       >
         {t('happyBirthday')}
       </motion.h1>

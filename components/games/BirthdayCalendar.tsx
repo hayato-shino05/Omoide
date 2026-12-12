@@ -67,7 +67,7 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
           type="button"
           onClick={prevMonth}
           aria-label={t('previousMonth')}
-          className="min-h-[44px] min-w-[44px] p-2 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer flex items-center justify-center shadow-[2px_2px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+          className="min-h-[44px] min-w-[44px] p-2 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer flex items-center justify-center shadow-[2px_2px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
         >
           <Icon name="ArrowLeft" size={20} />
         </button>
@@ -85,7 +85,7 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
           type="button"
           onClick={nextMonth}
           aria-label={t('nextMonth')}
-          className="min-h-[44px] min-w-[44px] p-2 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer flex items-center justify-center shadow-[2px_2px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+          className="min-h-[44px] min-w-[44px] p-2 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] rounded-lg cursor-pointer flex items-center justify-center shadow-[2px_2px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
         >
           <Icon name="ArrowRight" size={20} />
         </button>
@@ -115,7 +115,7 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
                 variants={cardVariants}
                 initial="initial"
                 animate="animate"
-                className="flex items-center gap-3.5 p-3.5 sm:p-4 bg-[#FFF9F3] border-2 border-[#D4B08C] rounded-xl shadow-[2px_2px_0_#D4B08C] transition-all hover:border-[#854D27]"
+                className="flex items-center gap-3.5 p-3.5 sm:p-4 bg-[#FFF9F3] border-2 border-[#D4B08C] rounded-xl shadow-[2px_2px_0_#D4B08C] transition hover:border-[#854D27]"
               >
                 {/* 日付バッジ */}
                 <div className="w-12 h-12 shrink-0 rounded-lg bg-[#854D27] text-[#FFF9F3] border border-[#D4B08C] flex flex-col items-center justify-center shadow-[1px_1px_0_#D4B08C]">
@@ -161,7 +161,7 @@ export function BirthdayCalendar({}: BirthdayCalendarProps) {
                 type="button"
                 onClick={() => setSelectedMonth(index)}
                 aria-pressed={isCurrentMonth}
-                className={`min-h-[44px] p-2 rounded-lg border-2 text-center cursor-pointer transition-all duration-150 flex flex-col items-center justify-center
+                className={`min-h-[44px] p-2 rounded-lg border-2 text-center cursor-pointer transition duration-150 flex flex-col items-center justify-center
                   focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none
                   ${
                     isCurrentMonth

@@ -76,11 +76,15 @@ export function createAuthenticatedClient(accessToken: string): SupabaseClient {
   })
 }
 
+let serviceClientInstance: SupabaseClient | null = null
+
 export function createServiceClient(): SupabaseClient {
+  if (serviceClientInstance) return serviceClientInstance
   const { url } = getConfig()
-  return createClient(url, getServiceKey(), {
+  serviceClientInstance = createClient(url, getServiceKey(), {
     auth: { persistSession: false, autoRefreshToken: false },
   })
+  return serviceClientInstance
 }
 
 export async function requireUser(request: Request): Promise<{ client: SupabaseClient; user: User }> {

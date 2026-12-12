@@ -349,7 +349,9 @@ export function TimeCapsule() {
   useEffect(() => {
     isMountedRef.current = true
     void fetchCapsules()
+    // 非表示タブではポーリングしない（30秒ごとのAPI・DB負荷を抑える）
     const interval = setInterval(() => {
+      if (document.hidden) return
       void fetchCapsules()
     }, 30000)
 
@@ -491,7 +493,7 @@ export function TimeCapsule() {
       <div className="flex rounded-xl bg-[#854D27]/10 p-1 mb-5 border border-[#D4B08C]">
         <button
           onClick={() => setActiveTab('view')}
-          className={`flex-1 min-h-[44px] py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+          className={`flex-1 min-h-[44px] py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
             activeTab === 'view'
               ? 'bg-[#854D27] text-[#FFF9F3] shadow-md'
               : 'text-[#854D27] hover:bg-[#854D27]/5'
@@ -501,7 +503,7 @@ export function TimeCapsule() {
         </button>
         <button
           onClick={() => setActiveTab('create')}
-          className={`flex-1 min-h-[44px] py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${
+          className={`flex-1 min-h-[44px] py-2 text-xs font-bold rounded-lg transition cursor-pointer ${
             activeTab === 'create'
               ? 'bg-[#854D27] text-[#FFF9F3] shadow-md'
               : 'text-[#854D27] hover:bg-[#854D27]/5'
@@ -555,7 +557,7 @@ export function TimeCapsule() {
               <button
                 type="button"
                 onClick={fetchCapsules}
-                className="px-4 py-2 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 transition-colors cursor-pointer"
               >
                 {t('retry')}
               </button>
@@ -573,7 +575,7 @@ export function TimeCapsule() {
               {capsules.map((capsule) => (
                 <div
                   key={capsule.id}
-                  className={`p-4 rounded-2xl border-2 transition-all ${
+                  className={`p-4 rounded-2xl border-2 transition ${
                     capsule.isUnlocked
                       ? 'bg-[#FFF9F3] border-[#D4B08C] shadow-md'
                       : 'bg-[#854D27]/5 border-dashed border-[#854D27]/40 opacity-90'
@@ -639,7 +641,7 @@ export function TimeCapsule() {
               <button
                 type="button"
                 onClick={() => setActiveTab('create')}
-                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 transition-all cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 transition-colors cursor-pointer"
               >
                 {t('timeCapsuleSeal')}
               </button>
@@ -774,7 +776,7 @@ export function TimeCapsule() {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full min-h-[44px] py-3 rounded-xl bg-[#854D27] text-[#FFF9F3] font-bold text-xs shadow-md hover:brightness-110 disabled:opacity-50 transition-all cursor-pointer"
+            className="w-full min-h-[44px] py-3 rounded-xl bg-[#854D27] text-[#FFF9F3] font-bold text-xs shadow-md hover:brightness-110 disabled:opacity-50 transition cursor-pointer"
           >
             {isSubmitting ? t('uploading') : submitSuccess ? t('sealedSuccess') : t('timeCapsuleSeal')}
           </button>

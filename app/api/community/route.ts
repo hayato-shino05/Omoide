@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createCommunitySubmission, type CommunitySubmissionInput } from '@/lib/community/server'
 import { parseMusicTrackReference, toMusicTrackReference } from '@/lib/music/reference'
 import { validateCommunityMediaFile } from '@/lib/validations/upload'
+import { logApiError } from '@/lib/api-logger'
 
 function normalizeMimeType(value: string): string {
   return value.split(';', 1)[0].trim().toLowerCase()
@@ -60,7 +61,9 @@ export async function POST(request: NextRequest) {
   let formData: FormData
   try {
     formData = await request.formData()
-  } catch {
+  } catch (error) {
+
+    logApiError('community.submit', error)
     return NextResponse.json({ error: '投稿内容が無効です' }, { status: 400 })
   }
 
@@ -70,7 +73,9 @@ export async function POST(request: NextRequest) {
 
     const data = await createCommunitySubmission(input)
     return NextResponse.json({ data }, { status: 201 })
-  } catch {
+  } catch (error) {
+
+    logApiError('community.submit', error)
     return NextResponse.json({ error: '投稿を送信できません' }, { status: 500 })
   }
 }

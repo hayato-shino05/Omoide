@@ -87,7 +87,7 @@ export default function Loading({
           <div className={`${sizeStyle.container} relative`}>
             <svg className="animate-spin" viewBox="0 0 50 50">
               <circle
-                className="stroke-amber-950/20 dark:stroke-white/20"
+                className="stroke-amber-950/20"
                 cx="25"
                 cy="25"
                 r="20"
@@ -123,7 +123,7 @@ export default function Loading({
     >
       {renderLoader()}
       {text ? (
-        <p className={`text-[#854D27] dark:text-amber-100 font-medium ${sizeStyle.text}`}>{text}</p>
+        <p className={`text-[#854D27]  font-medium ${sizeStyle.text}`}>{text}</p>
       ) : (
         <span className="sr-only">読み込み中...</span>
       )}

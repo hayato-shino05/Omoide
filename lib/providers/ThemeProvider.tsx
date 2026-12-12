@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, ReactNode } from 'react'
+import { createContext, useContext, useMemo, ReactNode } from 'react'
 import { useTheme } from '@/lib/hooks/useTheme'
 import type { ThemeName } from '@/types'
 import type { ThemeConfig } from '@/config/themes'
@@ -18,13 +18,17 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const themeState = useTheme()
-  
-  const contextValue: ThemeContextType = {
-    ...themeState,
-    currentTheme: themeState.theme,
-  }
 
-  return <ThemeContext.Provider value={contextValue}>{children}</ThemeContext.Provider>
+  // themeState は毎レンダーで新しい object を返すため、値が変わった時だけ参照を作り直す
+  const value = useMemo<ThemeContextType>(
+    () => ({
+      ...themeState,
+      currentTheme: themeState.theme,
+    }),
+    [themeState],
+  )
+
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }
 
 // テーマコンテキストを使用するフック

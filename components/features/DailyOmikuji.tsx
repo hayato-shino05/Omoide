@@ -8,7 +8,6 @@ import { useToast } from '@/components/ui/Toast'
 import { Icon } from '@/components/ui/Icon'
 import { OMIKUJI_DATA, OMIKUJI_FORTUNES, type OmikujiFortune } from '@/data/omikujiData'
 import { useDailyFortunes } from '@/lib/hooks/useDailyFortunes'
-import { generateOmikujiCardImage } from '@/lib/export/keepsakeExporter'
 import { LANGUAGE_COOKIE_NAME } from '@/lib/i18n/cookie'
 import { DEFAULT_LOCALE, translate } from '@/lib/i18n/resolveLocale'
 import type { Locale } from '@/lib/i18n/types'
@@ -131,6 +130,8 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
     if (!result || isExporting) return
     setIsExporting(true)
     try {
+      // 画像書き出しは重いので、保存操作時にだけ読み込む
+      const { generateOmikujiCardImage } = await import('@/lib/export/keepsakeExporter')
       const dataUrl = await generateOmikujiCardImage(result, {
         language: language === 'ja' ? 'ja' : 'en',
       })
@@ -205,7 +206,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
             <button
               onClick={handleDraw}
               disabled={isShaking}
-              className="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-sm shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-sm shadow-md transition cursor-pointer flex items-center justify-center gap-2"
             >
               <Icon name="Sparkles" size={20} />
               <span>{isShaking ? t('omikujiDrawing') : t('omikujiDraw')}</span>
@@ -382,7 +383,7 @@ export function DailyOmikuji({ fortunes: propFortunes }: DailyOmikujiProps = {})
                 type="button"
                 onClick={handleSaveCard}
                 disabled={isExporting}
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-2"
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#854D27] via-[#A05D30] to-[#854D27] hover:brightness-110 disabled:opacity-50 text-[#FFF9F3] font-bold text-xs shadow-md transition cursor-pointer flex items-center justify-center gap-2"
               >
                 <Icon name="Download" size={16} />
                 <span>{isExporting ? t('exportingImage') : t('omikujiSaveCard')}</span>

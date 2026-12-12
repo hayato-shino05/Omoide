@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createCommunityMediaUploadToken, createServiceClient } from '@/lib/time-capsule/server'
 import { getMediaKind, isCommunityMediaMimeType, MEDIA_EXTENSIONS, MAX_COMMUNITY_MEDIA_SIZE } from '@/lib/validations/upload'
+import { logApiError } from '@/lib/api-logger'
 
 function parseText(value: unknown, maxLength: number): string | null {
   if (typeof value !== 'string') return null
@@ -19,7 +20,9 @@ export async function POST(request: NextRequest) {
   let body: unknown
   try {
     body = await request.json()
-  } catch {
+  } catch (error) {
+
+    logApiError('community.media.sign', error)
     return NextResponse.json({ error: 'メディア内容が無効です' }, { status: 400 })
   }
 
@@ -50,7 +53,9 @@ export async function POST(request: NextRequest) {
     const tokenPayload = JSON.stringify({ path: objectPath, filename, mimeType, sizeBytes, sender, birthdayPerson, description })
     const uploadToken = createCommunityMediaUploadToken(tokenPayload, Date.now() + 2 * 60 * 60 * 1000)
     return NextResponse.json({ data: { path: objectPath, token: data.token, uploadToken } })
-  } catch {
+  } catch (error) {
+
+    logApiError('community.media.sign', error)
     return NextResponse.json({ error: 'メディアをアップロードできません' }, { status: 500 })
   }
 }

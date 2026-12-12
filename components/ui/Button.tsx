@@ -93,7 +93,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         onClick={handleClick}
         className={`
           relative inline-flex items-center justify-center font-medium
-          transition-all duration-150 ease-out
+          transition duration-150 ease-out
           transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.96]
           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF9F3]
           disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:hover:translate-y-0 disabled:active:scale-100 disabled:shadow-none

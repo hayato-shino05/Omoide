@@ -120,7 +120,7 @@ export function MusicComment({ trackReference }: MusicCommentProps) {
             aria-busy={isBusy}
             aria-label={buttonLabel}
             aria-pressed={state.kind === 'ready' ? state.isPlaying : undefined}
-            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--music-accent)] bg-[var(--music-accent)] text-[var(--music-surface)] outline-none transition-colors hover:bg-[var(--music-text)] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--music-surface)] disabled:cursor-wait disabled:opacity-75 motion-reduce:transition-none"
+            className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--music-accent)] bg-[var(--music-accent)] text-[var(--music-surface)] outline-none transition duration-150 hover:bg-[var(--music-text)] active:scale-[0.96] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--music-surface)] disabled:cursor-wait disabled:opacity-75 motion-reduce:transition-none motion-reduce:active:scale-100"
           >
             <Icon name={isBusy ? 'Volume' : isPlaying ? 'Pause' : 'Play'} size={18} />
           </button>

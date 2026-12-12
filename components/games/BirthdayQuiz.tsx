@@ -80,7 +80,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
               <button
                 type="button"
                 onClick={handleStart}
-                className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-base cursor-pointer shadow-[4px_4px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+                className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-base cursor-pointer shadow-[4px_4px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
               >
                 {t('gameStart')}
               </button>
@@ -128,7 +128,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
             <button
               type="button"
               onClick={handleStart}
-              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="min-h-[44px] px-8 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               {t('gameRestart')}
             </button>
@@ -164,7 +164,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
           className="h-2 w-full bg-[#D4B08C]/40 rounded-full overflow-hidden"
         >
           <div
-            className="h-full bg-[#854D27] rounded-full transition-all duration-300 ease-out"
+            className="h-full bg-[#854D27] rounded-full transition-[width] duration-300 ease-out"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
@@ -218,7 +218,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
                 aria-checked={isSelected}
                 onClick={() => answerQuestion(index)}
                 disabled={selectedAnswer !== null}
-                className={`min-h-[48px] px-4 py-3 border-2 rounded-lg text-left text-sm sm:text-base flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer
+                className={`min-h-[48px] px-4 py-3 border-2 rounded-lg text-left text-sm sm:text-base flex items-center justify-between gap-3 transition duration-200 cursor-pointer
                   focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none
                   ${selectedAnswer !== null ? 'cursor-default' : 'active:scale-[0.99]'}
                   ${stateClasses}
@@ -241,7 +241,7 @@ export function BirthdayQuiz({}: BirthdayQuizProps) {
             <button
               type="button"
               onClick={nextQuestion}
-              className="w-full min-h-[44px] px-6 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm sm:text-base cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
+              className="w-full min-h-[44px] px-6 py-3 bg-[#854D27] text-[#FFF9F3] border-2 border-[#D4B08C] font-semibold text-sm sm:text-base cursor-pointer shadow-[3px_3px_0_#D4B08C] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_#D4B08C] active:translate-x-1 active:translate-y-1 active:shadow-none transition focus-visible:ring-2 focus-visible:ring-[#854D27] focus-visible:outline-none"
             >
               {currentQuestion < questions.length - 1 ? t('nextQuestion') : t('viewResult')}
             </button>

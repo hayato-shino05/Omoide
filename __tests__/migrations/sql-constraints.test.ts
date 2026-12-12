@@ -43,3 +43,33 @@ describe('Database SQL Constraint Regex Validation', () => {
     })
   })
 })
+
+describe('Anonymous write surface migration', () => {
+  const migrationPath = 'supabase/migrations/20260922000000_harden_anonymous_write_surface.sql'
+
+  it('revokes anonymous INSERT on music_tracks', async () => {
+    const { readFile } = await import('node:fs/promises')
+    const sql = await readFile(migrationPath, 'utf8')
+    expect(sql).toMatch(/revoke insert on public\.music_tracks from anon/i)
+    expect(sql).toMatch(/drop policy if exists "匿名作成: 音楽トラック"/)
+  })
+
+  it('restricts cleanup_stale_study_rooms to service_role', async () => {
+    const { readFile } = await import('node:fs/promises')
+    const sql = await readFile(migrationPath, 'utf8')
+    expect(sql).toMatch(/revoke execute on function public\.cleanup_stale_study_rooms\(\) from anon/i)
+    expect(sql).toMatch(/grant execute on function public\.cleanup_stale_study_rooms\(\) to service_role/i)
+  })
+})
+
+describe('Study room passcode hashing migration', () => {
+  const migrationPath = 'supabase/migrations/20260922000001_hash_study_room_passcodes.sql'
+
+  it('never stores plaintext passcodes and compares with bcrypt', async () => {
+    const { readFile } = await import('node:fs/promises')
+    const sql = await readFile(migrationPath, 'utf8')
+    expect(sql).toMatch(/extensions\.crypt\(btrim\(p_passcode\)/)
+    expect(sql).not.toMatch(/p_passcode\s*<>\s*coalesce\(v_room\.passcode/i)
+    expect(sql).toMatch(/revoke execute on function public\.verify_study_room_passcode\(uuid, text\) from public, anon, authenticated/i)
+  })
+})

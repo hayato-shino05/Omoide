@@ -8,6 +8,7 @@ import {
   normalizeMediaFile,
   validateCommunityMediaFile,
 } from '@/lib/validations/upload'
+import { logApiError } from '@/lib/api-logger'
 
 function parseText(formData: FormData, key: string, maxLength: number): string | null {
   const value = formData.get(key)
@@ -48,7 +49,9 @@ export async function POST(request: NextRequest) {
   let formData: FormData
   try {
     formData = await request.formData()
-  } catch {
+  } catch (error) {
+
+    logApiError('community.media', error)
     return NextResponse.json({ error: 'メディア内容が無効です' }, { status: 400 })
   }
 
@@ -115,7 +118,9 @@ export async function POST(request: NextRequest) {
 
     const { data: urlData } = supabase.storage.from('community-media').getPublicUrl(objectPath)
     return NextResponse.json({ data: { ...data, media_url: urlData.publicUrl } }, { status: 201 })
-  } catch {
+  } catch (error) {
+
+    logApiError('community.media', error)
     return NextResponse.json({ error: 'メディアをアップロードできません' }, { status: 500 })
   }
 }

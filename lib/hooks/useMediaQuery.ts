@@ -56,11 +56,6 @@ export function usePrefersReducedMotion(): boolean {
   return useMediaQuery('(prefers-reduced-motion: reduce)')
 }
 
-// ダークモードの好みを判定
-export function usePrefersDarkMode(): boolean {
-  return useMediaQuery('(prefers-color-scheme: dark)')
-}
-
 // 現在のブレークポイントを取得
 export function useBreakpoint(): 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' {
   const isSm = useMediaQuery(`(min-width: ${breakpoints.sm}px)`)

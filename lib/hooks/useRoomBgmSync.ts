@@ -596,8 +596,9 @@ export function useRoomBgmSync(roomId: string | null) {
       }
     })
 
-    // 定期的なハートビート送信（30秒間隔でDB状態を最新化）
+    // 定期的なハートビート送信（30秒間隔でDB状態を最新化、非表示タブでは送らない）
     const heartbeatInterval = window.setInterval(() => {
+      if (document.hidden) return
       if (roomId && userIdentifier) {
         updateMemberStatus(roomId, userIdentifier, 'focusing', 0).catch(() => {})
       }

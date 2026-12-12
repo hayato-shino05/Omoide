@@ -224,7 +224,7 @@ export default function VideoRecorder({ birthdayPerson, onRecorded }: VideoRecor
             type="button"
             onClick={handleUpload}
             disabled={uploading || !sender.trim()}
-            className="w-full min-h-[44px] px-4 py-3 bg-[#854D27] hover:bg-[#6D3D1E] disabled:opacity-50 text-[#FFF9F3] rounded-xl font-bold transition-all cursor-pointer disabled:cursor-not-allowed shadow-[3px_3px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="w-full min-h-[44px] px-4 py-3 bg-[#854D27] hover:bg-[#6D3D1E] disabled:opacity-50 text-[#FFF9F3] rounded-xl font-bold transition cursor-pointer disabled:cursor-not-allowed shadow-[3px_3px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
           >
             {uploading ? t('sending') : t('sendVideo')}
           </button>

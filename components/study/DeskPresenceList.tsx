@@ -116,7 +116,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
               </div>
               <button
                 type="submit"
-                className="px-3 py-1.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white text-xs font-bold font-body transition-all active:scale-95 shadow-2xs cursor-pointer min-h-[38px]"
+                className="px-3 py-1.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] text-white text-xs font-bold font-body transition active:scale-95 shadow-2xs cursor-pointer min-h-[38px]"
               >
                 {t('studySetGoal')}
               </button>
@@ -153,7 +153,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
             onClick={() => onSendCheer('coffee')}
             title={t('studyCheerCoffee')}
             aria-label={t('studyCheerCoffee')}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] text-[#3D2314] border border-[#D4B08C] active:scale-95 transition-all text-xs font-bold cursor-pointer shadow-2xs font-body min-h-[38px]"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FAF0E6] hover:bg-[#F3E5D8] text-[#3D2314] border border-[#D4B08C] active:scale-95 transition text-xs font-bold cursor-pointer shadow-2xs font-body min-h-[38px]"
           >
             <Coffee size={14} className="text-[#D95D39]" />
             <span className="text-xs font-medium">{t('studyCheerCoffee')}</span>
@@ -171,7 +171,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
           return (
             <div
               key={member.user_identifier}
-              className={`relative flex flex-col items-center justify-center p-3.5 rounded-2xl border transition-all text-center group ${
+              className={`relative flex flex-col items-center justify-center p-3.5 rounded-2xl border transition text-center group ${
                 isMe
                   ? 'bg-[#FAF3EB] border-[#D95D39] shadow-[0_2px_10px_-2px_rgba(217,93,57,0.15)]'
                   : 'bg-white border-[#D4B08C]/70 hover:bg-[#FAF6F0] hover:border-[#D4B08C] shadow-2xs'
@@ -190,7 +190,7 @@ export const DeskPresenceList = React.memo(function DeskPresenceList({ onSendChe
               {/* Avatar with Status Ring */}
               <div className="relative mb-2 mt-0.5">
                 <div
-                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#FAF0E6] border-2 border-[#D4B08C] flex items-center justify-center text-sm font-bold text-[#3D2314] uppercase overflow-hidden transition-all shadow-xs ${getStatusRingClass(
+                  className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#FAF0E6] border-2 border-[#D4B08C] flex items-center justify-center text-sm font-bold text-[#3D2314] uppercase overflow-hidden transition shadow-xs ${getStatusRingClass(
                     member.focus_status
                   )}`}
                 >

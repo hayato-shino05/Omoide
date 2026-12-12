@@ -17,6 +17,18 @@ function computeStartSeconds(videoDuration: number): number {
   return Math.floor((Date.now() / 1000) % videoDuration)
 }
 
+// 背景動画は装飾なので、初回描画をブロックせずアイドル後に読み込む
+function scheduleIdle(callback: () => void): () => void {
+  if (typeof window === 'undefined') return () => {}
+  const idle = window.requestIdleCallback
+  if (typeof idle === 'function') {
+    const id = idle(callback, { timeout: 2000 })
+    return () => window.cancelIdleCallback?.(id)
+  }
+  const timer = setTimeout(callback, 1200)
+  return () => clearTimeout(timer)
+}
+
 export function VideoBackground({
   videoUrl,
   youtubeId,
@@ -30,12 +42,19 @@ export function VideoBackground({
   const [hasError, setHasError] = useState(false)
   const [prevVideoUrl, setPrevVideoUrl] = useState(videoUrl)
   const [videoLoaded, setVideoLoaded] = useState(false)
+  const [allowVideo, setAllowVideo] = useState(false)
   const prefersReducedMotion = usePrefersReducedMotion()
   const mounted = useSyncExternalStore(
     () => () => {},
     () => true,
     () => false
   )
+
+  // 装飾動画は初回描画後に読み込み、LCP と帯域を守る
+  useEffect(() => {
+    if (!mounted || prefersReducedMotion) return
+    return scheduleIdle(() => setAllowVideo(true))
+  }, [mounted, prefersReducedMotion])
 
   // videoUrl 変更時に error とロード状態をリセット
   if (videoUrl !== prevVideoUrl) {
@@ -174,7 +193,7 @@ export function VideoBackground({
     )
   }
 
-  if (currentSrc) {
+  if (currentSrc && allowVideo) {
     return (
       <>
         <video
@@ -185,6 +204,8 @@ export function VideoBackground({
           loop
           muted
           playsInline
+          preload="none"
+          poster={undefined}
           onError={handleError}
           onLoadedData={() => setVideoLoaded(true)}
           onCanPlay={() => setVideoLoaded(true)}

@@ -44,6 +44,7 @@ export function Fireflies({ active, count = 25 }: FirefliesProps) {
     })
 
     const interval = setInterval(() => {
+      if (document.hidden) return
       setFireflies(prev => {
         const filtered = prev.filter(() => Math.random() > 0.08)
         const newCount = count - filtered.length

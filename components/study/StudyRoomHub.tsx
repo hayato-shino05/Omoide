@@ -252,7 +252,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white text-xs font-bold transition-all shadow-xs cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px]"
           >
             <Plus size={16} />
             <span>{t('studyCreateRoom')}</span>
@@ -261,7 +261,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsZenSoloOpen(true)}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] text-xs font-bold transition-all shadow-2xs cursor-pointer min-h-[44px]"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] text-[#3D2314] border border-[#D4B08C] text-xs font-bold transition shadow-2xs cursor-pointer min-h-[44px]"
           >
             <Maximize2 size={15} className="text-[#D95D39]" />
             <span>{t('studySoloZen')}</span>
@@ -287,7 +287,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           onClick={loadRooms}
           title={t('studyRefreshRooms')}
           aria-label={t('studyRefreshRooms')}
-          className="p-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] border-2 border-[#D4B08C] text-[#3D2314] transition-all shadow-xs active:scale-[0.96] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+          className="p-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] border-2 border-[#D4B08C] text-[#3D2314] transition shadow-xs active:scale-[0.96] cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
         >
           <RefreshCw size={16} className={isLoading ? 'animate-spin' : ''} />
         </button>
@@ -303,7 +303,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
           <button
             type="button"
             onClick={() => setIsCreateModalOpen(true)}
-            className="mt-4 px-4 py-2 rounded-xl bg-[#D95D39] text-white text-xs font-bold hover:bg-[#c44e2b] active:scale-[0.96] transition-all shadow-xs cursor-pointer min-h-[44px]"
+            className="mt-4 px-4 py-2 rounded-xl bg-[#D95D39] text-white text-xs font-bold hover:bg-[#c44e2b] active:scale-[0.96] transition shadow-xs cursor-pointer min-h-[44px]"
           >
             {t('studyCreateFirstRoom')}
           </button>
@@ -317,7 +317,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
             return (
               <div
                 key={room.id}
-                className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4B08C] hover:border-[#D95D39] transition-all shadow-[0_2px_12px_-3px_rgba(133,77,39,0.06)] hover:shadow-md group"
+                className="flex flex-col justify-between p-4 sm:p-5 rounded-2xl bg-[#FFFDF9] border-2 border-[#D4B08C] hover:border-[#D95D39] transition shadow-[0_2px_12px_-3px_rgba(133,77,39,0.06)] hover:shadow-md group"
               >
                 <div>
                   {/* 上部バッジ（席数および非公開ロック表示） */}
@@ -422,7 +422,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => handleJoinRoom(room)}
-                    className="px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white text-xs font-bold transition-all shadow-xs cursor-pointer min-h-[44px] flex items-center justify-center font-body focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+                    className="px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#C24E2B] active:scale-[0.96] text-white text-xs font-bold transition shadow-xs cursor-pointer min-h-[44px] flex items-center justify-center font-body focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
                   >
                     {t('studyJoinRoom')}
                   </button>
@@ -457,7 +457,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   type="button"
                   onClick={() => setIsCreateModalOpen(false)}
                   aria-label={t('close')}
-                  className="p-1.5 rounded-xl text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                  className="p-1.5 rounded-xl text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                 >
                   <X size={18} />
                 </button>
@@ -498,7 +498,7 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => setIsSongPickerOpen(true)}
-                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] hover:border-[#3D2314] active:scale-[0.96] transition-all cursor-pointer font-body min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-[#D4B08C] text-xs text-[#3D2314] hover:border-[#3D2314] active:scale-[0.96] transition cursor-pointer font-body min-h-[44px] focus:outline-none focus:ring-2 focus:ring-[#854D27]/30"
                   >
                     <span className="truncate">
                       {selectedTrackId ? t('studyTrackSelected', { id: selectedTrackId }) : t('studySelectTrack')}
@@ -540,14 +540,14 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                   <button
                     type="button"
                     onClick={() => setIsCreateModalOpen(false)}
-                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px]"
+                    className="px-4 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px]"
                   >
                     {t('cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="px-5 py-2 rounded-xl bg-[#D95D39] hover:bg-[#c44e2b] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition-all disabled:opacity-50 cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                    className="px-5 py-2 rounded-xl bg-[#D95D39] hover:bg-[#c44e2b] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition disabled:opacity-50 cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                   >
                     {isSubmitting ? t('studyCreatingRoom') : t('createRoom')}
                   </button>
@@ -599,14 +599,14 @@ export const StudyRoomHub = React.memo(function StudyRoomHub() {
                 <button
                   type="button"
                   onClick={() => setJoiningRoom(null)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px]"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#5C3A21] hover:text-[#3D2314] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px]"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="button"
                   onClick={handleConfirmPrivateJoin}
-                  className="px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#c44e2b] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition-all cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                  className="px-4 py-2 rounded-xl bg-[#D95D39] hover:bg-[#c44e2b] text-white text-xs font-bold shadow-xs active:scale-[0.96] transition cursor-pointer min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                 >
                   {t('studyJoinRoom')}
                 </button>

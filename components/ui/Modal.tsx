@@ -202,7 +202,7 @@ export default function Modal({
           className={`
             relative w-full ${sizeClasses[size]} ${variant === 'music' ? 'rounded-xl' : ''}
             ${size === 'widescreen' ? 'md:min-h-[580px]' : ''}
-            transition-all duration-200 ease-out
+            transition duration-200 ease-out
             pointer-events-auto
             ${isAnimating ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4'}
           `}
@@ -245,7 +245,7 @@ export default function Modal({
               {showCloseButton && (
                 <button
                   onClick={onClose}
-                  className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer text-[#854D27] hover:opacity-80 active:scale-95 transition-all rounded-lg focus-visible:ring-2 focus-visible:ring-[#854D27]"
+                  className="p-1.5 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer text-[#854D27] hover:opacity-80 active:scale-95 transition rounded-lg focus-visible:ring-2 focus-visible:ring-[#854D27]"
                   aria-label={t('close')}
                 >
                   <Icon name="X" size={22} useSvg className="text-[#854D27]" aria-hidden="true" />
@@ -342,20 +342,20 @@ export function ConfirmModal({
         <div className={`w-14 h-14 rounded-full ${style.iconBg} flex items-center justify-center mx-auto mb-4`}>
           {style.icon}
         </div>
-        <h3 className="text-lg font-bold text-[#854D27] dark:text-stone-100 mb-2 font-heading">{title}</h3>
-        <p className="text-stone-600 dark:text-stone-300 text-sm mb-6 leading-relaxed font-body">{message}</p>
+        <h3 className="text-lg font-bold text-[#854D27] mb-2 font-heading">{title}</h3>
+        <p className="text-stone-600 text-sm mb-6 leading-relaxed font-body">{message}</p>
         <div className="flex gap-3">
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 px-4 py-2.5 min-h-[44px] bg-[#FFF9F3] hover:bg-[#FAF0E6] text-[#854D27] border-2 border-[#D4B08C] rounded-xl font-semibold transition-all active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+            className="flex-1 px-4 py-2.5 min-h-[44px] bg-[#FFF9F3] hover:bg-[#FAF0E6] text-[#854D27] border-2 border-[#D4B08C] rounded-xl font-semibold transition active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
           >
             {resolvedCancelText}
           </button>
           <button
             onClick={onConfirm}
             disabled={isLoading}
-            className={`flex-1 px-4 py-2.5 min-h-[44px] ${style.confirmClass} text-white rounded-xl font-semibold transition-all active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`}
+            className={`flex-1 px-4 py-2.5 min-h-[44px] ${style.confirmClass} text-white rounded-xl font-semibold transition active:scale-[0.96] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2`}
           >
             {isLoading && (
               <Icon name="LoaderCircle" size={16} className="animate-spin" aria-hidden="true" />

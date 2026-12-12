@@ -90,6 +90,7 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
   const playbackRequestRef = useRef(0)
   const initialSeekTimeRef = useRef<number | null>(null)
   const lastSaveTimeRef = useRef(0)
+  const lastTimeUpdateRef = useRef(0)
   const isHydratedRef = useRef(false)
   // ユーザーが曲を明示的に選択・操作したかどうかのフラグ（初期マウント時の先行自動保存を防止）
   const userSelectedTrackRef = useRef(false)
@@ -291,8 +292,12 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
 
     const handleTimeUpdate = () => {
       const t = audio.currentTime || 0
-      setCurrentTime(t)
       const now = Date.now()
+      // timeupdate は毎秒 4 回前後発火する。4 つの consumer 全体を再描画しないよう ~250ms に間引く
+      if (now - lastTimeUpdateRef.current >= 250) {
+        lastTimeUpdateRef.current = now
+        setCurrentTime(t)
+      }
       if (audioModeRef.current === 'track' && now - lastSaveTimeRef.current > 1500) {
         lastSaveTimeRef.current = now
         try {
@@ -405,7 +410,8 @@ function useMusicPlayerState(customTracks?: Track[]): UseMusicPlayerReturn {
     audioModeRef.current = 'track'
     previewReferenceRef.current = null
     const wasPlaying = isPlayingRef.current
-    audio.src = currentTrack.url
+    // URL に空白などが含まれる場合に備えてエンコードする（R2 のキーはエンコード必須）
+    audio.src = encodeURI(currentTrack.url)
     audio.load()
     if (wasPlaying) {
       audio.play().then(() => {

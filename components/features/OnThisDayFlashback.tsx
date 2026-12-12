@@ -1,6 +1,6 @@
-﻿'use client'
+'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { RotateCcw } from 'lucide-react'
 import { getSupabase } from '@/lib/supabase/client'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
@@ -27,7 +27,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
   const [error, setError] = useState<string | null>(null)
   const [currentIndex, setCurrentIndex] = useState(0)
 
-  const fetchFlashbackMemories = async () => {
+  const fetchFlashbackMemories = useCallback(async () => {
     setLoading(true)
     setError(null)
     try {
@@ -100,11 +100,11 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
     } finally {
       setLoading(false)
     }
-  }
+  }, [t])
 
   useEffect(() => {
     fetchFlashbackMemories()
-  }, [])
+  }, [fetchFlashbackMemories])
 
   const currentMemory = memories[currentIndex]
 
@@ -121,7 +121,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
           <p className="text-sm text-red-600 font-bold mb-4">{error}</p>
           <button
             onClick={() => fetchFlashbackMemories()}
-            className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition-all shadow-md cursor-pointer inline-flex items-center gap-2"
+            className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition shadow-md cursor-pointer inline-flex items-center gap-2"
           >
             <RotateCcw size={16} />
             {t('retry')}
@@ -188,7 +188,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
             <div className="flex items-center justify-between mt-4 px-2">
               <button
                 onClick={() => setCurrentIndex((prev) => (prev > 0 ? prev - 1 : memories.length - 1))}
-                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-xs"
+                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition cursor-pointer flex items-center justify-center shadow-xs"
                 aria-label={t('previousMedia')}
               >
                 {t('previousMedia')}
@@ -198,7 +198,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
               </span>
               <button
                 onClick={() => setCurrentIndex((prev) => (prev < memories.length - 1 ? prev + 1 : 0))}
-                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition-all cursor-pointer flex items-center justify-center shadow-xs"
+                className="min-h-11 min-w-11 px-4 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition cursor-pointer flex items-center justify-center shadow-xs"
                 aria-label={t('nextMedia')}
               >
                 {t('nextMedia')}
@@ -223,7 +223,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
                 onClose?.()
                 openModal('message')
               }}
-              className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition-all shadow-md cursor-pointer flex items-center justify-center"
+              className="min-h-11 px-5 py-2.5 rounded-xl bg-[#854D27] text-[#FFF9F3] text-xs font-bold hover:brightness-110 active:scale-95 transition shadow-md cursor-pointer flex items-center justify-center"
             >
               {t('sendMessage')}
             </button>
@@ -232,7 +232,7 @@ export function OnThisDayFlashback({ onClose }: { onClose?: () => void }) {
                 onClose?.()
                 openModal('album')
               }}
-              className="min-h-11 px-5 py-2.5 rounded-xl bg-transparent border border-[#854D27] text-[#854D27] text-xs font-bold hover:bg-[#854D27]/10 active:scale-95 transition-all cursor-pointer flex items-center justify-center"
+              className="min-h-11 px-5 py-2.5 rounded-xl bg-transparent border border-[#854D27] text-[#854D27] text-xs font-bold hover:bg-[#854D27]/10 active:scale-95 transition cursor-pointer flex items-center justify-center"
             >
               {t('viewAlbum')}
             </button>

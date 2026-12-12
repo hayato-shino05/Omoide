@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, createContext, useContext, useCallback, useRef, useSyncExternalStore } from 'react'
+import { useState, useEffect, createContext, useContext, useCallback, useMemo, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { Icon } from './Icon'
 import { useOptionalLanguage } from '@/lib/i18n/LanguageContext'
@@ -155,10 +155,14 @@ export function ToastProvider({ children, position = 'top-right', maxToasts = 5 
     'bottom-center': 'bottom-4 left-1/2 -translate-x-1/2',
   }
 
+  // 参照が安定したコンテキスト値。consumer の effect 依存で無限ループしないようにする
+  const contextValue = useMemo<ToastContextType>(
+    () => ({ toasts, addToast, removeToast, updateToast, success, error, warning, info, loading, promise }),
+    [toasts, addToast, removeToast, updateToast, success, error, warning, info, loading, promise],
+  )
+
   return (
-    <ToastContext.Provider
-      value={{ toasts, addToast, removeToast, updateToast, success, error, warning, info, loading, promise }}
-    >
+    <ToastContext.Provider value={contextValue}>
       {children}
       {mounted &&
         createPortal(
@@ -188,27 +192,27 @@ export function ToastProvider({ children, position = 'top-right', maxToasts = 5 
 
 const typeStyles: Record<ToastType, { bg: string; border: string; icon: React.ReactNode }> = {
   success: {
-    bg: 'bg-emerald-800/95 dark:bg-emerald-900/95',
+    bg: 'bg-emerald-800/95 ',
     border: 'border-emerald-600/50',
     icon: <Icon name="CheckCircle2" size={20} className="text-emerald-200" aria-hidden="true" />,
   },
   error: {
-    bg: 'bg-rose-900/95 dark:bg-rose-950/95',
+    bg: 'bg-rose-900/95 ',
     border: 'border-rose-700/60',
     icon: <Icon name="CircleX" size={20} className="text-rose-200" aria-hidden="true" />,
   },
   warning: {
-    bg: 'bg-amber-800/95 dark:bg-amber-900/95',
+    bg: 'bg-amber-800/95 ',
     border: 'border-amber-600/50',
     icon: <Icon name="AlertTriangle" size={20} className="text-amber-200" aria-hidden="true" />,
   },
   info: {
-    bg: 'bg-[#854D27]/95 dark:bg-stone-900/95',
+    bg: 'bg-[#854D27]/95 ',
     border: 'border-[#D4B08C]/60',
     icon: <Icon name="Info" size={20} className="text-[#FBE8D3]" aria-hidden="true" />,
   },
   loading: {
-    bg: 'bg-stone-800/95 dark:bg-stone-900/95',
+    bg: 'bg-stone-800/95 ',
     border: 'border-[#D4B08C]/50',
     icon: <Icon name="LoaderCircle" size={20} className="animate-spin text-[#D4B08C]" aria-hidden="true" />,
   },
@@ -319,7 +323,7 @@ function ToastItem({ toast, onClose, index, position }: ToastItemProps) {
       {toast.duration && toast.duration > 0 && (
         <div className="h-1 bg-black/20 rounded-b-xl overflow-hidden">
           <div
-            className="h-full bg-white/40 transition-all duration-100 ease-linear"
+            className="h-full bg-white/40 transition-colors duration-100 ease-linear"
             style={{ width: `${progress}%` }}
           />
         </div>

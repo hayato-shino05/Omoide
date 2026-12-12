@@ -14,11 +14,31 @@ import * as supabaseServerModule from '@/lib/supabase/server'
 vi.mock('@/lib/supabase/server', () => ({
   getServiceSupabase: vi.fn(),
   isServerSupabaseConfigured: vi.fn(() => true),
+  isOfflineFallbackAllowed: vi.fn(() => true),
 }))
 
 describe('Study Room Server-side API Authorization & Security Tests', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(supabaseServerModule.isServerSupabaseConfigured).mockReturnValue(true)
+    vi.mocked(supabaseServerModule.isOfflineFallbackAllowed).mockReturnValue(true)
+  })
+
+  describe('未設定環境のフォールバック遮断', () => {
+    it('本番でSupabase未設定の場合はモックを返さず503を返すこと', async () => {
+      vi.mocked(supabaseServerModule.isServerSupabaseConfigured).mockReturnValue(false)
+      vi.mocked(supabaseServerModule.isOfflineFallbackAllowed).mockReturnValue(false)
+
+      const request = new NextRequest('http://localhost:3000/api/study/create', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'ルーム', host_id: 'host_1' }),
+      })
+      const res = await createRoomPost(request)
+      expect(res.status).toBe(503)
+      const json = await res.json()
+      expect(json.error).toContain('利用できません')
+    })
   })
 
   describe('POST /api/study/verify-passcode', () => {
@@ -35,13 +55,8 @@ describe('Study Room Server-side API Authorization & Security Tests', () => {
     })
 
     it('部屋が存在しない場合は404を返すこと', async () => {
-      const mockChain: any = {
-        select: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockReturnThis(),
-        maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
-      }
       vi.mocked(supabaseServerModule.getServiceSupabase).mockReturnValue({
-        from: vi.fn().mockReturnValue(mockChain),
+        rpc: vi.fn().mockResolvedValue({ data: null, error: { code: '22P02', message: 'invalid input syntax for type uuid' } }),
       } as any)
 
       const request = new NextRequest('http://localhost:3000/api/study/verify-passcode', {
@@ -53,18 +68,9 @@ describe('Study Room Server-side API Authorization & Security Tests', () => {
       expect(res.status).toBe(404)
     })
 
-    it('公開部屋の場合は常にvalid: trueを返すこと', async () => {
-      const mockChain: any = {
-        select: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockReturnThis(),
-        maybeSingle: vi.fn().mockResolvedValue({
-          data: { id: 'room_pub', is_private: false, passcode: null },
-          error: null,
-        }),
-      }
-      vi.mocked(supabaseServerModule.getServiceSupabase).mockReturnValue({
-        from: vi.fn().mockReturnValue(mockChain),
-      } as any)
+    it('公開部屋の場合はvalid: trueを返すこと', async () => {
+      const rpc = vi.fn().mockResolvedValue({ data: true, error: null })
+      vi.mocked(supabaseServerModule.getServiceSupabase).mockReturnValue({ rpc } as any)
 
       const request = new NextRequest('http://localhost:3000/api/study/verify-passcode', {
         method: 'POST',
@@ -75,43 +81,15 @@ describe('Study Room Server-side API Authorization & Security Tests', () => {
       expect(res.status).toBe(200)
       const json = await res.json()
       expect(json.valid).toBe(true)
-    })
-
-    it('非公開部屋でパスコードが一致する場合はvalid: trueを返すこと', async () => {
-      const mockChain: any = {
-        select: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockReturnThis(),
-        maybeSingle: vi.fn().mockResolvedValue({
-          data: { id: 'room_priv', is_private: true, passcode: 'secret77' },
-          error: null,
-        }),
-      }
-      vi.mocked(supabaseServerModule.getServiceSupabase).mockReturnValue({
-        from: vi.fn().mockReturnValue(mockChain),
-      } as any)
-
-      const request = new NextRequest('http://localhost:3000/api/study/verify-passcode', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ roomId: 'room_priv', passcode: 'secret77' }),
+      expect(rpc).toHaveBeenCalledWith('verify_study_room_passcode', {
+        p_room_id: 'room_pub',
+        p_passcode: '',
       })
-      const res = await verifyPasscodePost(request)
-      expect(res.status).toBe(200)
-      const json = await res.json()
-      expect(json.valid).toBe(true)
     })
 
-    it('非公開部屋でパスコードが不一致の場合はvalid: falseを返すこと', async () => {
-      const mockChain: any = {
-        select: vi.fn().mockReturnThis(),
-        eq: vi.fn().mockReturnThis(),
-        maybeSingle: vi.fn().mockResolvedValue({
-          data: { id: 'room_priv', is_private: true, passcode: 'secret77' },
-          error: null,
-        }),
-      }
+    it('パスコードが一致しない場合はvalid: falseと403を返すこと', async () => {
       vi.mocked(supabaseServerModule.getServiceSupabase).mockReturnValue({
-        from: vi.fn().mockReturnValue(mockChain),
+        rpc: vi.fn().mockResolvedValue({ data: false, error: null }),
       } as any)
 
       const request = new NextRequest('http://localhost:3000/api/study/verify-passcode', {
@@ -120,7 +98,7 @@ describe('Study Room Server-side API Authorization & Security Tests', () => {
         body: JSON.stringify({ roomId: 'room_priv', passcode: 'wrong_pass' }),
       })
       const res = await verifyPasscodePost(request)
-      expect(res.status).toBe(200)
+      expect(res.status).toBe(403)
       const json = await res.json()
       expect(json.valid).toBe(false)
     })

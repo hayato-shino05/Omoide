@@ -88,7 +88,7 @@ export const SongRequestListModal = React.memo(function SongRequestListModal() {
 
             <button
               onClick={handleClose}
-              className="flex h-11 w-11 items-center justify-center rounded-xl text-stone-400 hover:bg-stone-800/60 hover:text-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 active:scale-[0.96] transition-all motion-safe:duration-150"
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-stone-400 hover:bg-stone-800/60 hover:text-stone-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 active:scale-[0.96] transition motion-safe:duration-150"
               aria-label="閉じる"
             >
               <X className="h-5 w-5" />
@@ -111,7 +111,7 @@ export const SongRequestListModal = React.memo(function SongRequestListModal() {
               songRequests.map((req) => (
                 <div
                   key={req.id}
-                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-stone-800/80 bg-stone-950/40 hover:border-stone-700/80 transition-all"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-stone-800/80 bg-stone-950/40 hover:border-stone-700/80 transition"
                 >
                   <div className="flex items-center gap-3 min-w-0 flex-1">
                     {req.album_image ? (
@@ -140,7 +140,7 @@ export const SongRequestListModal = React.memo(function SongRequestListModal() {
                     <div className="flex items-center gap-1.5 flex-shrink-0">
                       <button
                         onClick={() => handleApprove(req.id)}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.96] transition-all motion-safe:duration-150"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 hover:bg-emerald-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 active:scale-[0.96] transition motion-safe:duration-150"
                         title="承認してキューに追加"
                         aria-label={`${req.track_name} を承認`}
                       >
@@ -148,7 +148,7 @@ export const SongRequestListModal = React.memo(function SongRequestListModal() {
                       </button>
                       <button
                         onClick={() => handleReject(req.id)}
-                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 active:scale-[0.96] transition-all motion-safe:duration-150"
+                        className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 active:scale-[0.96] transition motion-safe:duration-150"
                         title="リクエストを却下"
                         aria-label={`${req.track_name} を却下`}
                       >
@@ -166,7 +166,7 @@ export const SongRequestListModal = React.memo(function SongRequestListModal() {
             <span>リクエスト数: {songRequests.length} / 10</span>
             <button
               onClick={handleClose}
-              className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 active:scale-[0.96] transition-all font-medium motion-safe:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+              className="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-300 active:scale-[0.96] transition font-medium motion-safe:duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
             >
               閉じる
             </button>

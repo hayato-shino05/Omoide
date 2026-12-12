@@ -48,7 +48,7 @@ export function TagInput({ tags, onChange, placeholder }: TagInputProps) {
           <button
             type="button"
             onClick={() => removeTag(tag)}
-            className="w-7 h-7 rounded-full flex items-center justify-center text-[#FFF9F3] hover:bg-white/20 active:scale-95 transition-all cursor-pointer text-sm font-bold"
+            className="w-7 h-7 rounded-full flex items-center justify-center text-[#FFF9F3] hover:bg-white/20 active:scale-95 transition cursor-pointer text-sm font-bold"
             aria-label={`${t('reset')} ${tag}`}
           >
             ×

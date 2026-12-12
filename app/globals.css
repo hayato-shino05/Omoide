@@ -77,50 +77,6 @@ span.text-white\! {
   --focus-ring: 0 0 0 3px rgba(133, 77, 39, 0.4);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-primary: #D4B08C;
-    --color-secondary: #854D27;
-    --color-background: #1A120B;
-    --color-surface: #2C1810;
-    --color-text: #F5E6D8;
-    --color-accent: #E76F51;
-    --shadow-vintage: 4px 4px 0 #3D2314;
-    --shadow-vintage-hover: 6px 6px 0 #3D2314;
-
-    --music-surface: #102A43;
-    --music-surface-elevated: #243B53;
-    --music-text: #F0F4F8;
-    --music-text-muted: #BCCCDC;
-    --music-border: #486581;
-    --music-accent: #E76F51;
-    --music-focus: #67E8F9;
-    --music-error: #FFB4AB;
-    --music-success: #86EFAC;
-  }
-}
-
-.dark {
-  --color-primary: #D4B08C;
-  --color-secondary: #854D27;
-  --color-background: #1A120B;
-  --color-surface: #2C1810;
-  --color-text: #F5E6D8;
-  --color-accent: #E76F51;
-  --shadow-vintage: 4px 4px 0 #3D2314;
-  --shadow-vintage-hover: 6px 6px 0 #3D2314;
-
-  --music-surface: #102A43;
-  --music-surface-elevated: #243B53;
-  --music-text: #F0F4F8;
-  --music-text-muted: #BCCCDC;
-  --music-border: #486581;
-  --music-accent: #E76F51;
-  --music-focus: #67E8F9;
-  --music-error: #FFB4AB;
-  --music-success: #86EFAC;
-}
-
 /* ===== テーマ切り替え時のトランジション抑制 ===== */
 .theme-switching,
 .theme-switching *,

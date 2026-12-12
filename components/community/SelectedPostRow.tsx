@@ -67,7 +67,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
           type="button"
           onClick={onOpenPicker}
           aria-label={t('selectPostToReplyCta')}
-          className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#D4B08C] bg-orange-50/50 hover:bg-orange-50 px-4 py-3 font-body font-bold text-[#D95D39] transition-all hover:border-[#D95D39] hover:shadow-xs active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+          className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border-2 border-dashed border-[#D4B08C] bg-orange-50/50 hover:bg-orange-50 px-4 py-3 font-body font-bold text-[#D95D39] transition hover:border-[#D95D39] hover:shadow-xs active:scale-[0.99] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
         >
           <span className="inline-flex items-center gap-2.5 min-w-0">
             <span
@@ -94,7 +94,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
 
   return (
     <section
-      className="mb-4 rounded-2xl border-2 border-[#D95D39]/40 bg-[#FFF9F3] p-3.5 shadow-xs transition-all relative overflow-hidden"
+      className="mb-4 rounded-2xl border-2 border-[#D95D39]/40 bg-[#FFF9F3] p-3.5 shadow-xs transition relative overflow-hidden"
       aria-labelledby="selected-post-label"
     >
       {/* 左端アクセントカラーバー */}
@@ -178,7 +178,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
           type="button"
           onClick={onOpenPicker}
           aria-label={t('changePost')}
-          className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D95D39] bg-[#D95D39] font-body text-xs font-bold text-white hover:brightness-105 active:scale-95 cursor-pointer transition-all shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+          className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D95D39] bg-[#D95D39] font-body text-xs font-bold text-white hover:brightness-105 active:scale-95 cursor-pointer transition shadow-2xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
         >
           {t('changePost')}
         </button>
@@ -187,7 +187,7 @@ export function SelectedPostRow({ post, onOpenPicker, onClear, isLoading = false
             type="button"
             onClick={onClear}
             aria-label={t('clearSelection')}
-            className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D4B08C] bg-transparent font-body text-xs font-semibold text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+            className="min-h-[40px] px-3.5 py-1.5 rounded-lg border border-[#D4B08C] bg-transparent font-body text-xs font-semibold text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39]"
           >
             {t('clearSelection')}
           </button>

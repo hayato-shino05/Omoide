@@ -60,7 +60,7 @@ export function CountdownDisplay({ selectedBirthday }: { selectedBirthday?: Birt
             exit={{ opacity: 0, scale: 0.85, y: 15 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
             onClick={() => setIsHidden(false)}
-            className="group px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/90 backdrop-blur-xl border border-white/90 text-[#4A2400] font-black text-xs sm:text-sm shadow-xl hover:bg-white hover:scale-105 active:scale-95 transition-all flex items-center gap-2 cursor-pointer"
+            className="group px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-white/90 backdrop-blur-xl border border-white/90 text-[#4A2400] font-black text-xs sm:text-sm shadow-xl hover:bg-white hover:scale-105 active:scale-95 transition flex items-center gap-2 cursor-pointer"
             style={{
               boxShadow: '0 12px 30px -4px rgba(44, 24, 16, 0.25)',
             }}
@@ -88,7 +88,7 @@ export function CountdownDisplay({ selectedBirthday }: { selectedBirthday?: Birt
             {/* 左上の非表示ボタン（背景をじっくり鑑賞するためのトグルボタン） */}
             <button
               onClick={() => setIsHidden(true)}
-              className="absolute top-2 left-2 sm:top-3 sm:left-3 z-20 min-w-11 min-h-11 w-11 h-11 rounded-full bg-white/80 hover:bg-white border border-white/80 flex items-center justify-center text-[#6E3902] hover:text-[#2C1400] shadow-xs hover:scale-105 active:scale-95 transition-all cursor-pointer"
+              className="absolute top-2 left-2 sm:top-3 sm:left-3 z-20 min-w-11 min-h-11 w-11 h-11 rounded-full bg-white/80 hover:bg-white border border-white/80 flex items-center justify-center text-[#6E3902] hover:text-[#2C1400] shadow-xs hover:scale-105 active:scale-95 transition cursor-pointer"
               title={t('countdownHideTitle')}
               aria-label={t('countdownHide')}
             >

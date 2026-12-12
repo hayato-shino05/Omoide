@@ -47,6 +47,7 @@ export function Sparkles({ active, count = 30, colors = ['#FFD700', '#FFFFFF', '
     })
 
     const interval = setInterval(() => {
+      if (document.hidden) return
       setSparkles(prev => {
         const filtered = prev.filter(() => Math.random() > 0.1)
         const newCount = count - filtered.length

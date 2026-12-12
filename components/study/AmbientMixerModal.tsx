@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useSyncExternalStore, useCallback } from 'react'
+import React, { useEffect, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { CloudRain, Coffee, Wind, Flame, Volume2, VolumeX, RotateCcw, X, Sliders } from 'lucide-react'
@@ -104,7 +104,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
                 type="button"
                 onClick={onClose}
                 aria-label={t('close')}
-                className="p-2 rounded-xl text-[#854D27] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                className="p-2 rounded-xl text-[#854D27] hover:bg-[#FAF0E6] active:scale-[0.96] transition cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
               >
                 <X size={18} />
               </button>
@@ -121,7 +121,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
                     key={preset.id}
                     type="button"
                     onClick={() => applyPreset(preset.id)}
-                    className="px-3 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] border border-[#D4B08C] hover:border-[#854D27] text-xs text-[#854D27] transition-all text-center truncate font-semibold cursor-pointer shadow-2xs font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                    className="px-3 py-2.5 rounded-xl bg-white hover:bg-[#FAF0E6] active:scale-[0.96] border border-[#D4B08C] hover:border-[#854D27] text-xs text-[#854D27] transition text-center truncate font-semibold cursor-pointer shadow-2xs font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
                   >
                     {preset.name}
                   </button>
@@ -190,7 +190,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
               <button
                 type="button"
                 onClick={muteAll}
-                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs text-[#854D27]/70 hover:text-[#854D27] hover:bg-[#FAF0E6] active:scale-[0.96] transition-all font-semibold cursor-pointer font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
+                className="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs text-[#854D27]/70 hover:text-[#854D27] hover:bg-[#FAF0E6] active:scale-[0.96] transition font-semibold cursor-pointer font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40"
               >
                 <RotateCcw size={14} />
                 <span>{t('studyMuteAll')}</span>
@@ -199,7 +199,7 @@ export const AmbientMixerModal = React.memo(function AmbientMixerModal({ isOpen,
               <button
                 type="button"
                 onClick={togglePlaying}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold active:scale-[0.96] transition-all shadow-xs cursor-pointer font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold active:scale-[0.96] transition shadow-xs cursor-pointer font-body min-h-[44px] focus-visible:ring-2 focus-visible:ring-[#854D27]/40 ${
                   isPlaying
                     ? 'bg-[#D95D39] hover:bg-[#c44e2b] text-white'
                     : 'bg-[#FFF9F3] text-[#854D27] hover:bg-[#FAF0E6] border border-[#D4B08C]'

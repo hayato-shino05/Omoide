@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef, useEffect, useId, useMemo, useCallback } from 'react'
+import React, { useState, useRef, useEffect, useId, useMemo } from 'react'
 import { Icon } from './Icon'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useUIStore } from '@/lib/stores/uiStore'

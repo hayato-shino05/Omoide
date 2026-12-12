@@ -124,7 +124,7 @@ export default function AudioRecorder({ birthdayPerson, onRecorded }: AudioRecor
           <button
             type="button"
             onClick={startRecording}
-            className="min-h-[44px] px-6 py-3 bg-[#D95D39] hover:bg-[#C24E2B] text-[#FFF9F3] rounded-full font-bold transition-all flex items-center gap-2 cursor-pointer shadow-[2px_2px_0_#854D27] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="min-h-[44px] px-6 py-3 bg-[#D95D39] hover:bg-[#C24E2B] text-[#FFF9F3] rounded-full font-bold transition flex items-center gap-2 cursor-pointer shadow-[2px_2px_0_#854D27] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
               <circle cx="12" cy="12" r="6" />
@@ -200,7 +200,7 @@ export default function AudioRecorder({ birthdayPerson, onRecorded }: AudioRecor
             type="button"
             onClick={handleUpload}
             disabled={uploading || !sender.trim()}
-            className="w-full min-h-[44px] px-4 py-3 bg-[#854D27] hover:bg-[#6D3D1E] disabled:opacity-50 text-[#FFF9F3] rounded-xl font-bold transition-all cursor-pointer disabled:cursor-not-allowed shadow-[3px_3px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
+            className="w-full min-h-[44px] px-4 py-3 bg-[#854D27] hover:bg-[#6D3D1E] disabled:opacity-50 text-[#FFF9F3] rounded-xl font-bold transition cursor-pointer disabled:cursor-not-allowed shadow-[3px_3px_0_#D4B08C] focus-visible:ring-2 focus-visible:ring-[#854D27] outline-none"
           >
             {uploading ? t('sending') : t('sendWish')}
           </button>

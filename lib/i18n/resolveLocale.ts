@@ -13,6 +13,11 @@ type TranslationPack = {
 
 export const DEFAULT_LOCALE: Locale = 'ja'
 
+// translate() は描画のたびに多数呼ばれるため、配列の線形探索ではなく索引で引く
+const translationIndex: ReadonlyMap<string, Readonly<Record<string, string>>> = new Map(
+  localePacks.map((pack) => [pack.locale, pack.translations]),
+)
+
 export function normalizeLocale(locale: string): string {
   return locale.trim().toLowerCase().replaceAll('_', '-').split('-')[0]
 }
@@ -69,9 +74,9 @@ export function translate(
   params?: Record<string, string | number>,
 ): string {
   const requested = normalizeLocale(locale)
-  const primary = localePacks.find((pack) => pack.locale === requested)
-  const fallback = localePacks.find((pack) => pack.locale === defaultLocale)
-  const value = primary?.translations[key] ?? fallback?.translations[key]
+  const primary = translationIndex.get(requested)
+  const fallback = translationIndex.get(defaultLocale)
+  const value = primary?.[key] ?? fallback?.[key]
   return interpolate(value ?? key, params)
 }
 

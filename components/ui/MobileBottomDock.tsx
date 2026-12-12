@@ -203,7 +203,7 @@ export function MobileBottomDock() {
     <>
       {/* 1. 上層スリム音楽バー（ミニシークバー＋SongPickerModal起動導線） */}
       <div className="fixed inset-x-3 bottom-[calc(74px+env(safe-area-inset-bottom))] z-30 mx-auto max-w-md md:hidden font-body text-[var(--music-text)]">
-        <div className="relative rounded-2xl border border-[var(--music-border)] bg-[var(--music-surface-elevated)] shadow-[0_8px_24px_rgba(133,77,39,0.18)] p-2.5 flex flex-col gap-1.5 transition-all">
+        <div className="relative rounded-2xl border border-[var(--music-border)] bg-[var(--music-surface-elevated)] shadow-[0_8px_24px_rgba(133,77,39,0.18)] p-2.5 flex flex-col gap-1.5 transition">
           {/* ミニシークバー */}
           <div className="relative w-full h-1.5 bg-[color-mix(in_srgb,var(--music-border)_50%,var(--music-surface))] rounded-full overflow-hidden cursor-pointer" onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
@@ -212,7 +212,7 @@ export function MobileBottomDock() {
             seekTo(ratio * progressMax)
           }}>
             <div
-              className="h-full bg-[var(--music-accent)] rounded-full transition-all duration-150"
+              className="h-full bg-[var(--music-accent)] rounded-full transition-[width] duration-150"
               style={{ width: `${progressPercent}%` }}
             />
           </div>
@@ -259,7 +259,7 @@ export function MobileBottomDock() {
             <button
               type="button"
               onClick={() => setIsLyricsOpen(true)}
-              className="min-h-[44px] min-w-[36px] px-1.5 flex items-center justify-center rounded-lg text-xs font-bold text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
+              className="min-h-[44px] min-w-[36px] px-1.5 flex items-center justify-center rounded-lg text-xs font-bold text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
               aria-label={t('lyricsTitle')}
             >
               <Icon name="Mic" size={18} useSvg />
@@ -269,7 +269,7 @@ export function MobileBottomDock() {
             <button
               type="button"
               onClick={() => setIsPickerOpen(true)}
-              className="min-h-[44px] px-1.5 flex items-center justify-center rounded-lg text-xs font-bold text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
+              className="min-h-[44px] px-1.5 flex items-center justify-center rounded-lg text-xs font-bold text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
               aria-label={t('selectMusic')}
             >
               <Icon name="Search" size={18} useSvg />
@@ -287,8 +287,8 @@ export function MobileBottomDock() {
                 className={`min-h-[44px] min-w-[36px] px-1.5 flex items-center justify-center rounded-lg ${
                   showVolumePopup
                     ? 'bg-[color-mix(in_srgb,var(--music-accent)_15%,var(--music-surface))] text-[var(--music-accent)]'
-                    : 'text-slate-700 dark:text-slate-300'
-                } hover:text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]`}
+                    : 'text-slate-700 '
+                } hover:text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]`}
                 aria-label={t('volume')}
                 aria-expanded={showVolumePopup}
               >
@@ -319,7 +319,7 @@ export function MobileBottomDock() {
                     <button
                       type="button"
                       onClick={handleMuteToggle}
-                      className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-700 dark:text-slate-300 hover:text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition-colors"
+                      className="min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-slate-700 hover:text-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_10%,var(--music-surface))] active:scale-[0.96] cursor-pointer transition-colors"
                       aria-label={isMuted || volume === 0 ? t('unmute') : t('mute')}
                     >
                       <Icon name={isMuted || volume === 0 ? 'VolumeX' : 'Volume2'} size={18} useSvg className="text-current" />
@@ -344,7 +344,7 @@ export function MobileBottomDock() {
                         style={{
                           background: `linear-gradient(to right, var(--music-accent) 0%, var(--music-accent) ${volumePercent}%, color-mix(in srgb, var(--music-border) 60%, var(--music-surface)) ${volumePercent}%, color-mix(in srgb, var(--music-border) 60%, var(--music-surface)) 100%)`,
                         }}
-                        className="w-full h-1.5 rounded-full appearance-none transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--music-accent)] [&::-webkit-slider-thumb]:shadow-xs [&::-moz-range-thumb]:w-3.5 [&::-moz-range-thumb]:h-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[var(--music-accent)] [&::-moz-range-thumb]:border-0"
+                        className="w-full h-1.5 rounded-full appearance-none transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--music-accent)] [&::-webkit-slider-thumb]:shadow-xs [&::-moz-range-thumb]:w-3.5 [&::-moz-range-thumb]:h-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-[var(--music-accent)] [&::-moz-range-thumb]:border-0"
                         aria-label={t('volume')}
                         aria-valuetext={`${Math.round(volume * 100)}%`}
                       />
@@ -376,7 +376,7 @@ export function MobileBottomDock() {
               {/* 前の曲 */}
               <button
                 onClick={prevTrack}
-                className="min-w-[44px] min-h-[44px] bg-transparent hover:scale-105 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-transform text-slate-700 dark:text-slate-300 hover:text-[var(--music-accent)] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
+                className="min-w-[44px] min-h-[44px] bg-transparent hover:scale-105 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-transform text-slate-700 hover:text-[var(--music-accent)] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
                 aria-label={t('previousTrack')}
               >
                 <Icon name="SkipBack" size={20} useSvg className="text-current" />
@@ -387,20 +387,20 @@ export function MobileBottomDock() {
                 onClick={toggle}
                 disabled={!currentTrack || isLoading}
                 aria-busy={isLoading}
-                className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-full bg-[var(--music-accent)] text-white shadow-xs flex items-center justify-center active:scale-[0.96] cursor-pointer disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] hover:brightness-105 transition-all"
+                className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-full bg-[var(--music-accent)] text-white shadow-xs flex items-center justify-center active:scale-[0.96] cursor-pointer disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[var(--music-focus)] hover:brightness-105 transition"
                 aria-label={isPlaying ? t('pause') : t('play')}
               >
                 {isLoading ? (
                   <Icon name="LoaderCircle" size={20} useSvg className="motion-safe:animate-spin text-white" />
                 ) : (
-                  <Icon name={isPlaying ? 'Pause' : 'Play'} size={20} useSvg className="text-white fill-current" />
+                  <Icon name={isPlaying ? 'Pause' : 'Play'} size={20} className="text-white" />
                 )}
               </button>
 
               {/* 次の曲 */}
               <button
                 onClick={nextTrack}
-                className="min-w-[44px] min-h-[44px] bg-transparent hover:scale-105 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-transform text-slate-700 dark:text-slate-300 hover:text-[var(--music-accent)] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
+                className="min-w-[44px] min-h-[44px] bg-transparent hover:scale-105 active:scale-[0.96] flex items-center justify-center cursor-pointer transition-transform text-slate-700 hover:text-[var(--music-accent)] focus-visible:ring-2 focus-visible:ring-[var(--music-focus)]"
                 aria-label={t('nextTrack')}
               >
                 <Icon name="SkipForward" size={20} useSvg className="text-current" />
@@ -846,7 +846,7 @@ export function MobileBottomDock() {
             }}
             aria-expanded={showMenuSheet}
             aria-controls={menuId}
-            className={`flex flex-col items-center justify-center min-w-[50px] min-h-[48px] px-1 py-1 ${showMenuSheet ? 'bg-black/25 text-[#D4B08C]' : 'text-[#FFF9F3]'} hover:text-[#D4B08C] active:translate-y-0.5 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D4B08C] rounded-lg`}
+            className={`flex flex-col items-center justify-center min-w-[50px] min-h-[48px] px-1 py-1 ${showMenuSheet ? 'bg-black/25 text-[#D4B08C]' : 'text-[#FFF9F3]'} hover:text-[#D4B08C] active:translate-y-0.5 transition-colors cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D4B08C] rounded-lg`}
             aria-label={t('gamesAndSocial')}
           >
             <Icon name="Gamepad" size={24} />

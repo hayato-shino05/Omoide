@@ -201,7 +201,7 @@ export default function PostPickerModal({
       variant="default"
       initialFocusRef={searchInputRef}
     >
-      <div className="relative w-full max-w-5xl rounded-xl transition-all duration-200 ease-out flex flex-col gap-4 text-[#2C1810] font-body">
+      <div className="relative w-full max-w-5xl rounded-xl transition-colors duration-200 ease-out flex flex-col gap-4 text-[#2C1810] font-body">
         {/* 検索バー＆フィルタータブ */}
         <div className="flex flex-col gap-3">
           {/* 検索入力フォーム */}
@@ -231,14 +231,14 @@ export default function PostPickerModal({
                   setActiveIndex(-1)
                 }}
                 placeholder={t('postSearchPlaceholder')}
-                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[#D4B08C] bg-[#FFF9F3] text-[#2C1810] placeholder:text-[#854D27]/50 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39] text-sm transition-all duration-150 shadow-2xs hover:border-[#D95D39]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
+                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[#D4B08C] bg-[#FFF9F3] text-[#2C1810] placeholder:text-[#854D27]/50 outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D95D39] text-sm transition duration-150 shadow-2xs hover:border-[#D95D39]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
                 aria-controls={listboxId}
               />
               {query.length > 0 && (
                 <button
                   type="button"
                   onClick={handleClearQuery}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#854D27]/60 hover:text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[#854D27]/60 hover:text-[#854D27] hover:bg-orange-100/50 active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]"
                   aria-label={t('clear')}
                 >
                   <Icon name="X" size={16} useSvg />
@@ -262,7 +262,7 @@ export default function PostPickerModal({
                 setCategoryFilter('all')
                 setActiveIndex(-1)
               }}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
                 categoryFilter === 'all'
                   ? 'bg-[#FFF9F3] text-[#D95D39] shadow-2xs border border-[#D4B08C]'
                   : 'text-[#854D27]/80 hover:text-[#854D27] hover:bg-white/40'
@@ -283,7 +283,7 @@ export default function PostPickerModal({
                 setCategoryFilter('thread')
                 setActiveIndex(-1)
               }}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
                 categoryFilter === 'thread'
                   ? 'bg-[#FFF9F3] text-[#E91E63] shadow-2xs border border-pink-300'
                   : 'text-[#854D27]/80 hover:text-[#854D27] hover:bg-white/40'
@@ -305,7 +305,7 @@ export default function PostPickerModal({
                 setCategoryFilter('post')
                 setActiveIndex(-1)
               }}
-              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-lg text-xs font-bold transition duration-150 flex items-center gap-1.5 shrink-0 cursor-pointer ${
                 categoryFilter === 'post'
                   ? 'bg-[#FFF9F3] text-[#2D8CFF] shadow-2xs border border-blue-300'
                   : 'text-[#854D27]/80 hover:text-[#854D27] hover:bg-white/40'
@@ -367,7 +367,7 @@ export default function PostPickerModal({
                 <div
                   key={`${item.type}-${item.id}`}
                   role="listitem"
-                  className={`group/item relative flex items-start justify-between gap-3 p-3 sm:p-3.5 rounded-xl border transition-all duration-150 ${
+                  className={`group/item relative flex items-start justify-between gap-3 p-3 sm:p-3.5 rounded-xl border transition duration-150 ${
                     isSelected
                       ? 'border-[#D95D39] bg-[#FFF5F0] shadow-2xs ring-1 ring-[#D95D39]/30'
                       : 'border-transparent bg-white/70 hover:border-[#D4B08C] hover:bg-[#FFF9F3] hover:shadow-2xs'
@@ -474,7 +474,7 @@ export default function PostPickerModal({
                   <button
                     type="button"
                     onClick={() => setSelectedId(String(item.id))}
-                    className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center cursor-pointer transition-all duration-150 shrink-0 self-center ${
+                    className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center cursor-pointer transition duration-150 shrink-0 self-center ${
                       isSelected
                         ? 'bg-[#D95D39] text-white shadow-xs'
                         : 'border border-[#D4B08C]/60 bg-white text-[#854D27]/40 hover:text-[#D95D39] hover:border-[#D95D39] hover:bg-orange-50'
@@ -507,7 +507,7 @@ export default function PostPickerModal({
                 <button
                   type="button"
                   onClick={handleClearQuery}
-                  className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#D4B08C] bg-white text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+                  className="min-h-[44px] px-4 py-1.5 rounded-xl border border-[#D4B08C] bg-white text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]"
                 >
                   {t('clear')}
                 </button>
@@ -536,7 +536,7 @@ export default function PostPickerModal({
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4B08C] bg-transparent text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+              className="min-h-[44px] px-4 py-2 rounded-xl border border-[#D4B08C] bg-transparent text-xs font-bold text-[#854D27] hover:bg-orange-50 active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]"
             >
               {t('cancel')}
             </button>
@@ -544,7 +544,7 @@ export default function PostPickerModal({
               type="button"
               onClick={handleConfirm}
               disabled={!selectedPost}
-              className="min-h-[44px] px-6 py-2 rounded-xl bg-[#D95D39] text-white text-xs font-bold shadow-xs hover:shadow-sm hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+              className="min-h-[44px] px-6 py-2 rounded-xl bg-[#D95D39] text-white text-xs font-bold shadow-xs hover:shadow-sm hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[#D95D39]"
             >
               {t('confirm')}
             </button>

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { searchMusicTracks } from '@/lib/music/server'
+import { logApiError } from '@/lib/api-logger'
 
 const MAX_QUERY_LENGTH = 100
 const DEFAULT_LIMIT = 20
@@ -18,7 +19,9 @@ export async function GET(request: NextRequest) {
       { data, total: data.length },
       { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=300' } }
     )
-  } catch {
+  } catch (error) {
+
+    logApiError('music.search', error)
     return NextResponse.json({ error: '音楽検索に失敗しました' }, { status: 502 })
   }
 }

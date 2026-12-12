@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { getServiceSupabase, isServerSupabaseConfigured } from '@/lib/supabase/server'
+import { getServiceSupabase, isServerSupabaseConfigured, isOfflineFallbackAllowed } from '@/lib/supabase/server'
 import { createHash } from 'node:crypto'
 
 export async function POST(request: NextRequest) {
@@ -22,6 +22,9 @@ export async function POST(request: NextRequest) {
         : null
 
     if (!isServerSupabaseConfigured()) {
+      if (!isOfflineFallbackAllowed()) {
+        return NextResponse.json({ error: '勉強部屋は現在利用できません' }, { status: 503 })
+      }
       return NextResponse.json({ success: true, migrated_host_id: null }, { status: 200 })
     }
 

@@ -109,13 +109,13 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
           ? { duration: 0 }
           : { type: 'spring', damping: 30, stiffness: 280, mass: 0.8 }
       }
-      className="absolute bottom-full left-0 right-0 w-full max-h-[500px] z-20 flex flex-col font-body text-slate-800 dark:text-slate-100"
+      className="absolute bottom-full left-0 right-0 w-full max-h-[500px] z-20 flex flex-col font-body text-slate-800"
     >
       {/* 一体型タブハンドル（Drawerの頂点に物理的に固定され、Drawerの展開・伸縮と一緒に上下移動する） */}
       <button
         type="button"
         onClick={handleTabClick}
-        className="absolute -top-[21px] right-10 sm:right-14 z-30 px-3 py-0.5 rounded-t-lg bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-x border-amber-950/15 dark:border-amber-100/15 text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 shadow-[0_-2px_4px_rgba(0,0,0,0.03)] cursor-pointer pointer-events-auto focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+        className="absolute -top-[21px] right-10 sm:right-14 z-30 px-3 py-0.5 rounded-t-lg bg-white/95 backdrop-blur-md border-t border-x border-amber-950/15 text-xs font-semibold text-slate-700 flex items-center gap-1.5 shadow-[0_-2px_4px_rgba(0,0,0,0.03)] cursor-pointer pointer-events-auto focus-visible:ring-2 focus-visible:ring-[#D95D39]"
         aria-label={isOpen ? t('lyricsClose') : t('lyricsTitle')}
         aria-expanded={isOpen}
       >
@@ -129,15 +129,15 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
 
       {/* ドロワー内部コンテンツ（背景と境界線を維持し、スプリング物理演算で滑らかに開閉） */}
       <div
-        className={`flex-1 flex flex-col min-h-0 w-full rounded-t-2xl border-t border-x border-amber-950/15 dark:border-amber-100/15 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,0,0,0.15)] overflow-hidden ${
+        className={`flex-1 flex flex-col min-h-0 w-full rounded-t-2xl border-t border-x border-amber-950/15  bg-white/95  backdrop-blur-xl shadow-[0_-8px_32px_rgba(0,0,0,0.15)] overflow-hidden ${
           isOpen ? 'pointer-events-auto' : 'pointer-events-none'
         }`}
       >
         {/* ヘッダーエリア */}
-        <div className="flex items-center justify-between px-5 py-3 border-b border-amber-950/10 dark:border-amber-100/10 bg-amber-50/30 dark:bg-slate-800/30 rounded-t-2xl shrink-0">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-amber-950/10 bg-amber-50/30 rounded-t-2xl shrink-0">
           <div className="flex items-center gap-3 min-w-0">
             {/* アートワーク */}
-            <div className="relative w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-amber-950/10 dark:border-amber-100/10 bg-amber-50/50 dark:bg-slate-800 flex items-center justify-center shadow-xs">
+            <div className="relative w-10 h-10 flex-shrink-0 rounded-lg overflow-hidden border border-amber-950/10 bg-amber-50/50 flex items-center justify-center shadow-xs">
               {currentTrack?.albumImage ? (
                 <img
                   src={currentTrack.albumImage}
@@ -158,7 +158,7 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
                   {hasLyrics ? t('lyricsSynchronized') : t('lyrics')}
                 </span>
               </div>
-              <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate leading-snug">
+              <h3 className="text-sm font-bold text-slate-900 truncate leading-snug">
                 {currentTrack?.name || t('birthdaySong')}
               </h3>
             </div>
@@ -168,7 +168,7 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
           <button
             type="button"
             onClick={onClose}
-            className="w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center bg-stone-100/80 dark:bg-stone-800/80 hover:bg-stone-200 dark:hover:bg-stone-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white active:scale-95 cursor-pointer transition-all border border-amber-950/10 dark:border-amber-100/10 focus-visible:ring-2 focus-visible:ring-[#D95D39]"
+            className="w-8 h-8 min-w-[32px] min-h-[32px] rounded-full flex items-center justify-center bg-stone-100/80 hover:bg-stone-200 text-slate-600 hover:text-slate-900 active:scale-95 cursor-pointer transition border border-amber-950/10 focus-visible:ring-2 focus-visible:ring-[#D95D39]"
             aria-label={t('lyricsClose')}
           >
             <X className="w-4 h-4" />
@@ -196,7 +196,7 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
                     if (!isPlaying) toggle()
                     setIsAutoScrollEnabled(true)
                   }}
-                  className={`w-full block py-2 px-3 rounded-xl text-center transition-all duration-300 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D95D39] ${
+                  className={`w-full block py-2 px-3 rounded-xl text-center transition duration-300 cursor-pointer focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#D95D39] ${
                     isActive
                       ? 'scale-[1.03] opacity-100'
                       : isPast
@@ -207,8 +207,8 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
                   <span
                     className={`block leading-relaxed tracking-wide transition-colors ${
                       isActive
-                        ? 'text-xl sm:text-2xl font-extrabold text-[#D95D39] dark:text-[#ff7a54]'
-                      : 'text-base sm:text-lg font-bold text-slate-600 dark:text-slate-400'
+                        ? 'text-xl sm:text-2xl font-extrabold text-[#D95D39] '
+                      : 'text-base sm:text-lg font-bold text-slate-600 '
                     }`}
                   >
                     {line.text}
@@ -217,8 +217,8 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
                     <span
                       className={`block text-xs mt-1 transition-opacity ${
                         isActive
-                          ? 'text-slate-700 dark:text-slate-200 font-medium opacity-90'
-                          : 'text-slate-400 dark:text-slate-500 font-normal opacity-60'
+                          ? 'text-slate-700  font-medium opacity-90'
+                          : 'text-slate-400  font-normal opacity-60'
                       }`}
                     >
                       {line.translation}
@@ -230,13 +230,13 @@ export default function LyricsDrawer({ isOpen, onClose, onToggle }: LyricsDrawer
           ) : (
             /* インストゥルメンタル・歌詞なし表示 */
             <div className="h-full flex flex-col items-center justify-center py-12 px-4 text-center">
-              <div className="relative w-16 h-16 flex items-center justify-center rounded-2xl bg-amber-50 dark:bg-slate-800 border border-amber-950/10 dark:border-amber-100/10 shadow-sm text-[#D95D39] mb-4">
+              <div className="relative w-16 h-16 flex items-center justify-center rounded-2xl bg-amber-50 border border-amber-950/10 shadow-sm text-[#D95D39] mb-4">
                 <Music className="w-8 h-8 opacity-90" />
               </div>
-              <h4 className="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">
+              <h4 className="text-base font-bold text-slate-800 mb-1">
                 {t('instrumentalTrack')}
               </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs leading-relaxed">
+              <p className="text-xs text-slate-500 max-w-xs leading-relaxed">
                 {t('noLyricsFound')}
               </p>
 

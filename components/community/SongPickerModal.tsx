@@ -271,7 +271,7 @@ export default function SongPickerModal({
         </span>
       }
       description={
-        <span className="inline-flex items-center gap-1.5 text-xs text-amber-900/80 dark:text-amber-200/80 font-medium">
+        <span className="inline-flex items-center gap-1.5 text-xs text-amber-900/80 font-medium">
           <span>{t('selectSongSubtitle')}</span>
         </span>
       }
@@ -279,20 +279,20 @@ export default function SongPickerModal({
       variant="music"
       initialFocusRef={searchInputRef}
     >
-      <div className="relative w-full max-w-6xl rounded-xl transition-all duration-200 ease-out pointer-events-auto opacity-100 scale-100 translate-y-0 flex flex-col gap-4 text-[var(--music-text)] font-body">
+      <div className="relative w-full max-w-6xl rounded-xl transition duration-200 ease-out pointer-events-auto opacity-100 scale-100 translate-y-0 flex flex-col gap-4 text-[var(--music-text)] font-body">
         {/* 検索バー */}
         <form id={`${listboxId}-search-form`} className="flex items-center gap-2" onSubmit={runSearch}>
           <label htmlFor={`${listboxId}-input`} className="sr-only">
             {t('songSearchPlaceholder')}
           </label>
           <div className="relative flex-1 min-w-0">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-950/40 dark:text-amber-100/40 pointer-events-none flex items-center justify-center" aria-hidden="true">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-950/40 pointer-events-none flex items-center justify-center" aria-hidden="true">
               <Icon name="Search" size={18} useSvg />
             </span>
             <input
               ref={searchInputRef}
               id={`${listboxId}-input`}
-              className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[var(--music-border)] bg-[var(--music-surface-elevated)] text-[var(--music-text)] placeholder:text-[var(--music-text-muted)] outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] text-sm transition-all duration-150 shadow-2xs hover:border-[var(--music-accent)]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
+              className="w-full min-h-[44px] pl-10 pr-12 py-2.5 rounded-xl border border-[var(--music-border)] bg-[var(--music-surface-elevated)] text-[var(--music-text)] placeholder:text-[var(--music-text-muted)] outline-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] text-sm transition duration-150 shadow-2xs hover:border-[var(--music-accent)]/50 [&::-webkit-search-cancel-button]:hidden [&::-webkit-search-decoration]:hidden [&::-ms-clear]:hidden"
               type="search"
               value={query}
               maxLength={100}
@@ -304,7 +304,7 @@ export default function SongPickerModal({
               <button
                 type="button"
                 onClick={handleClearQuery}
-                className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[var(--music-text-muted)] hover:text-[var(--music-text)] hover:bg-[var(--music-surface)] active:scale-95 cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
+                className="absolute right-1 top-1/2 -translate-y-1/2 w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-full text-[var(--music-text-muted)] hover:text-[var(--music-text)] hover:bg-[var(--music-surface)] active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
                 aria-label={t('songClear')}
               >
                 <Icon name="X" size={16} useSvg />
@@ -312,7 +312,7 @@ export default function SongPickerModal({
             )}
           </div>
           <button
-            className="min-h-[44px] px-3.5 sm:px-5 py-2.5 rounded-xl bg-[var(--music-accent)] text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 shrink-0 hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer shadow-xs hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] transition-all duration-150"
+            className="min-h-[44px] px-3.5 sm:px-5 py-2.5 rounded-xl bg-[var(--music-accent)] text-white font-bold text-sm inline-flex items-center justify-center gap-1.5 shrink-0 hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer shadow-xs hover:shadow-sm disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] transition duration-150"
             type="submit"
             disabled={isLoading || !query.trim()}
             aria-busy={isLoading}
@@ -399,15 +399,15 @@ export default function SongPickerModal({
                 <div
                   key={track.reference}
                   role="listitem"
-                  className={`group/row relative flex items-center justify-between gap-3 p-2 sm:p-3 rounded-xl border transition-all duration-150 ${
+                  className={`group/row relative flex items-center justify-between gap-3 p-2 sm:p-3 rounded-xl border transition duration-150 ${
                     isSelected
-                      ? 'border-amber-700/40 bg-amber-50/70 dark:bg-amber-950/30 dark:border-amber-600/40 shadow-xs ring-1 ring-amber-600/20'
+                      ? 'border-amber-700/40 bg-amber-50/70   shadow-xs ring-1 ring-amber-600/20'
                       : isPreviewing
-                        ? 'border-sky-600/30 bg-sky-50/50 dark:bg-sky-950/20 dark:border-sky-500/30'
+                        ? 'border-sky-600/30 bg-sky-50/50  '
                         : isPreviewError
-                          ? 'border-red-500/30 bg-red-50/50 dark:bg-red-950/20'
-                          : 'border-transparent hover:border-amber-700/20 hover:bg-amber-50/60 dark:hover:bg-slate-800/60 hover:shadow-xs'
-                  } ${isActive && !isSelected ? 'ring-2 ring-[var(--music-accent)]/50 ring-offset-1 dark:ring-offset-slate-900' : ''}`}
+                          ? 'border-red-500/30 bg-red-50/50 '
+                          : 'border-transparent hover:border-amber-700/20 hover:bg-amber-50/60  hover:shadow-xs'
+                  } ${isActive && !isSelected ? 'ring-2 ring-[var(--music-accent)]/50 ring-offset-1 ' : ''}`}
                   onMouseEnter={() => setActiveIndex(index)}
                 >
                   {/* 左端のアクセントライン */}
@@ -478,8 +478,8 @@ export default function SongPickerModal({
                       <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap mt-1 text-[11px] text-[var(--music-text-muted)]">
                         <span className={`inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${
                           track.provider === 'jamendo'
-                            ? 'border-amber-600/30 text-amber-800 dark:text-amber-300 bg-amber-500/10'
-                            : 'border-orange-500/30 text-orange-800 dark:text-orange-300 bg-orange-500/10'
+                            ? 'border-amber-600/30 text-amber-800  bg-amber-500/10'
+                            : 'border-orange-500/30 text-orange-800  bg-orange-500/10'
                         }`}>
                           {providerLabel(track.provider, t)}
                         </span>
@@ -504,10 +504,10 @@ export default function SongPickerModal({
                     )}
                     <button
                       type="button"
-                      className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center cursor-pointer transition-all duration-150 disabled:opacity-60 disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] shadow-2xs active:scale-95 ${
+                      className={`w-10 h-10 min-w-[40px] min-h-[40px] rounded-full flex items-center justify-center cursor-pointer transition duration-150 disabled:opacity-60 disabled:cursor-wait focus-visible:ring-2 focus-visible:ring-[var(--music-accent)] shadow-2xs active:scale-95 ${
                         isPreviewing
                           ? 'bg-[var(--music-accent)] text-white border border-[var(--music-accent)] hover:brightness-105 shadow-xs'
-                          : 'bg-[var(--music-surface)] text-slate-700 dark:text-slate-300 border border-[var(--music-border)]/60 hover:text-[var(--music-accent)] hover:border-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_8%,var(--music-surface))]'
+                          : 'bg-[var(--music-surface)] text-slate-700  border border-[var(--music-border)]/60 hover:text-[var(--music-accent)] hover:border-[var(--music-accent)] hover:bg-[color-mix(in_srgb,var(--music-accent)_8%,var(--music-surface))]'
                       }`}
                       onClick={(e) => {
                         e.stopPropagation()
@@ -520,7 +520,7 @@ export default function SongPickerModal({
                       {isPreviewBusy ? (
                         <span className="w-4 h-4 rounded-full border-2 border-current/40 border-t-current animate-spin motion-reduce:animate-none" aria-hidden="true" />
                       ) : (
-                        <Icon name={isPreviewing ? 'Pause' : 'Play'} size={16} useSvg aria-hidden="true" />
+                        <Icon name={isPreviewing ? 'Pause' : 'Play'} size={16} aria-hidden="true" />
                       )}
                     </button>
                     {isPreviewBusy && <span className="sr-only" role="status">{t('loading')}</span>}
@@ -546,7 +546,7 @@ export default function SongPickerModal({
                 </p>
               </div>
               <button
-                className="min-h-[44px] px-5 py-2 rounded-xl border border-[var(--music-border)] bg-[var(--music-surface)] text-xs font-bold text-[var(--music-text)] hover:bg-[color-mix(in_srgb,var(--music-accent)_8%,var(--music-surface))] active:scale-95 transition-all cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
+                className="min-h-[44px] px-5 py-2 rounded-xl border border-[var(--music-border)] bg-[var(--music-surface)] text-xs font-bold text-[var(--music-text)] hover:bg-[color-mix(in_srgb,var(--music-accent)_8%,var(--music-surface))] active:scale-95 transition cursor-pointer focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
                 type="button"
                 onClick={handleClearQuery}
               >
@@ -579,7 +579,7 @@ export default function SongPickerModal({
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-[var(--music-border)] bg-transparent text-xs font-bold text-[var(--music-text)] hover:bg-[var(--music-surface)] active:scale-95 cursor-pointer transition-all focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
+              className="min-h-[44px] px-4 py-2 rounded-xl border border-[var(--music-border)] bg-transparent text-xs font-bold text-[var(--music-text)] hover:bg-[var(--music-surface)] active:scale-95 cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
               onClick={() => {
                 stopPreview()
                 onClose()
@@ -589,7 +589,7 @@ export default function SongPickerModal({
             </button>
             <button
               type="button"
-              className="min-h-[44px] px-6 py-2 rounded-xl bg-[var(--music-accent)] text-white text-xs font-bold shadow-xs hover:shadow-sm hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer transition-all disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
+              className="min-h-[44px] px-6 py-2 rounded-xl bg-[var(--music-accent)] text-white text-xs font-bold shadow-xs hover:shadow-sm hover:brightness-105 active:translate-y-0.5 active:scale-[0.98] cursor-pointer transition disabled:opacity-50 disabled:cursor-not-allowed focus-visible:ring-2 focus-visible:ring-[var(--music-accent)]"
               onClick={() => {
                 if (selected) {
                   stopPreview()

@@ -34,7 +34,7 @@ export const GameButtons = React.memo(function GameButtons() {
             <button
               key={game.id}
               type="button"
-              className="game-button btn-vintage flex items-center gap-1.5 px-4 py-2 text-xs min-h-[44px] cursor-pointer whitespace-nowrap active:scale-[0.96] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+              className="game-button btn-vintage flex items-center gap-1.5 px-4 py-2 text-xs min-h-[44px] cursor-pointer whitespace-nowrap active:scale-[0.96] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
               onClick={() => openModal(game.id)}
             >
               <Icon name={game.icon} size={18} aria-hidden="true" />

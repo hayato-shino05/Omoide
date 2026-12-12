@@ -100,7 +100,7 @@ export const SocialButtons = React.memo(function SocialButtons({ isZenMode = fal
           aria-expanded={showShareMenu}
           aria-haspopup="menu"
           aria-label={t('inviteFriends')}
-          className="btn-vintage flex items-center gap-2 px-4 py-2 text-xs min-h-[44px] cursor-pointer whitespace-nowrap active:scale-[0.96] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+          className="btn-vintage flex items-center gap-2 px-4 py-2 text-xs min-h-[44px] cursor-pointer whitespace-nowrap active:scale-[0.96] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
         >
           <Icon name="Users" size={20} aria-hidden="true" />
           <span>{t('inviteFriends')}</span>
@@ -181,7 +181,7 @@ export const SocialButtons = React.memo(function SocialButtons({ isZenMode = fal
         type="button"
         onClick={() => openModal('chat')}
         aria-label={t('groupChat')}
-        className="btn-vintage flex items-center gap-2 px-4 py-2 text-xs min-h-[44px] cursor-pointer whitespace-nowrap active:scale-[0.96] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
+        className="btn-vintage flex items-center gap-2 px-4 py-2 text-xs min-h-[44px] cursor-pointer whitespace-nowrap active:scale-[0.96] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#854D27]"
       >
         <Icon name="MessageCircle" size={20} aria-hidden="true" />
         <span>{t('groupChat')}</span>

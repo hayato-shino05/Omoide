@@ -1,20 +1,29 @@
 import { createClient, SupabaseClient } from '@supabase/supabase-js'
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-
 let serviceClientInstance: SupabaseClient | null = null
+
+function getServerConfig() {
+  return {
+    url: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    serviceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  }
+}
+
+/**
+ * 未設定時にモック応答を返すオフライン開発用フォールバックを許可するか
+ * 本番では設定漏れをモックで隠さず、呼び出し側で 503 を返す
+ */
+export function isOfflineFallbackAllowed(): boolean {
+  return process.env.NODE_ENV !== 'production'
+}
 
 /**
  * サーバーサイドでSupabase接続環境変数が設定されているか判定
  */
 export function isServerSupabaseConfigured(): boolean {
-  return Boolean(
-    supabaseUrl &&
-    (supabaseServiceRoleKey || supabaseAnonKey) &&
-    supabaseUrl !== 'https://placeholder.supabase.co'
-  )
+  const { url, serviceRoleKey, anonKey } = getServerConfig()
+  return Boolean(url && (serviceRoleKey || anonKey) && url !== 'https://placeholder.supabase.co')
 }
 
 /**
@@ -26,8 +35,15 @@ export function getServiceSupabase(): SupabaseClient {
     return serviceClientInstance
   }
 
-  const effectiveUrl = supabaseUrl || 'https://placeholder.supabase.co'
-  const effectiveKey = supabaseServiceRoleKey || supabaseAnonKey || 'placeholder-service-key'
+  const { url, serviceRoleKey, anonKey } = getServerConfig()
+
+  // 本番で URL 未設定のままプレースホルダへ接続すると、原因の分からないネットワークエラーになるため早期に失敗させる
+  if (process.env.NODE_ENV === 'production' && (!url || url === 'https://placeholder.supabase.co')) {
+    throw new Error('Supabase のサーバー設定が不足しています: NEXT_PUBLIC_SUPABASE_URL が必要です')
+  }
+
+  const effectiveUrl = url || 'https://placeholder.supabase.co'
+  const effectiveKey = serviceRoleKey || anonKey || 'placeholder-service-key'
 
   serviceClientInstance = createClient(effectiveUrl, effectiveKey, {
     auth: {

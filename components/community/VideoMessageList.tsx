@@ -35,7 +35,7 @@ function VideoCard({ message }: { message: VideoMessage }) {
   }
 
   return (
-    <div className="bg-[#FFF9F3] rounded-xl overflow-hidden border-2 border-[#D4B08C] shadow-[2px_2px_0_#D4B08C] hover:border-[#854D27] transition-all">
+    <div className="bg-[#FFF9F3] rounded-xl overflow-hidden border-2 border-[#D4B08C] shadow-[2px_2px_0_#D4B08C] hover:border-[#854D27] transition">
       <div className="relative aspect-video bg-[#2C1810]">
         <video
           ref={videoRef}
