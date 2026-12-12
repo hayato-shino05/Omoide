@@ -15,6 +15,7 @@ import {
   Volume2,
   VolumeX,
   LoaderCircle,
+  Mic,
 } from 'lucide-react'
 import { useLanguage } from '@/lib/i18n/LanguageContext'
 import { useMusicPlayer } from '@/lib/hooks/useMusicPlayer'
@@ -135,9 +136,10 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
   }, [progressMax, currentTime, seekTo, toggle])
 
   return (
-    <div className="relative w-full max-w-6xl">
-      {/* 歌詞スライドパネル（MusicPlayerの背面から上へせり上がる） */}
+    <div className="relative w-full max-w-6xl rounded-2xl border border-amber-950/10 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.12)] font-body text-[var(--music-text)]">
+      {/* 歌詞（同一カード内に埋め込み展開。タブはカード上端に浮かぶ） */}
       <LyricsDrawer
+        embedded
         isOpen={isLyricsOpen}
         onClose={() => setIsLyricsOpen(false)}
         onToggle={() => setIsLyricsOpen((prev) => !prev)}
@@ -145,7 +147,7 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
 
       {/* メイン音楽プレイヤー（前面 z-30） */}
       <section
-        className="relative z-30 w-full rounded-2xl transition duration-200 ease-out pointer-events-auto opacity-100 scale-100 translate-y-0 min-h-[84px] px-5 py-3.5 bg-white/95 backdrop-blur-md text-[var(--music-text)] border border-amber-950/10 shadow-[0_8px_30px_rgb(0,0,0,0.12)] font-body flex flex-wrap items-center justify-between gap-4"
+        className="relative z-30 w-full rounded-2xl transition duration-200 ease-out pointer-events-auto opacity-100 scale-100 translate-y-0 min-h-[84px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-4"
         aria-label={t('selectMusic')}
       >
 
@@ -339,6 +341,21 @@ export const MusicPlayer = React.memo(function MusicPlayer() {
               />
             </div>
           </div>
+
+          {/* 歌詞トグルボタン */}
+          <button
+            type="button"
+            onClick={() => setIsLyricsOpen((prev) => !prev)}
+            aria-label={isLyricsOpen ? t('lyricsClose') : t('lyricsTitle')}
+            aria-pressed={isLyricsOpen}
+            className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center transition active:scale-[0.96] cursor-pointer focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden ${
+              isLyricsOpen
+                ? 'text-[#D95D39] bg-amber-500/15 border border-[#D95D39]/30 shadow-xs'
+                : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100/80 border border-transparent'
+            }`}
+          >
+            <Mic className="w-4 h-4" aria-hidden="true" />
+          </button>
 
           {/* 楽曲選択モーダル起動ボタン */}
           <button

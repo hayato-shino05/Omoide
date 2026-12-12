@@ -202,9 +202,16 @@ export function MobileBottomDock() {
 
   return (
     <>
-      {/* 1. 上層スリム音楽バー（ミニシークバー＋SongPickerModal起動導線） */}
+      {/* 1. 上層スリム音楽バー（歌詞と同一カード内に埋め込み展開） */}
       <div className="fixed inset-x-3 bottom-[calc(74px+env(safe-area-inset-bottom))] z-30 mx-auto max-w-md md:hidden font-body text-[#102A43]">
         <div className="relative rounded-2xl border border-amber-950/10 bg-white/95 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.12)] p-2.5 flex flex-col gap-1.5 transition">
+          {/* 歌詞（同じカードの中に流し込みで展開。タブはカード上端に浮かぶ） */}
+          <LyricsDrawer
+            embedded
+            isOpen={isLyricsOpen}
+            onClose={() => setIsLyricsOpen(false)}
+            onToggle={() => setIsLyricsOpen((prev) => !prev)}
+          />
           {/* ミニシークバー */}
           <div className="relative w-full h-1.5 bg-[rgba(159,179,200,0.25)] rounded-full overflow-hidden cursor-pointer" onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
@@ -261,8 +268,13 @@ export function MobileBottomDock() {
             {/* 歌詞ドロワー起動ボタン */}
             <button
               type="button"
-              onClick={() => setIsLyricsOpen(true)}
-              className="w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center text-stone-400 hover:text-stone-700 hover:bg-stone-100/80 border border-transparent active:scale-[0.96] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden"
+              onClick={() => setIsLyricsOpen((prev) => !prev)}
+              aria-pressed={isLyricsOpen}
+              className={`w-9 h-9 min-w-[36px] min-h-[36px] rounded-full flex items-center justify-center active:scale-[0.96] cursor-pointer transition focus-visible:ring-2 focus-visible:ring-[#D95D39]/50 focus-visible:outline-hidden ${
+                isLyricsOpen
+                  ? 'text-[#D95D39] bg-amber-500/15 border border-[#D95D39]/30 shadow-xs'
+                  : 'text-stone-400 hover:text-stone-700 hover:bg-stone-100/80 border border-transparent'
+              }`}
               aria-label={t('lyricsTitle')}
             >
               <Mic className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -473,12 +485,6 @@ export function MobileBottomDock() {
           onConfirm={handleConfirmTrack}
           initialValue={currentReference}
           isConfirming={isCommitting}
-        />
-
-        <LyricsDrawer
-          isOpen={isLyricsOpen}
-          onClose={() => setIsLyricsOpen(false)}
-          onToggle={() => setIsLyricsOpen((prev) => !prev)}
         />
       </div>
 
